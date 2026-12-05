@@ -1,6 +1,6 @@
 # SPEC 02 — Pruebas unitarias de entidades de dominio
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-04
 > **Objective:** Configurar Jest con `jest-expo` y añadir pruebas unitarias para las ocho entidades de dominio en una estructura `tests/` que refleje su ubicación en `src/`.
@@ -79,22 +79,22 @@ No existe persistencia, versionado de fixtures ni estado compartido entre suites
 
 ## Acceptance criteria
 
-- [ ] Existen exactamente las ocho suites definidas y sus rutas reflejan `src/` sin incluir el segmento `src/`.
-- [ ] `package.json` contiene el preset `jest-expo` y los scripts `test`, `test:watch` y `test:coverage`.
-- [ ] `npm test` descubre las ocho suites y finaliza con código `0`.
-- [ ] Todas las funciones públicas exportadas por las ocho entidades tienen al menos una prueba directa.
-- [ ] Las validaciones comprueban el tipo `DomainValidationError` y, cuando está definido, su campo `field`.
-- [ ] Las pruebas de actualización comprueban que el objeto original no se muta.
-- [ ] `Warranty` queda probada en los límites de duración, cambio de mes, relación con la compra y los tres estados derivados.
-- [ ] `Reminder` queda probado con fechas pasadas, presentes y futuras en la planificación.
-- [ ] `Claim` queda probado tanto para `resolved` como para `rejected`, incluyendo la exigencia de `resolvedAt`.
-- [ ] `Attachment` acepta exactamente `1` byte y `10_485_760` bytes como límites válidos, y rechaza los valores fuera de contrato.
-- [ ] `Settings` permite una lista vacía de offsets y comprueba que `reminderOffsetsDays` se copia defensivamente.
-- [ ] `npm run test:coverage` genera el informe sin aplicar un porcentaje mínimo.
-- [ ] `coverage/` está ignorado por Git.
-- [ ] `npx.cmd tsc --noEmit` no introduce errores nuevos respecto al error preexistente documentado en `app-tabs.web.tsx`.
-- [ ] Ningún archivo bajo `src/` se modifica.
-- [ ] No se añaden workflows de CI ni helpers compartidos de pruebas.
+- [x] Existen exactamente las ocho suites definidas y sus rutas reflejan `src/` sin incluir el segmento `src/`.
+- [x] `package.json` contiene el preset `jest-expo` y los scripts `test`, `test:watch` y `test:coverage`.
+- [x] `npm test` descubre las ocho suites y finaliza con código `0`.
+- [x] Todas las funciones públicas exportadas por las ocho entidades tienen al menos una prueba directa.
+- [x] Las validaciones comprueban el tipo `DomainValidationError` y, cuando está definido, su campo `field`.
+- [x] Las pruebas de actualización comprueban que el objeto original no se muta.
+- [x] `Warranty` queda probada en los límites de duración, cambio de mes, relación con la compra y los tres estados derivados.
+- [x] `Reminder` queda probado con fechas pasadas, presentes y futuras en la planificación.
+- [x] `Claim` queda probado tanto para `resolved` como para `rejected`, incluyendo la exigencia de `resolvedAt`.
+- [x] `Attachment` acepta exactamente `1` byte y `10_485_760` bytes como límites válidos, y rechaza los valores fuera de contrato.
+- [x] `Settings` permite una lista vacía de offsets y comprueba que `reminderOffsetsDays` se copia defensivamente.
+- [x] `npm run test:coverage` genera el informe sin aplicar un porcentaje mínimo.
+- [x] `coverage/` está ignorado por Git.
+- [x] `npx.cmd tsc --noEmit` no introduce errores nuevos respecto al error preexistente documentado en `app-tabs.web.tsx`.
+- [x] Ningún archivo bajo `src/` se modifica.
+- [x] No se añaden workflows de CI ni helpers compartidos de pruebas.
 
 ---
 

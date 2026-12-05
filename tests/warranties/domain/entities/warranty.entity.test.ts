@@ -1,6 +1,8 @@
 import {
   calculateWarrantyEndDate,
   createWarranty,
+  getWarrantyStatus,
+  updateWarranty,
   type WarrantyInput,
 } from '../../../../src/warranties/domain/entities/warranty.entity';
 import { DomainValidationError } from '../../../../src/shared/domain/errors/domain.errors';
@@ -229,5 +231,210 @@ describe('createWarranty', () => {
     expect(warranty.coverage).toBeUndefined();
     expect(warranty.contactPhone).toBeUndefined();
     expect(warranty.contactEmail).toBeUndefined();
+  });
+});
+
+describe('getWarrantyStatus', () => {
+  const warranty = createWarranty(validWarrantyInput(), PURCHASE_DATE); // endDate '2027-11-15'
+
+  test.each([
+    ['2026-12-01', 'active'],
+    ['2027-10-20', 'expiring'],
+    ['2027-11-15', 'expiring'],
+    ['2027-11-16', 'expired'],
+    ['2028-01-01', 'expired'],
+  ] as const)("para today='%p' devuelve '%p'", (today, status) => {
+    expect(getWarrantyStatus(warranty, today, 30)).toBe(status);
+  });
+
+  test('incluye el día exacto del umbral como expiring', () => {
+    // '2027-10-16' está a 30 días de '2027-11-15': en el límite inclusive.
+    expect(getWarrantyStatus(warranty, '2027-10-16', 30)).toBe('expiring');
+  });
+
+  test('un día más allá del umbral sigue activo', () => {
+    expect(getWarrantyStatus(warranty, '2027-10-15', 30)).toBe('active');
+  });
+
+  test('umbral 0: solo el día de fin es expiring', () => {
+    expect(getWarrantyStatus(warranty, '2027-11-15', 0)).toBe('expiring');
+    expect(getWarrantyStatus(warranty, '2027-11-14', 0)).toBe('active');
+  });
+});
+
+describe('updateWarranty', () => {
+  test('aplica cambios parciales conservando el resto y el endDate', () => {
+    const original = createWarranty(validWarrantyInput(), PURCHASE_DATE);
+    const updated = updateWarranty(
+      original,
+      { provider: '  Makita México  ' },
+      PURCHASE_DATE,
+    );
+
+    expect(updated.provider).toBe('Makita México');
+    expect(updated.endDate).toBe('2027-11-15');
+    expect(updated.type).toBe(original.type);
+    expect(updated.startDate).toBe(original.startDate);
+    expect(updated.durationMonths).toBe(original.durationMonths);
+    expect(updated.policyNumber).toBe(original.policyNumber);
+    expect(updated.coverage).toBe(original.coverage);
+    expect(updated.contactPhone).toBe(original.contactPhone);
+    expect(updated.contactEmail).toBe(original.contactEmail);
+    expect(updated.isArchived).toBe(original.isArchived);
+    expect(updated.updatedAt).toBe(original.updatedAt);
+    expect(updated.id).toBe('warranty-1');
+    expect(updated.productId).toBe('product-1');
+    expect(updated.createdAt).toBe('2026-11-16');
+  });
+
+  test('recalcula endDate al cambiar durationMonths', () => {
+    const original = createWarranty(validWarrantyInput(), PURCHASE_DATE);
+    const updated = updateWarranty(original, { durationMonths: 24 }, PURCHASE_DATE);
+
+    expect(updated.endDate).toBe('2028-11-15');
+    expect(original.endDate).toBe('2027-11-15');
+  });
+
+  test('recalcula endDate al cambiar startDate', () => {
+    const updated = updateWarranty(
+      createWarranty(validWarrantyInput(), PURCHASE_DATE),
+      { startDate: '2026-11-20' },
+      PURCHASE_DATE,
+    );
+
+    expect(updated.endDate).toBe('2027-11-20');
+  });
+
+  test('recalcula endDate con ajuste a fin de mes', () => {
+    const original = createWarranty(
+      { ...validWarrantyInput(), startDate: '2026-01-31', durationMonths: 12 },
+      '2026-01-31',
+    );
+    const updated = updateWarranty(
+      original,
+      { durationMonths: 1 },
+      '2026-01-31',
+    );
+
+    expect(updated.endDate).toBe('2026-02-28');
+  });
+
+  test("'type' y 'isArchived' son actualizables", () => {
+    const original = createWarranty(validWarrantyInput(), PURCHASE_DATE);
+    const updated = updateWarranty(
+      original,
+      { type: 'extended', isArchived: true },
+      PURCHASE_DATE,
+    );
+
+    expect(updated.type).toBe('extended');
+    expect(updated.isArchived).toBe(true);
+    expect(original.type).toBe('manufacturer');
+    expect(original.isArchived).toBe(false);
+  });
+
+  test("'updatedAt' es actualizable y se conserva si se omite", () => {
+    const original = createWarranty(validWarrantyInput(), PURCHASE_DATE);
+    const updated = updateWarranty(
+      original,
+      { updatedAt: '2026-12-04' },
+      PURCHASE_DATE,
+    );
+
+    expect(updated.updatedAt).toBe('2026-12-04');
+
+    const untouched = updateWarranty(original, { provider: 'Otro' }, PURCHASE_DATE);
+    expect(untouched.updatedAt).toBe(original.updatedAt);
+  });
+
+  test('conserva los opcionales de texto al omitirlos o pasar undefined', () => {
+    const original = createWarranty(validWarrantyInput(), PURCHASE_DATE);
+    const updated = updateWarranty(
+      original,
+      { policyNumber: undefined, coverage: undefined },
+      PURCHASE_DATE,
+    );
+
+    expect(updated).toEqual(original);
+    expect(updated).not.toBe(original);
+  });
+
+  test('borra los opcionales de texto al pasar cadenas vacías o de espacios', () => {
+    const original = createWarranty(validWarrantyInput(), PURCHASE_DATE);
+    const updated = updateWarranty(
+      original,
+      {
+        policyNumber: '',
+        coverage: '   ',
+        contactPhone: '',
+        contactEmail: '   ',
+      },
+      PURCHASE_DATE,
+    );
+
+    expect(updated.policyNumber).toBeUndefined();
+    expect(updated.coverage).toBeUndefined();
+    expect(updated.contactPhone).toBeUndefined();
+    expect(updated.contactEmail).toBeUndefined();
+    expect(updated.provider).toBe(original.provider);
+  });
+
+  test("revalida y lanza si el nuevo 'startDate' es anterior a la compra", () => {
+    expectDomainValidation('startDate', () =>
+      updateWarranty(
+        createWarranty(validWarrantyInput(), PURCHASE_DATE),
+        { startDate: '2026-11-14' },
+        PURCHASE_DATE,
+      ),
+    );
+  });
+
+  test.each(['', '2026-2-1', '2026-02-30'])(
+    "revalida y lanza si el nuevo 'startDate' es '%p'",
+    (startDate) => {
+      expectDomainValidation('startDate', () =>
+        updateWarranty(
+          createWarranty(validWarrantyInput(), PURCHASE_DATE),
+          { startDate },
+          PURCHASE_DATE,
+        ),
+      );
+    },
+  );
+
+  test.each([0, 241, 12.5])(
+    'revalida y lanza para durationMonths=%p',
+    (months) => {
+      expectDomainValidation('durationMonths', () =>
+        updateWarranty(
+          createWarranty(validWarrantyInput(), PURCHASE_DATE),
+          { durationMonths: months },
+          PURCHASE_DATE,
+        ),
+      );
+    },
+  );
+
+  test('no muta la garantía original', () => {
+    const original = createWarranty(validWarrantyInput(), PURCHASE_DATE);
+    const updated = updateWarranty(
+      original,
+      {
+        provider: '  Makita México  ',
+        durationMonths: 24,
+        policyNumber: '',
+        isArchived: true,
+        updatedAt: '2026-12-04',
+      },
+      PURCHASE_DATE,
+    );
+
+    expect(updated).not.toBe(original);
+    expect(original.provider).toBe('Bosch México');
+    expect(original.durationMonths).toBe(12);
+    expect(original.endDate).toBe('2027-11-15');
+    expect(original.policyNumber).toBe('POL-2026-7788');
+    expect(original.isArchived).toBe(false);
+    expect(original.updatedAt).toBe('2026-11-16');
   });
 });

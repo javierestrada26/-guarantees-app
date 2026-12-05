@@ -1,6 +1,6 @@
 # SPEC 03 — Contratos de repositorios de dominio
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-04
 > **Objective:** Definir los ocho contratos asíncronos de repositorio de dominio (consultas, guardado y borrado) sin implementaciones ni dependencias de infraestructura.
@@ -187,18 +187,18 @@ Conventions:
 
 ## Acceptance criteria
 
-- [ ] Existen los ocho archivos de contrato bajo `src/<feature>/domain/repositories/` con los nombres exactos de esta spec.
-- [ ] Cada contrato importa únicamente tipos de su propio módulo de entidad (sin `react`, `react-native`, `expo-*`, ni módulos de `application/`, `infrastructure/` o `presentation/`).
-- [ ] Los siete repositorios con identificador exponen exactamente `findById`, `findAll`, `save` y `delete` con las firmas de esta spec.
-- [ ] `ProductRepository` expone `findByCategoryId` y `findByStoreId`.
-- [ ] `WarrantyRepository` expone `findByProductId`.
-- [ ] `ReminderRepository` y `ClaimRepository` exponen `findByWarrantyId`.
-- [ ] `AttachmentRepository` expone `findByOwner(ownerType, ownerId)` con `AttachmentOwner` como tipo del primer parámetro.
-- [ ] `SettingsRepository` expone únicamente `get` y `save`, y su documentación indica el fallback a `DEFAULT_SETTINGS`.
-- [ ] Todos los métodos devuelven `Promise`; `findById` declara `Entity | null` y las consultas múltiples declaran `readonly Entity[]`.
-- [ ] No existe ninguna implementación de los contratos ni barrel exports (`index.ts`) en `domain/repositories/`.
-- [ ] Ningún archivo de entidades, value objects o errores de dominio se modifica.
-- [ ] `npx.cmd tsc --noEmit` no introduce errores nuevos (se mantiene únicamente el error preexistente documentado en `src/shared/presentation/components/app-tabs.web.tsx`).
+- [x] Existen los ocho archivos de contrato bajo `src/<feature>/domain/repositories/` con los nombres exactos de esta spec.
+- [x] Cada contrato importa únicamente tipos de su propio módulo de entidad (sin `react`, `react-native`, `expo-*`, ni módulos de `application/`, `infrastructure/` o `presentation/`).
+- [x] Los siete repositorios con identificador exponen exactamente `findById`, `findAll`, `save` y `delete` con las firmas de esta spec.
+- [x] `ProductRepository` expone `findByCategoryId` y `findByStoreId`.
+- [x] `WarrantyRepository` expone `findByProductId`.
+- [x] `ReminderRepository` y `ClaimRepository` exponen `findByWarrantyId`.
+- [x] `AttachmentRepository` expone `findByOwner(ownerType, ownerId)` con `AttachmentOwner` como tipo del primer parámetro.
+- [x] `SettingsRepository` expone únicamente `get` y `save`, y su documentación indica el fallback a `DEFAULT_SETTINGS`.
+- [x] Todos los métodos devuelven `Promise`; `findById` declara `Entity | null` y las consultas múltiples declaran `readonly Entity[]`.
+- [x] No existe ninguna implementación de los contratos ni barrel exports (`index.ts`) en `domain/repositories/`.
+- [x] Ningún archivo de entidades, value objects o errores de dominio se modifica.
+- [x] `npx.cmd tsc --noEmit` no introduce errores nuevos (se mantiene únicamente el error preexistente documentado en `src/shared/presentation/components/app-tabs.web.tsx`).
 
 ---
 

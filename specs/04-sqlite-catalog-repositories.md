@@ -1,6 +1,6 @@
 # SPEC 04 — Infraestructura SQLite y repositorios de catálogo
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 02, SPEC 03
 > **Date:** 2026-12-05
 > **Objective:** Implementar la persistencia SQLite inicial y los repositorios de categorías, tiendas y productos con mappers bidireccionales, migración versionada y pruebas unitarias.
@@ -251,35 +251,35 @@ Operaciones:
 
 ## Acceptance criteria
 
-- [ ] `expo-sqlite` aparece en `package.json` y `package-lock.json` tras instalarlo con Expo.
-- [ ] `metro.config.js` registra `wasm` y las cabeceras `Cross-Origin-Embedder-Policy: credentialless` y `Cross-Origin-Opener-Policy: same-origin`.
-- [ ] El plugin `expo-router` de `app.json` contiene esas mismas cabeceras sin eliminar la configuración existente.
-- [ ] `openDatabase()` abre `mis-garantias.db`, activa `foreign_keys` y migra antes de devolver la conexión.
-- [ ] `openDatabase()` no guarda una instancia global ni una `Promise` memorizada.
-- [ ] La migración inicial crea exactamente `categories`, `stores` y `products`.
-- [ ] La migración utiliza `withTransactionAsync` y actualiza `PRAGMA user_version` a `1`.
-- [ ] Una base con `user_version >= 1` no vuelve a ejecutar la migración inicial.
-- [ ] Las cuatro `SYSTEM_CATEGORY_SEEDS` se insertan de forma idempotente.
-- [ ] Los triggers impiden actualizar o borrar categorías con `is_system = 1`.
-- [ ] `products.category_id` y `products.store_id` tienen claves foráneas con `ON DELETE RESTRICT`.
-- [ ] Existen los índices `products_category_id_idx` y `products_store_id_idx`.
-- [ ] Existen los tres mappers y los tres repositorios en las rutas exactas definidas.
-- [ ] Cada repositorio recibe `SQLiteDatabase` por constructor e implementa su contrato de dominio.
-- [ ] `findById` devuelve `null` cuando no encuentra una fila.
-- [ ] Todas las escrituras y consultas con valores externos utilizan parámetros, no interpolación.
-- [ ] `save` realiza upsert y no modifica `created_at` al actualizar.
-- [ ] `delete` no falla cuando el identificador no existe.
-- [ ] `SQLiteProductRepository` implementa `findByCategoryId` y `findByStoreId`.
-- [ ] Los mappers convierten correctamente fechas, opcionales, booleanos y `Money`.
-- [ ] La rehidratación pasa por las factorías de dominio.
-- [ ] Un `Money` parcialmente persistido produce `DomainValidationError` en `purchasePrice`.
-- [ ] Los errores de SQLite y de las factorías llegan al llamador sin wrappers ni valores de fallback.
-- [ ] Existen las ocho suites nuevas bajo `tests/`, con rutas reflejadas desde `src/`.
-- [ ] `npm test` ejecuta las ocho suites nuevas y las ocho suites existentes con código `0`.
-- [ ] `npx.cmd tsc --noEmit` no añade errores nuevos respecto al error preexistente documentado.
-- [ ] No se modifican entidades, value objects, contratos, pantallas ni `src/app/_layout.tsx`.
-- [ ] No se crean tablas o repositorios de los otros cinco módulos.
-- [ ] No se añaden `index.ts`, cascadas, `deleteBy*`, ordenamiento ni paginación.
+- [x] `expo-sqlite` aparece en `package.json` y `package-lock.json` tras instalarlo con Expo.
+- [x] `metro.config.js` registra `wasm` y las cabeceras `Cross-Origin-Embedder-Policy: credentialless` y `Cross-Origin-Opener-Policy: same-origin`.
+- [x] El plugin `expo-router` de `app.json` contiene esas mismas cabeceras sin eliminar la configuración existente.
+- [x] `openDatabase()` abre `mis-garantias.db`, activa `foreign_keys` y migra antes de devolver la conexión.
+- [x] `openDatabase()` no guarda una instancia global ni una `Promise` memorizada.
+- [x] La migración inicial crea exactamente `categories`, `stores` y `products`.
+- [x] La migración utiliza `withTransactionAsync` y actualiza `PRAGMA user_version` a `1`.
+- [x] Una base con `user_version >= 1` no vuelve a ejecutar la migración inicial.
+- [x] Las cuatro `SYSTEM_CATEGORY_SEEDS` se insertan de forma idempotente.
+- [x] Los triggers impiden actualizar o borrar categorías con `is_system = 1`.
+- [x] `products.category_id` y `products.store_id` tienen claves foráneas con `ON DELETE RESTRICT`.
+- [x] Existen los índices `products_category_id_idx` y `products_store_id_idx`.
+- [x] Existen los tres mappers y los tres repositorios en las rutas exactas definidas.
+- [x] Cada repositorio recibe `SQLiteDatabase` por constructor e implementa su contrato de dominio.
+- [x] `findById` devuelve `null` cuando no encuentra una fila.
+- [x] Todas las escrituras y consultas con valores externos utilizan parámetros, no interpolación.
+- [x] `save` realiza upsert y no modifica `created_at` al actualizar.
+- [x] `delete` no falla cuando el identificador no existe.
+- [x] `SQLiteProductRepository` implementa `findByCategoryId` y `findByStoreId`.
+- [x] Los mappers convierten correctamente fechas, opcionales, booleanos y `Money`.
+- [x] La rehidratación pasa por las factorías de dominio.
+- [x] Un `Money` parcialmente persistido produce `DomainValidationError` en `purchasePrice`.
+- [x] Los errores de SQLite y de las factorías llegan al llamador sin wrappers ni valores de fallback.
+- [x] Existen las ocho suites nuevas bajo `tests/`, con rutas reflejadas desde `src/`.
+- [x] `npm test` ejecuta las ocho suites nuevas y las ocho suites existentes con código `0`.
+- [x] `npx.cmd tsc --noEmit` no añade errores nuevos respecto al error preexistente documentado.
+- [x] No se modifican entidades, value objects, contratos, pantallas ni `src/app/_layout.tsx`.
+- [x] No se crean tablas o repositorios de los otros cinco módulos.
+- [x] No se añaden `index.ts`, cascadas, `deleteBy*`, ordenamiento ni paginación.
 
 ---
 

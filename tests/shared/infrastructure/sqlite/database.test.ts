@@ -30,7 +30,7 @@ const runMigrationsMock = runMigrations as unknown as jest.Mock;
  */
 function createConnectionDouble(): {
   db: SQLiteDatabase;
-  runAsync: ReturnType<typeof jest.fn>;
+  runAsync: jest.Mock;
 } {
   const runAsync = jest.fn().mockResolvedValue(undefined);
   const db = { runAsync } as unknown as SQLiteDatabase;

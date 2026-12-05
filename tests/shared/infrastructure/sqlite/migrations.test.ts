@@ -40,8 +40,8 @@ function statementEvents(
 function createDatabaseDouble(userVersion: number | null): {
   db: SQLiteDatabase;
   events: MigrationEvent[];
-  getFirstAsync: ReturnType<typeof jest.fn>;
-  withTransactionAsync: ReturnType<typeof jest.fn>;
+  getFirstAsync: jest.Mock;
+  withTransactionAsync: jest.Mock;
 } {
   const events: MigrationEvent[] = [];
   const getFirstAsync = jest

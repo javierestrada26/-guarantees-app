@@ -1,6 +1,6 @@
 # SPEC 01 — Entidades y reglas de dominio
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** Ninguna
 > **Date:** 2026-12-04
 > **Objective:** Definir los value objects compartidos, errores del núcleo y las ocho entidades de dominio con sus invariantes y funciones puras de negocio sin dependencias externas.
@@ -203,15 +203,15 @@ Conventions:
 
 ## Acceptance criteria
 
-- [ ] Existen los 11 archivos de dominio en sus rutas correspondientes bajo `src/shared/domain/` y `src/<feature>/domain/entities/`.
-- [ ] Ningún archivo dentro de `domain/` importa `react`, `react-native`, `expo-*`, ni módulos de `application/`, `infrastructure/` o `presentation/`.
-- [ ] `createMoney` lanza `DomainValidationError` si `amountCents` es negativo o decimal.
-- [ ] `createWarranty` calcula automáticamente `endDate = addMonths(startDate, durationMonths)`, rechaza `durationMonths` fuera del rango entero `1–240` y rechaza `startDate < productPurchaseDate`.
-- [ ] `getWarrantyStatus(w, today, thresholdDays)` devuelve `'expired'` si `today > w.endDate`, `'expiring'` si `daysBetween(today, w.endDate) <= thresholdDays` y `'active'` en caso contrario.
-- [ ] `createReminder` calcula `fireAt = subtractDays(warrantyEndDate, offsetDays)` y `buildWarrantyRemindersPlan` omite cualquier offset cuyo `fireAt` sea pasado respecto a `today`.
-- [ ] `openClaim` lanza `DomainValidationError` si la garantía asociada está `'expired'` en la fecha de apertura, y `updateClaimStatus` exige `resolvedAt` cuando el estado pasa a `'resolved'` o `'rejected'`.
-- [ ] `createAttachment` lanza `DomainValidationError` si `sizeBytes > 10 * 1024 * 1024` (`10 MB`), `sizeBytes <= 0`, o si `mimeType` no es `image/*` ni `application/pdf`.
-- [ ] `npx.cmd tsc --noEmit` finaliza sin ningún error de tipos en los archivos de `domain/` creados (manteniendo únicamente el error preexistente documentado en `src/shared/presentation/components/app-tabs.web.tsx`).
+- [x] Existen los 11 archivos de dominio en sus rutas correspondientes bajo `src/shared/domain/` y `src/<feature>/domain/entities/`.
+- [x] Ningún archivo dentro de `domain/` importa `react`, `react-native`, `expo-*`, ni módulos de `application/`, `infrastructure/` o `presentation/`.
+- [x] `createMoney` lanza `DomainValidationError` si `amountCents` es negativo o decimal.
+- [x] `createWarranty` calcula automáticamente `endDate = addMonths(startDate, durationMonths)`, rechaza `durationMonths` fuera del rango entero `1–240` y rechaza `startDate < productPurchaseDate`.
+- [x] `getWarrantyStatus(w, today, thresholdDays)` devuelve `'expired'` si `today > w.endDate`, `'expiring'` si `daysBetween(today, w.endDate) <= thresholdDays` y `'active'` en caso contrario.
+- [x] `createReminder` calcula `fireAt = subtractDays(warrantyEndDate, offsetDays)` y `buildWarrantyRemindersPlan` omite cualquier offset cuyo `fireAt` sea pasado respecto a `today`.
+- [x] `openClaim` lanza `DomainValidationError` si la garantía asociada está `'expired'` en la fecha de apertura, y `updateClaimStatus` exige `resolvedAt` cuando el estado pasa a `'resolved'` o `'rejected'`.
+- [x] `createAttachment` lanza `DomainValidationError` si `sizeBytes > 10 * 1024 * 1024` (`10 MB`), `sizeBytes <= 0`, o si `mimeType` no es `image/*` ni `application/pdf`.
+- [x] `npx.cmd tsc --noEmit` finaliza sin ningún error de tipos en los archivos de `domain/` creados (manteniendo únicamente el error preexistente documentado en `src/shared/presentation/components/app-tabs.web.tsx`).
 
 ---
 

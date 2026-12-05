@@ -1,9 +1,11 @@
 import {
+  buildWarrantyRemindersPlan,
   calculateReminderFireAt,
   cancelReminder,
   createReminder,
   markReminderAsSent,
   type ReminderInput,
+  type WarrantyRemindersPlanInput,
 } from '../../../../src/reminders/domain/entities/reminder.entity';
 import { DomainValidationError } from '../../../../src/shared/domain/errors/domain.errors';
 
@@ -147,5 +149,102 @@ describe('markReminderAsSent', () => {
       expect(transitioned.notificationId).toBe('notif-777');
       expect(transitioned.createdAt).toBe('2026-12-01');
     }
+  });
+});
+
+describe('buildWarrantyRemindersPlan', () => {
+  /** Entrada base: fin '2027-11-15', hoy '2026-12-01', offsets 30 y 7. */
+  function planInput(
+    overrides: Partial<WarrantyRemindersPlanInput> = {},
+  ): WarrantyRemindersPlanInput {
+    return {
+      warrantyId: 'warranty-1',
+      warrantyEndDate: WARRANTY_END_DATE,
+      reminderOffsetsDays: [30, 7],
+      today: '2026-12-01',
+      createdAt: '2026-12-01',
+      ...overrides,
+    };
+  }
+
+  test('construye el plan completo, sin id ni notificationId, cuando todos los fireAt son futuros', () => {
+    const plan = buildWarrantyRemindersPlan(planInput());
+
+    expect(plan).toStrictEqual([
+      {
+        warrantyId: 'warranty-1',
+        offsetDays: 30,
+        fireAt: '2027-10-16',
+        status: 'scheduled',
+        createdAt: '2026-12-01',
+      },
+      {
+        warrantyId: 'warranty-1',
+        offsetDays: 7,
+        fireAt: '2027-11-08',
+        status: 'scheduled',
+        createdAt: '2026-12-01',
+      },
+    ]);
+  });
+
+  test('conserva el orden de reminderOffsetsDays aunque no esté ordenado', () => {
+    const plan = buildWarrantyRemindersPlan(
+      planInput({ reminderOffsetsDays: [7, 60, 30] }),
+    );
+
+    expect(plan.map((planned) => planned.offsetDays)).toEqual([7, 60, 30]);
+    expect(plan.map((planned) => planned.fireAt)).toEqual([
+      '2027-11-08',
+      '2027-09-16',
+      '2027-10-16',
+    ]);
+  });
+
+  test('excluye los fireAt pasados o iguales a today y conserva los futuros', () => {
+    // today '2027-10-16': offset 45 → fireAt '2027-10-01' (pasado);
+    // offset 30 → fireAt '2027-10-16' (presente, == today); offset 20 → futuro.
+    const plan = buildWarrantyRemindersPlan(
+      planInput({ today: '2027-10-16', reminderOffsetsDays: [45, 30, 20] }),
+    );
+
+    expect(plan.map((planned) => planned.offsetDays)).toEqual([20]);
+    expect(plan[0]?.fireAt).toBe('2027-10-26');
+  });
+
+  test('devuelve un plan vacío si todos los fireAt son pasados o presentes', () => {
+    const plan = buildWarrantyRemindersPlan(
+      planInput({ today: '2027-11-15', reminderOffsetsDays: [30, 7, 1] }),
+    );
+
+    expect(plan).toEqual([]);
+  });
+
+  test('devuelve un plan vacío para una lista de offsets vacía', () => {
+    const plan = buildWarrantyRemindersPlan(
+      planInput({ reminderOffsetsDays: [] }),
+    );
+
+    expect(plan).toEqual([]);
+  });
+
+  test.each([0, -1, 12.5, Number.NaN])(
+    'lanza DomainValidationError para el offset inválido %p',
+    (offsetDays) => {
+      expectDomainValidation('offsetDays', () =>
+        buildWarrantyRemindersPlan(
+          planInput({ reminderOffsetsDays: [30, offsetDays, 7] }),
+        ),
+      );
+    },
+  );
+
+  test('no muta la lista de offsets de entrada', () => {
+    const offsets = [7, 60, 30];
+    const input = planInput({ reminderOffsetsDays: offsets });
+    buildWarrantyRemindersPlan(input);
+
+    expect(offsets).toEqual([7, 60, 30]);
+    expect(input.reminderOffsetsDays).toEqual([7, 60, 30]);
   });
 });

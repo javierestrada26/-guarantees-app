@@ -8,9 +8,11 @@ import { SYSTEM_CATEGORY_SEEDS } from '../../../categories/domain/entities/categ
  * Una base con `user_version >= DATABASE_VERSION` ya está migrada y no
  * vuelve a ejecutar ninguna migración. Las specs futuras que añadan
  * tablas deben incrementar este número y encadenar su migración
- * incremental: la versión 1 queda congelada al terminar esta entrega.
+ * incremental: cada versión publicada queda congelada con su
+ * `PRAGMA user_version` explícito (la 1 al cerrar su spec, la 2 al
+ * cerrar esta).
  */
-export const DATABASE_VERSION = 1;
+export const DATABASE_VERSION = 2;
 
 const CREATE_CATEGORIES_TABLE = `
 CREATE TABLE categories (
@@ -122,11 +124,94 @@ INSERT OR IGNORE INTO categories (id, name, icon, color, default_warranty_months
 VALUES (?, ?, ?, ?, ?, ?, ?);
 `;
 
+const CREATE_WARRANTIES_TABLE = `
+CREATE TABLE warranties (
+  id TEXT PRIMARY KEY NOT NULL,
+  product_id TEXT NOT NULL,
+  type TEXT NOT NULL
+    CHECK (type IN ('manufacturer', 'store', 'extended')),
+  provider TEXT NOT NULL,
+  start_date TEXT NOT NULL,
+  duration_months INTEGER NOT NULL
+    CHECK (duration_months BETWEEN 1 AND 240),
+  end_date TEXT NOT NULL,
+  policy_number TEXT,
+  coverage TEXT,
+  contact_phone TEXT,
+  contact_email TEXT,
+  is_archived INTEGER NOT NULL
+    CHECK (is_archived IN (0, 1)),
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+
+  FOREIGN KEY (product_id) REFERENCES products(id)
+    ON DELETE RESTRICT
+);
+`;
+
+const CREATE_REMINDERS_TABLE = `
+CREATE TABLE reminders (
+  id TEXT PRIMARY KEY NOT NULL,
+  warranty_id TEXT NOT NULL,
+  offset_days INTEGER NOT NULL
+    CHECK (offset_days > 0),
+  fire_at TEXT NOT NULL,
+  notification_id TEXT,
+  status TEXT NOT NULL
+    CHECK (status IN ('scheduled', 'sent', 'cancelled')),
+  created_at TEXT NOT NULL,
+
+  FOREIGN KEY (warranty_id) REFERENCES warranties(id)
+    ON DELETE RESTRICT
+);
+`;
+
+const CREATE_CLAIMS_TABLE = `
+CREATE TABLE claims (
+  id TEXT PRIMARY KEY NOT NULL,
+  warranty_id TEXT NOT NULL,
+  issue TEXT NOT NULL,
+  status TEXT NOT NULL
+    CHECK (status IN ('open', 'in_progress', 'resolved', 'rejected')),
+  ticket_number TEXT,
+  opened_at TEXT NOT NULL,
+  resolved_at TEXT,
+  resolution TEXT,
+  updated_at TEXT NOT NULL,
+
+  FOREIGN KEY (warranty_id) REFERENCES warranties(id)
+    ON DELETE RESTRICT,
+
+  CHECK (
+    (status IN ('resolved', 'rejected') AND resolved_at IS NOT NULL)
+    OR
+    (status IN ('open', 'in_progress')
+      AND resolved_at IS NULL
+      AND resolution IS NULL)
+  );
+`;
+
+const CREATE_WARRANTIES_PRODUCT_ID_INDEX = `
+CREATE INDEX warranties_product_id_idx ON warranties(product_id);
+`;
+
+const CREATE_REMINDERS_WARRANTY_ID_INDEX = `
+CREATE INDEX reminders_warranty_id_idx ON reminders(warranty_id);
+`;
+
+const CREATE_CLAIMS_WARRANTY_ID_INDEX = `
+CREATE INDEX claims_warranty_id_idx ON claims(warranty_id);
+`;
+
 /**
  * Migración inicial (versión 1): tablas `categories`, `stores` y
  * `products`, índices por categoría y tienda, triggers de protección de
  * las categorías del sistema, semillas idempotentes y actualización de
  * `PRAGMA user_version`, todo dentro de una transacción.
+ *
+ * CONGELADA: la versión ya está publicada y no se reescribe. El literal
+ * `'PRAGMA user_version = 1'` es deliberado — no interpola
+ * `DATABASE_VERSION` — para que futuras versiones no arrastraen a V1.
  */
 async function migrateToV1(db: SQLiteDatabase): Promise<void> {
   await db.withTransactionAsync(async () => {
@@ -150,7 +235,36 @@ async function migrateToV1(db: SQLiteDatabase): Promise<void> {
       ]);
     }
 
-    await db.runAsync(`PRAGMA user_version = ${DATABASE_VERSION}`);
+    await db.runAsync('PRAGMA user_version = 1');
+  });
+}
+
+/**
+ * Migración V2: tablas `warranties`, `reminders` y `claims`, índices por
+ * garantía y producto, y actualización a `PRAGMA user_version = 2`, todo
+ * dentro de una transacción propia (atómica y reintegrable por separado
+ * respecto a V1).
+ *
+ * - `warranties.end_date` y `reminders.fire_at` son columnas derivadas:
+ *   se persisten para consulta, pero la fuente de verdad sigue siendo
+ *   la factoría del dominio, que las recalcula al rehidratar.
+ * - `WarrantyStatus` NO se persiste: se calcula con `getWarrantyStatus`
+ *   en cada uso.
+ * - Los checks replican las invariantes del dominio para proteger la
+ *   base frente a escrituras fuera de los repositorios.
+ * - Las claves foráneas son restrictivas: la orquestación de borrados
+ *   pertenece a la capa de aplicación.
+ */
+async function migrateToV2(db: SQLiteDatabase): Promise<void> {
+  await db.withTransactionAsync(async () => {
+    await db.runAsync(CREATE_WARRANTIES_TABLE);
+    await db.runAsync(CREATE_REMINDERS_TABLE);
+    await db.runAsync(CREATE_CLAIMS_TABLE);
+    await db.runAsync(CREATE_WARRANTIES_PRODUCT_ID_INDEX);
+    await db.runAsync(CREATE_REMINDERS_WARRANTY_ID_INDEX);
+    await db.runAsync(CREATE_CLAIMS_WARRANTY_ID_INDEX);
+
+    await db.runAsync('PRAGMA user_version = 2');
   });
 }
 
@@ -161,7 +275,9 @@ async function migrateToV1(db: SQLiteDatabase): Promise<void> {
  * - Una base con versión `>= DATABASE_VERSION` no ejecuta nada.
  * - Cada versión se aplica con `withTransactionAsync`: si algo falla,
  *   la versión no se guarda y la migración se reintenta en la próxima
- *   apertura.
+ *   apertura desde el último `user_version` comprometido.
+ * - Una base con `user_version = 0` ejecuta V1 y después V2; una base
+ *   con `user_version = 1` ejecuta solamente V2.
  */
 export async function runMigrations(db: SQLiteDatabase): Promise<void> {
   const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
@@ -173,5 +289,9 @@ export async function runMigrations(db: SQLiteDatabase): Promise<void> {
 
   if (currentVersion < 1) {
     await migrateToV1(db);
+  }
+
+  if (currentVersion < 2) {
+    await migrateToV2(db);
   }
 }

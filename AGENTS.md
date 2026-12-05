@@ -1,41 +1,43 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+This is an Expo / React Native app (SDK 58, Expo Router, strict TypeScript) targeting Android, iOS, and web. Prioritize mobile-first patterns, performance, and cross-platform compatibility. It is an **npm** project (`package-lock.json`, no bun) — use `npm`/`npx`, not bun/pnpm/yarn.
 
-## Expo has changed — do not trust your training data
+## Windows shell gotcha
 
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
-
-1. Read the major version of the `expo` package in `package.json`.
-2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
+PowerShell's execution policy blocks `npx` (`npx.ps1` cannot load — verified on this machine). Run `npx.cmd <cmd>` or use npm scripts (`npm start`, `npm run web`, …), which go through the `.cmd` shim and work fine.
 
 ## Commands
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
-
 ```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
+npm install
+npm start               # expo start (aliases: npm run ios | android | web)
+npx tsc --noEmit        # typecheck — the only configured verification gate
 ```
 
-Run lint and typecheck before declaring any task done.
+- **Known failure**: `tsc --noEmit` exits 2 even on a clean tree — one pre-existing error in `src/shared/presentation/components/app-tabs.web.tsx` (web-only `TabButton` Pressable ref type mismatch). Don't fix it as a side effect; just make sure your changes add no *new* errors.
+- **ESLint is not installed** (no `eslint` dep, no config file). `npm run lint` (`expo lint`) will offer to install ESLint and create `eslint.config.js`, modifying `package.json` — only do that if asked.
+- **No test framework is configured** (no jest/vitest, no test script).
+- `npm run reset-project` is interactive and **destructive**: it moves or deletes all of `src/` and `scripts/`. Never run it unless explicitly asked.
+- Add packages with `npx expo install <pkg>` (resolves SDK-compatible versions) — never plain `npm install <pkg>`. Use `npx expo install --fix` to repair version mismatches and `npx expo-doctor` to diagnose config issues.
 
-## Navigation & Routing
+## Architecture
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+- Expo Router file-based routing: every file in `src/app/` is a screen, `_layout.tsx` files are navigators. Keep non-route code (components, hooks, utils) outside `src/app/`. The root layout wraps ThemeProvider + splash; the tab bar is `src/shared/presentation/components/app-tabs.tsx` and uses **`NativeTabs` from `expo-router/native-tabs`** — not the JS `Tabs` API. Add tabs there as `<NativeTabs.Trigger name="<route>">`.
+- **Platform overrides are used deliberately**: check for a `<name>.web.tsx`/`.web.ts` twin (`app-tabs`, `animated-icon`, `use-color-scheme`) and CSS modules (`animated-icon.module.css`) before changing any cross-platform component. `src/shared/presentation/global.css` (web font variables) is imported by `src/shared/presentation/constants/theme.ts`.
+- Shared presentation-layer UI primitives (theme tokens, base components, theme hooks) live in `src/shared/presentation/` (`components/`, `constants/`, `hooks/`, `global.css`). Design tokens (Colors, Spacing, …) live in `src/shared/presentation/constants/theme.ts`. Prefer `ThemedText`/`ThemedView` (`type`, `themeColor` props) and `useTheme()` over hard-coded colors. Feature-specific UI belongs in `src/<feature>/presentation/components/`, not in `shared`.
+- Import aliases: `@/*` → `src/*`, `@/assets/*` → `assets/*` (tsconfig paths).
 
-## Building with EAS
+## Expo SDK 58 quirks
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
+- Don't trust your training data for Expo/RN APIs — they change every SDK release. Check the versioned docs (https://docs.expo.dev/versions/v58.0.0/) or the doc index with LLM corrections (https://docs.expo.dev/llms.txt) and follow its links; never answer from memory.
+- `experiments.typedRoutes` is on: route types are generated into `.expo/types` when the dev server starts. To regenerate them without starting a server, run `npx expo customize tsconfig.json`.
+- `experiments.reactCompiler` is on: components are auto-memoized. Keep render pure (Rules of React) and don't reach for manual `useMemo`/`useCallback` by default.
+- No `ios/` or `android/` directories (Continuous Native Generation) — never create or edit them; configure native behavior in `app.json` and config plugins.
+- Runs in Expo Go with current dependencies, but Expo Go only bundles its own native modules — after adding a library with native code you need a dev build (`npx expo run:ios|android`). EAS is **not** configured yet (no `eas.json`).
+- Prefer first-party Expo modules (`expo-*`) over third-party libraries.
 
-## Rules
+## Spec-driven workflow
 
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+`.agents/skills/` (tracked by `skills-lock.json`) installs the `spec` and `spec-impl` skills for spec-driven development.
+
+- **Every spec must be created inside `specs/` at the project root** — never anywhere else (not the repo root itself, `src/`, or `docs/`). This applies to the `spec` skill and to any spec written by hand.
+- Follow the naming and numbering already present in `specs/` when adding a new spec.
+- `spec-impl` only runs on a spec whose state is "Approved"; it creates a git branch named after the spec and implements it step by step.

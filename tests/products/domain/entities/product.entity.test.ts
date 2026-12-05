@@ -1,5 +1,6 @@
 import {
   createProduct,
+  updateProduct,
   type Product,
 } from '../../../../src/products/domain/entities/product.entity';
 import { DomainValidationError } from '../../../../src/shared/domain/errors/domain.errors';
@@ -224,5 +225,205 @@ describe('createProduct', () => {
         createProduct({ ...validProduct(), purchasePrice: money(129990, currency) }),
       ).not.toThrow();
     });
+  });
+});
+
+describe('updateProduct', () => {
+  test('aplica cambios parciales conservando el resto, id y createdAt', () => {
+    const original = createProduct(validProduct());
+    const updated = updateProduct(original, { name: 'Sierra circular' });
+
+    expect(updated.name).toBe('Sierra circular');
+    expect(updated.brand).toBe(original.brand);
+    expect(updated.model).toBe(original.model);
+    expect(updated.serialNumber).toBe(original.serialNumber);
+    expect(updated.categoryId).toBe(original.categoryId);
+    expect(updated.storeId).toBe(original.storeId);
+    expect(updated.purchaseDate).toBe(original.purchaseDate);
+    expect(updated.purchasePrice).toEqual(original.purchasePrice);
+    expect(updated.imageUri).toBe(original.imageUri);
+    expect(updated.notes).toBe(original.notes);
+    expect(updated.updatedAt).toBe(original.updatedAt);
+    expect(updated.id).toBe('product-1');
+    expect(updated.createdAt).toBe('2026-11-16');
+  });
+
+  test('actualiza varios campos y recorta los valores de texto', () => {
+    const updated = updateProduct(createProduct(validProduct()), {
+      name: '  Sierra circular  ',
+      brand: '  Makita  ',
+      storeId: '  store-2  ',
+      notes: '  Con estuche  ',
+    });
+
+    expect(updated.name).toBe('Sierra circular');
+    expect(updated.brand).toBe('Makita');
+    expect(updated.storeId).toBe('store-2');
+    expect(updated.notes).toBe('Con estuche');
+  });
+
+  test('conserva los opcionales de texto al omitirlos o pasar undefined', () => {
+    const original = createProduct(validProduct());
+    const updated = updateProduct(original, {
+      brand: undefined,
+      model: undefined,
+      notes: undefined,
+    });
+
+    expect(updated).toEqual(original);
+    expect(updated).not.toBe(original);
+  });
+
+  test('borra los opcionales de texto al pasar cadenas vacías o de espacios', () => {
+    const original = createProduct(validProduct());
+    const updated = updateProduct(original, {
+      brand: '',
+      model: '   ',
+      serialNumber: '',
+      storeId: '   ',
+      imageUri: '',
+      notes: '   ',
+    });
+
+    expect(updated.brand).toBeUndefined();
+    expect(updated.model).toBeUndefined();
+    expect(updated.serialNumber).toBeUndefined();
+    expect(updated.storeId).toBeUndefined();
+    expect(updated.imageUri).toBeUndefined();
+    expect(updated.notes).toBeUndefined();
+    expect(updated.name).toBe(original.name);
+    expect(updated.purchasePrice).toEqual(original.purchasePrice);
+  });
+
+  describe("'purchasePrice'", () => {
+    test('conserva el importe actual si se omite en los cambios', () => {
+      const original = createProduct(validProduct());
+      const updated = updateProduct(original, { name: 'Sierra circular' });
+
+      expect(updated.purchasePrice).toEqual({
+        amountCents: 129990,
+        currency: 'MXN',
+      });
+      expect(original.purchasePrice).toEqual({
+        amountCents: 129990,
+        currency: 'MXN',
+      });
+    });
+
+    test('establece un nuevo importe válido', () => {
+      const updated = updateProduct(createProduct(validProduct()), {
+        purchasePrice: createMoney(459900, 'USD'),
+      });
+
+      expect(updated.purchasePrice).toEqual({
+        amountCents: 459900,
+        currency: 'USD',
+      });
+    });
+
+    test('lo borra al pasarlo explícitamente como undefined', () => {
+      const updated = updateProduct(createProduct(validProduct()), {
+        purchasePrice: undefined,
+      });
+
+      expect(updated.purchasePrice).toBeUndefined();
+    });
+
+    test('puede pasar de no tener importe a tener uno', () => {
+      const original = createProduct({
+        ...validProduct(),
+        purchasePrice: undefined,
+      });
+      const updated = updateProduct(original, {
+        purchasePrice: createMoney(100, 'COP'),
+      });
+
+      expect(updated.purchasePrice).toEqual({
+        amountCents: 100,
+        currency: 'COP',
+      });
+    });
+
+    test('lo conserva como undefined si el original no lo tenía', () => {
+      const original = createProduct({
+        ...validProduct(),
+        purchasePrice: undefined,
+      });
+      const updated = updateProduct(original, { name: 'Sierra circular' });
+
+      expect(updated.purchasePrice).toBeUndefined();
+    });
+
+    test.each([-1, 0.5])(
+      'revalida el nuevo importe y lanza para amountCents=%p',
+      (amountCents) => {
+        expectDomainValidation('amountCents', () =>
+          updateProduct(createProduct(validProduct()), {
+            purchasePrice: money(amountCents, 'MXN'),
+          }),
+        );
+      },
+    );
+
+    test('revalida la nueva moneda y lanza para una no soportada', () => {
+      expectDomainValidation('currency', () =>
+        updateProduct(createProduct(validProduct()), {
+          purchasePrice: money(129990, 'GBP'),
+        }),
+      );
+    });
+  });
+
+  test("'updatedAt' es actualizable y se conserva si se omite", () => {
+    const original = createProduct(validProduct());
+    const updated = updateProduct(original, { updatedAt: '2026-12-04' });
+
+    expect(updated.updatedAt).toBe('2026-12-04');
+    expect(updated.createdAt).toBe('2026-11-16');
+
+    const untouched = updateProduct(original, { name: 'Sierra circular' });
+    expect(untouched.updatedAt).toBe(original.updatedAt);
+  });
+
+  test.each(['', '   '])(
+    "lanza DomainValidationError si el cambio de 'name' es '%p'",
+    (name) => {
+      expectDomainValidation('name', () =>
+        updateProduct(createProduct(validProduct()), { name }),
+      );
+    },
+  );
+
+  test("lanza DomainValidationError si el cambio de 'categoryId' está vacío", () => {
+    expectDomainValidation('categoryId', () =>
+      updateProduct(createProduct(validProduct()), { categoryId: '' }),
+    );
+  });
+
+  test("lanza DomainValidationError si el cambio de 'purchaseDate' es inválida", () => {
+    expectDomainValidation('purchaseDate', () =>
+      updateProduct(createProduct(validProduct()), {
+        purchaseDate: '2026-02-30',
+      }),
+    );
+  });
+
+  test('no muta el producto original', () => {
+    const original = createProduct(validProduct());
+    const updated = updateProduct(original, {
+      name: '  Sierra circular  ',
+      brand: '',
+      purchasePrice: undefined,
+      updatedAt: '2026-12-04',
+    });
+
+    expect(updated).not.toBe(original);
+    expect(original.name).toBe('Taladro percutor');
+    expect(original.brand).toBe('Bosch');
+    expect(original.purchasePrice).toEqual({
+      amountCents: 129990,
+      currency: 'MXN',
+    });
+    expect(original.updatedAt).toBe('2026-11-16');
   });
 });

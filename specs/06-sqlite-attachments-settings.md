@@ -1,6 +1,6 @@
 # SPEC 06 — Persistencia SQLite de adjuntos y configuración
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 05
 > **Date:** 2026-12-06
 > **Objective:** Añadir la migración SQLite versión 3 y los mappers y repositorios de `attachments` y `settings` con rehidratación mediante factorías y pruebas unitarias.
@@ -259,46 +259,46 @@ Los errores de SQLite llegan al llamador sin wrappers ni valores de fallback.
 
 ## Acceptance criteria
 
-- [ ] `DATABASE_VERSION` vale `3` y las migraciones V1 y V2 permanecen congeladas.
-- [ ] Una base con `user_version = 0` ejecuta V1, V2 y V3, cada una dentro de su propia `withTransactionAsync`.
-- [ ] Una base con `user_version = 1` ejecuta V2 y V3, en ese orden.
-- [ ] Una base con `user_version = 2` ejecuta solamente V3.
-- [ ] Una base con `user_version >= 3` no ejecuta ninguna sentencia.
-- [ ] La migración V3 crea exactamente `attachments` y `settings`.
-- [ ] La migración V3 termina fijando explícitamente `PRAGMA user_version = 3`.
-- [ ] Existe `attachments_owner_type_owner_id_idx` sobre `(owner_type, owner_id)`.
-- [ ] `attachments` restringe `owner_type`, `owner_id`, `kind`, `size_bytes` y `mime_type` con checks.
-- [ ] El check de MIME admite `application/pdf` e `image/*` con subtipo no vacío.
-- [ ] La asociación polimórfica utiliza solamente `owner_type` y `owner_id`, sin claves foráneas ni triggers.
-- [ ] `settings.id` solamente admite el valor `1`.
-- [ ] `settings` restringe moneda, tema, booleano de notificaciones, umbral y JSON de offsets con checks.
-- [ ] El check de offsets exige JSON válido con raíz de tipo array.
-- [ ] La migración V3 no inserta `DEFAULT_SETTINGS` ni ninguna otra fila de configuración.
-- [ ] Existen los dos mappers y los dos repositorios en las rutas exactas definidas.
-- [ ] Cada repositorio recibe `SQLiteDatabase` por constructor e implementa su contrato de dominio.
-- [ ] `toAttachment` rehidrata mediante `createAttachment` y `toSettings` mediante `createSettings`.
-- [ ] Ninguna rehidratación usa un cast directo de fila a entidad.
-- [ ] JSON mal formado produce `DomainValidationError` en `reminderOffsetsDays`.
-- [ ] JSON válido con raíz distinta de array produce `DomainValidationError` en `reminderOffsetsDays`.
-- [ ] Los elementos del array se validan con `createSettings` y sus errores se propagan sin envolverlos.
-- [ ] `notificationsEnabled` se convierte correctamente entre `boolean` e `INTEGER 0 | 1`.
-- [ ] Los mappers de configuración conservan orden, duplicados y arrays vacíos en los recorridos bidireccionales.
-- [ ] `toSettingsRow` fija siempre `id = 1`.
-- [ ] `SQLiteAttachmentRepository.findByOwner` consulta por ambas columnas con parámetros.
-- [ ] Las consultas múltiples no añaden `ORDER BY`.
-- [ ] `SQLiteAttachmentRepository.save` realiza upsert y actualiza dueño, tipo y metadatos sin modificar `created_at`.
-- [ ] `SQLiteAttachmentRepository.delete` elimina solamente la fila indicada y no falla cuando el identificador no existe.
-- [ ] `SQLiteSettingsRepository.get` devuelve `DEFAULT_SETTINGS` únicamente cuando no existe la fila singleton.
-- [ ] `SQLiteSettingsRepository.get` propaga los errores de una fila corrupta sin devolver valores por defecto.
-- [ ] `SQLiteSettingsRepository.save` realiza upsert sobre `id = 1` y actualiza los seis ajustes.
-- [ ] Todas las escrituras y consultas con valores externos utilizan parámetros, no interpolación.
-- [ ] Los errores de SQLite llegan al llamador sin wrappers ni valores de fallback.
-- [ ] Existen las cuatro suites nuevas bajo `tests/`, con rutas reflejadas desde `src/`.
-- [ ] `tests/shared/infrastructure/sqlite/migrations.test.ts` cubre los puntos de partida `0`, `1`, `2`, `3` y posterior.
-- [ ] `npm test` ejecuta las 26 suites resultantes (22 existentes y 4 nuevas) con código `0`.
-- [ ] `npx.cmd tsc --noEmit` no añade errores nuevos respecto al error preexistente documentado.
-- [ ] No se modifican entidades, value objects, errores, contratos, pantallas ni `src/app/_layout.tsx`.
-- [ ] No se añaden operaciones sobre archivos físicos, semillas de configuración, claves foráneas polimórficas, `index.ts`, cascadas, `deleteBy*`, ordenamiento ni paginación.
+- [x] `DATABASE_VERSION` vale `3` y las migraciones V1 y V2 permanecen congeladas.
+- [x] Una base con `user_version = 0` ejecuta V1, V2 y V3, cada una dentro de su propia `withTransactionAsync`.
+- [x] Una base con `user_version = 1` ejecuta V2 y V3, en ese orden.
+- [x] Una base con `user_version = 2` ejecuta solamente V3.
+- [x] Una base con `user_version >= 3` no ejecuta ninguna sentencia.
+- [x] La migración V3 crea exactamente `attachments` y `settings`.
+- [x] La migración V3 termina fijando explícitamente `PRAGMA user_version = 3`.
+- [x] Existe `attachments_owner_type_owner_id_idx` sobre `(owner_type, owner_id)`.
+- [x] `attachments` restringe `owner_type`, `owner_id`, `kind`, `size_bytes` y `mime_type` con checks.
+- [x] El check de MIME admite `application/pdf` e `image/*` con subtipo no vacío.
+- [x] La asociación polimórfica utiliza solamente `owner_type` y `owner_id`, sin claves foráneas ni triggers.
+- [x] `settings.id` solamente admite el valor `1`.
+- [x] `settings` restringe moneda, tema, booleano de notificaciones, umbral y JSON de offsets con checks.
+- [x] El check de offsets exige JSON válido con raíz de tipo array.
+- [x] La migración V3 no inserta `DEFAULT_SETTINGS` ni ninguna otra fila de configuración.
+- [x] Existen los dos mappers y los dos repositorios en las rutas exactas definidas.
+- [x] Cada repositorio recibe `SQLiteDatabase` por constructor e implementa su contrato de dominio.
+- [x] `toAttachment` rehidrata mediante `createAttachment` y `toSettings` mediante `createSettings`.
+- [x] Ninguna rehidratación usa un cast directo de fila a entidad.
+- [x] JSON mal formado produce `DomainValidationError` en `reminderOffsetsDays`.
+- [x] JSON válido con raíz distinta de array produce `DomainValidationError` en `reminderOffsetsDays`.
+- [x] Los elementos del array se validan con `createSettings` y sus errores se propagan sin envolverlos.
+- [x] `notificationsEnabled` se convierte correctamente entre `boolean` e `INTEGER 0 | 1`.
+- [x] Los mappers de configuración conservan orden, duplicados y arrays vacíos en los recorridos bidireccionales.
+- [x] `toSettingsRow` fija siempre `id = 1`.
+- [x] `SQLiteAttachmentRepository.findByOwner` consulta por ambas columnas con parámetros.
+- [x] Las consultas múltiples no añaden `ORDER BY`.
+- [x] `SQLiteAttachmentRepository.save` realiza upsert y actualiza dueño, tipo y metadatos sin modificar `created_at`.
+- [x] `SQLiteAttachmentRepository.delete` elimina solamente la fila indicada y no falla cuando el identificador no existe.
+- [x] `SQLiteSettingsRepository.get` devuelve `DEFAULT_SETTINGS` únicamente cuando no existe la fila singleton.
+- [x] `SQLiteSettingsRepository.get` propaga los errores de una fila corrupta sin devolver valores por defecto.
+- [x] `SQLiteSettingsRepository.save` realiza upsert sobre `id = 1` y actualiza los seis ajustes.
+- [x] Todas las escrituras y consultas con valores externos utilizan parámetros, no interpolación.
+- [x] Los errores de SQLite llegan al llamador sin wrappers ni valores de fallback.
+- [x] Existen las cuatro suites nuevas bajo `tests/`, con rutas reflejadas desde `src/`.
+- [x] `tests/shared/infrastructure/sqlite/migrations.test.ts` cubre los puntos de partida `0`, `1`, `2`, `3` y posterior.
+- [x] `npm test` ejecuta las 26 suites resultantes (22 existentes y 4 nuevas) con código `0`.
+- [x] `npx.cmd tsc --noEmit` no añade errores nuevos respecto al error preexistente documentado.
+- [x] No se modifican entidades, value objects, errores, contratos, pantallas ni `src/app/_layout.tsx`.
+- [x] No se añaden operaciones sobre archivos físicos, semillas de configuración, claves foráneas polimórficas, `index.ts`, cascadas, `deleteBy*`, ordenamiento ni paginación.
 
 ---
 

@@ -120,6 +120,16 @@ async function runOnVersionOneDatabase(): Promise<readonly MigrationEvent[]> {
   return events;
 }
 
+/**
+ * Ejecuta `runMigrations` sobre una base ya migrada a la versión 2
+ * (punto de partida tras publicar SPEC 05).
+ */
+async function runOnVersionTwoDatabase(): Promise<readonly MigrationEvent[]> {
+  const { db, events } = createDatabaseDouble(2);
+  await runMigrations(db);
+  return events;
+}
+
 /** Sentencias de V1 (transacción 0) sobre una base nueva. */
 async function v1Statements(): Promise<readonly StatementEvent[]> {
   return transactionStatements(await runOnFreshDatabase(), 0);
@@ -127,12 +137,17 @@ async function v1Statements(): Promise<readonly StatementEvent[]> {
 
 /** Sentencias de V2 puras, sobre una base con `user_version = 1`. */
 async function v2Statements(): Promise<readonly StatementEvent[]> {
-  return statementEvents(await runOnVersionOneDatabase());
+  return transactionStatements(await runOnVersionOneDatabase(), 0);
+}
+
+/** Sentencias de V3 puras, sobre una base con `user_version = 2`. */
+async function v3Statements(): Promise<readonly StatementEvent[]> {
+  return statementEvents(await runOnVersionTwoDatabase());
 }
 
 describe('DATABASE_VERSION', () => {
-  test('es 2 (versión congelada al terminar esta spec)', () => {
-    expect(DATABASE_VERSION).toBe(2);
+  test('es 3 (versión congelada al terminar esta spec)', () => {
+    expect(DATABASE_VERSION).toBe(3);
   });
 });
 
@@ -166,21 +181,25 @@ describe('runMigrations', () => {
 
     await runMigrations(db);
 
-    expect(withTransactionAsync).toHaveBeenCalledTimes(2);
+    expect(withTransactionAsync).toHaveBeenCalledTimes(3);
     expect(statementEvents(events).length).toBeGreaterThan(0);
   });
 
   describe('base nueva (user_version = 0)', () => {
-    test('ejecuta V1 y después V2, cada una en su propia transacción', async () => {
+    test('ejecuta V1, V2 y V3, cada una en su propia transacción', async () => {
       const events = await runOnFreshDatabase();
 
       const kinds = events.map((event) => event.kind);
       expect(kinds[0]).toBe('begin');
       expect(kinds[kinds.length - 1]).toBe('commit');
-      expect(kinds.filter((kind) => kind === 'begin')).toHaveLength(2);
-      expect(kinds.filter((kind) => kind === 'commit')).toHaveLength(2);
-      // V1 compromete su transacción antes de abrir la de V2.
-      expect(kinds.indexOf('commit')).toBeLessThan(kinds.lastIndexOf('begin'));
+      expect(kinds.filter((kind) => kind !== 'statement')).toEqual([
+        'begin',
+        'commit',
+        'begin',
+        'commit',
+        'begin',
+        'commit',
+      ]);
     });
 
     test('V1 termina fijando PRAGMA user_version = 1 de forma explícita', async () => {
@@ -194,6 +213,13 @@ describe('runMigrations', () => {
 
       expect(v2.length).toBeGreaterThan(0);
       expect(v2[v2.length - 1]?.source).toBe('PRAGMA user_version = 2');
+    });
+
+    test('V3 se ejecuta como tercera transacción y termina en PRAGMA user_version = 3', async () => {
+      const v3 = transactionStatements(await runOnFreshDatabase(), 2);
+
+      expect(v3.length).toBeGreaterThan(0);
+      expect(v3[v3.length - 1]?.source).toBe('PRAGMA user_version = 3');
     });
 
     test('crea exactamente las tablas categories, stores y products en V1', async () => {
@@ -285,14 +311,25 @@ describe('runMigrations', () => {
   });
 
   describe('base con user_version = 1', () => {
-    test('ejecuta solamente V2 dentro de una única transacción', async () => {
+    test('ejecuta V2 y después V3, cada una en su propia transacción', async () => {
       const { db, events, withTransactionAsync } = createDatabaseDouble(1);
 
       await runMigrations(db);
 
-      expect(withTransactionAsync).toHaveBeenCalledTimes(1);
+      expect(withTransactionAsync).toHaveBeenCalledTimes(2);
       expect(events[0]).toEqual({ kind: 'begin' });
       expect(events[events.length - 1]).toEqual({ kind: 'commit' });
+      expect(
+        events
+          .filter((event) => event.kind !== 'statement')
+          .map((event) => event.kind),
+      ).toEqual(['begin', 'commit', 'begin', 'commit']);
+      expect(transactionStatements(events, 0).at(-1)?.source).toBe(
+        'PRAGMA user_version = 2',
+      );
+      expect(transactionStatements(events, 1).at(-1)?.source).toBe(
+        'PRAGMA user_version = 3',
+      );
     });
 
     test('ejecuta exactamente las siete sentencias de V2', async () => {
@@ -330,6 +367,51 @@ describe('runMigrations', () => {
 
       expect(statements[statements.length - 1]?.source).toBe(
         'PRAGMA user_version = 2',
+      );
+    });
+  });
+
+  describe('base con user_version = 2', () => {
+    test('ejecuta solamente V3 dentro de una única transacción', async () => {
+      const { db, events, withTransactionAsync } = createDatabaseDouble(2);
+
+      await runMigrations(db);
+
+      expect(withTransactionAsync).toHaveBeenCalledTimes(1);
+      expect(events[0]).toEqual({ kind: 'begin' });
+      expect(events[events.length - 1]).toEqual({ kind: 'commit' });
+    });
+
+    test('ejecuta exactamente las cuatro sentencias de V3', async () => {
+      const statements = await v3Statements();
+
+      // 2 tablas + 1 índice + PRAGMA user_version = 3.
+      expect(statements).toHaveLength(4);
+    });
+
+    test('no re-ejecuta ninguna sentencia de V1 ni V2', async () => {
+      const sources = (await v3Statements()).map((event) => event.source);
+
+      expect(
+        sources.some((source) =>
+          /CREATE TABLE (categories|stores|products|warranties|reminders|claims)/.test(
+            source,
+          ),
+        ),
+      ).toBe(false);
+      expect(sources.some((source) => source.includes('CREATE TRIGGER'))).toBe(
+        false,
+      );
+      expect(sources.some((source) => source.includes('INSERT'))).toBe(false);
+      expect(sources).not.toContain('PRAGMA user_version = 1');
+      expect(sources).not.toContain('PRAGMA user_version = 2');
+    });
+
+    test('termina actualizando PRAGMA user_version = 3', async () => {
+      const statements = await v3Statements();
+
+      expect(statements[statements.length - 1]?.source).toBe(
+        'PRAGMA user_version = 3',
       );
     });
   });
@@ -439,6 +521,118 @@ describe('runMigrations', () => {
       );
       expect(claimsTable).toContain('AND resolved_at IS NULL');
       expect(claimsTable).toContain('AND resolution IS NULL');
+    });
+  });
+
+  describe('migración V3 (objetos nuevos)', () => {
+    test('crea exactamente las tablas attachments y settings', async () => {
+      const createTableEvents = (await v3Statements()).filter((event) =>
+        event.source.includes('CREATE TABLE'),
+      );
+
+      const tableNames = createTableEvents.map(
+        (event) => /CREATE TABLE (\w+)/.exec(event.source)?.[1],
+      );
+
+      expect(createTableEvents).toHaveLength(2);
+      expect(tableNames).toEqual(['attachments', 'settings']);
+    });
+
+    test('crea el índice compuesto de adjuntos por tipo e identificador de dueño', async () => {
+      const indexStatements = (await v3Statements())
+        .map((event) => event.source)
+        .filter((source) => source.includes('CREATE INDEX'));
+
+      expect(indexStatements).toHaveLength(1);
+      expect(indexStatements[0]).toContain(
+        'CREATE INDEX attachments_owner_type_owner_id_idx',
+      );
+      expect(indexStatements[0]).toContain(
+        'ON attachments(owner_type, owner_id)',
+      );
+    });
+
+    test('attachments persiste la asociación polimórfica sin claves foráneas ni triggers', async () => {
+      const statements = await v3Statements();
+      const attachmentsTable = statements
+        .map((event) => event.source)
+        .find((source) => source.includes('CREATE TABLE attachments'));
+
+      expect(attachmentsTable).toContain('owner_type TEXT NOT NULL');
+      expect(attachmentsTable).toContain('owner_id TEXT NOT NULL');
+      expect(attachmentsTable).not.toContain('product_id');
+      expect(attachmentsTable).not.toContain('warranty_id');
+      expect(attachmentsTable).not.toContain('claim_id');
+      expect(attachmentsTable).not.toContain('FOREIGN KEY');
+      expect(
+        statements.some((event) => event.source.includes('CREATE TRIGGER')),
+      ).toBe(false);
+    });
+
+    test('attachments declara los checks de dueño, tipo y tamaño', async () => {
+      const attachmentsTable = (await v3Statements())
+        .map((event) => event.source)
+        .find((source) => source.includes('CREATE TABLE attachments'));
+
+      expect(attachmentsTable).toContain(
+        "CHECK (owner_type IN ('product', 'warranty', 'claim'))",
+      );
+      expect(attachmentsTable).toContain(
+        'CHECK (length(trim(owner_id)) > 0)',
+      );
+      expect(attachmentsTable).toContain("'receipt', 'invoice', 'warranty_card'");
+      expect(attachmentsTable).toContain("'manual', 'photo', 'other'");
+      expect(attachmentsTable).toContain(
+        'CHECK (size_bytes BETWEEN 1 AND 10485760)',
+      );
+    });
+
+    test('attachments admite PDF e imágenes con subtipo no vacío', async () => {
+      const attachmentsTable = (await v3Statements())
+        .map((event) => event.source)
+        .find((source) => source.includes('CREATE TABLE attachments'));
+
+      expect(attachmentsTable).toContain("mime_type = 'application/pdf'");
+      expect(attachmentsTable).toContain("mime_type GLOB 'image/?*'");
+    });
+
+    test('settings solamente admite la fila singleton y restringe sus valores', async () => {
+      const settingsTable = (await v3Statements())
+        .map((event) => event.source)
+        .find((source) => source.includes('CREATE TABLE settings'));
+
+      expect(settingsTable).toContain('CHECK (id = 1)');
+      expect(settingsTable).toContain(
+        "CHECK (currency IN ('MXN', 'USD', 'EUR', 'COP', 'ARS', 'CLP', 'PEN'))",
+      );
+      expect(settingsTable).toContain(
+        'CHECK (notifications_enabled IN (0, 1))',
+      );
+      expect(settingsTable).toContain(
+        "CHECK (theme IN ('system', 'light', 'dark'))",
+      );
+      expect(settingsTable).toContain(
+        'CHECK (expiring_threshold_days >= 0)',
+      );
+    });
+
+    test('settings exige offsets con JSON válido y raíz de tipo array', async () => {
+      const settingsTable = (await v3Statements())
+        .map((event) => event.source)
+        .find((source) => source.includes('CREATE TABLE settings'));
+
+      expect(settingsTable).toContain('json_valid(reminder_offsets_days)');
+      expect(settingsTable).toContain(
+        "json_type(reminder_offsets_days) = 'array'",
+      );
+    });
+
+    test('no inserta DEFAULT_SETTINGS ni ninguna otra fila durante V3', async () => {
+      const statements = await v3Statements();
+
+      expect(
+        statements.some((event) => /^\s*INSERT/i.test(event.source)),
+      ).toBe(false);
     });
   });
 });

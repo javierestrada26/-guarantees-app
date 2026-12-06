@@ -9,10 +9,10 @@ import { SYSTEM_CATEGORY_SEEDS } from '../../../categories/domain/entities/categ
  * vuelve a ejecutar ninguna migración. Las specs futuras que añadan
  * tablas deben incrementar este número y encadenar su migración
  * incremental: cada versión publicada queda congelada con su
- * `PRAGMA user_version` explícito (la 1 al cerrar su spec, la 2 al
- * cerrar esta).
+ * `PRAGMA user_version` explícito (la 1 y la 2 al cerrar sus specs,
+ * la 3 al cerrar esta).
  */
-export const DATABASE_VERSION = 2;
+export const DATABASE_VERSION = 3;
 
 const CREATE_CATEGORIES_TABLE = `
 CREATE TABLE categories (
@@ -203,6 +203,57 @@ const CREATE_CLAIMS_WARRANTY_ID_INDEX = `
 CREATE INDEX claims_warranty_id_idx ON claims(warranty_id);
 `;
 
+const CREATE_ATTACHMENTS_TABLE = `
+CREATE TABLE attachments (
+  id TEXT PRIMARY KEY NOT NULL,
+  owner_type TEXT NOT NULL
+    CHECK (owner_type IN ('product', 'warranty', 'claim')),
+  owner_id TEXT NOT NULL
+    CHECK (length(trim(owner_id)) > 0),
+  kind TEXT NOT NULL
+    CHECK (kind IN (
+      'receipt', 'invoice', 'warranty_card',
+      'manual', 'photo', 'other'
+    )),
+  file_uri TEXT NOT NULL,
+  file_name TEXT NOT NULL,
+  mime_type TEXT NOT NULL
+    CHECK (
+      mime_type = 'application/pdf'
+      OR mime_type GLOB 'image/?*'
+    ),
+  size_bytes INTEGER NOT NULL
+    CHECK (size_bytes BETWEEN 1 AND 10485760),
+  created_at TEXT NOT NULL
+);
+`;
+
+const CREATE_SETTINGS_TABLE = `
+CREATE TABLE settings (
+  id INTEGER PRIMARY KEY NOT NULL
+    CHECK (id = 1),
+  currency TEXT NOT NULL
+    CHECK (currency IN ('MXN', 'USD', 'EUR', 'COP', 'ARS', 'CLP', 'PEN')),
+  locale TEXT NOT NULL,
+  reminder_offsets_days TEXT NOT NULL
+    CHECK (
+      json_valid(reminder_offsets_days)
+      AND json_type(reminder_offsets_days) = 'array'
+    ),
+  notifications_enabled INTEGER NOT NULL
+    CHECK (notifications_enabled IN (0, 1)),
+  theme TEXT NOT NULL
+    CHECK (theme IN ('system', 'light', 'dark')),
+  expiring_threshold_days INTEGER NOT NULL
+    CHECK (expiring_threshold_days >= 0)
+);
+`;
+
+const CREATE_ATTACHMENTS_OWNER_INDEX = `
+CREATE INDEX attachments_owner_type_owner_id_idx
+ON attachments(owner_type, owner_id);
+`;
+
 /**
  * Migración inicial (versión 1): tablas `categories`, `stores` y
  * `products`, índices por categoría y tienda, triggers de protección de
@@ -269,6 +320,29 @@ async function migrateToV2(db: SQLiteDatabase): Promise<void> {
 }
 
 /**
+ * Migración V3: tablas `attachments` y `settings`, índice compuesto por
+ * dueño y actualización a `PRAGMA user_version = 3`, todo dentro de una
+ * transacción propia.
+ *
+ * - La asociación polimórfica de adjuntos no declara claves foráneas ni
+ *   triggers porque puede apuntar a productos, garantías o reclamaciones.
+ * - `settings` solamente admite la fila singleton `id = 1`; la migración
+ *   no inserta configuración inicial.
+ * - Los checks replican las invariantes estructurales del dominio. La
+ *   validación de los elementos de `reminder_offsets_days` pertenece a
+ *   la factoría de `Settings`.
+ */
+async function migrateToV3(db: SQLiteDatabase): Promise<void> {
+  await db.withTransactionAsync(async () => {
+    await db.runAsync(CREATE_ATTACHMENTS_TABLE);
+    await db.runAsync(CREATE_SETTINGS_TABLE);
+    await db.runAsync(CREATE_ATTACHMENTS_OWNER_INDEX);
+
+    await db.runAsync('PRAGMA user_version = 3');
+  });
+}
+
+/**
  * Aplica las migraciones pendientes sobre una conexión abierta.
  *
  * - Lee la versión actual con `PRAGMA user_version`.
@@ -276,8 +350,9 @@ async function migrateToV2(db: SQLiteDatabase): Promise<void> {
  * - Cada versión se aplica con `withTransactionAsync`: si algo falla,
  *   la versión no se guarda y la migración se reintenta en la próxima
  *   apertura desde el último `user_version` comprometido.
- * - Una base con `user_version = 0` ejecuta V1 y después V2; una base
- *   con `user_version = 1` ejecuta solamente V2.
+ * - Una base con `user_version = 0` ejecuta V1, V2 y V3; una base con
+ *   `user_version = 1` ejecuta V2 y V3; una base con `user_version = 2`
+ *   ejecuta solamente V3.
  */
 export async function runMigrations(db: SQLiteDatabase): Promise<void> {
   const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
@@ -293,5 +368,9 @@ export async function runMigrations(db: SQLiteDatabase): Promise<void> {
 
   if (currentVersion < 2) {
     await migrateToV2(db);
+  }
+
+  if (currentVersion < 3) {
+    await migrateToV3(db);
   }
 }

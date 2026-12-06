@@ -9,8 +9,9 @@ import {
 
 /**
  * Doble de `SQLiteDatabase` que graba los eventos en orden:
- * `begin` → sentencias → `commit`. Así se puede comprobar que toda la
- * migración se ejecuta dentro de `withTransactionAsync`.
+ * `begin` → sentencias → `commit`. Así se puede comprobar que cada
+ * versión de la migración se ejecuta dentro de su propia
+ * `withTransactionAsync`.
  */
 interface StatementEvent {
   readonly kind: 'statement';
@@ -29,6 +30,40 @@ function statementEvents(
   return events.filter(
     (event): event is StatementEvent => event.kind === 'statement',
   );
+}
+
+/**
+ * Sentencias de la enésima transacción (indexada desde 0) entre los
+ * eventos grabados: las que quedan entre el marcador `begin` número
+ * `index` y su `commit` correspondiente. Devuelve `[]` si no existe.
+ */
+function transactionStatements(
+  events: readonly MigrationEvent[],
+  index: number,
+): readonly StatementEvent[] {
+  const beginPositions: number[] = [];
+  events.forEach((event, position) => {
+    if (event.kind === 'begin') {
+      beginPositions.push(position);
+    }
+  });
+
+  const begin = beginPositions[index];
+  if (begin === undefined) {
+    return [];
+  }
+
+  const statements: StatementEvent[] = [];
+  for (let position = begin + 1; position < events.length; position += 1) {
+    const event = events[position];
+    if (event.kind === 'commit') {
+      break;
+    }
+    if (event.kind === 'statement') {
+      statements.push(event);
+    }
+  }
+  return statements;
 }
 
 /**
@@ -75,9 +110,29 @@ async function runOnFreshDatabase(): Promise<readonly MigrationEvent[]> {
   return events;
 }
 
+/**
+ * Ejecuta `runMigrations` sobre una base ya migrada a la versión 1
+ * (punto de partida tras publicar SPEC 04).
+ */
+async function runOnVersionOneDatabase(): Promise<readonly MigrationEvent[]> {
+  const { db, events } = createDatabaseDouble(1);
+  await runMigrations(db);
+  return events;
+}
+
+/** Sentencias de V1 (transacción 0) sobre una base nueva. */
+async function v1Statements(): Promise<readonly StatementEvent[]> {
+  return transactionStatements(await runOnFreshDatabase(), 0);
+}
+
+/** Sentencias de V2 puras, sobre una base con `user_version = 1`. */
+async function v2Statements(): Promise<readonly StatementEvent[]> {
+  return statementEvents(await runOnVersionOneDatabase());
+}
+
 describe('DATABASE_VERSION', () => {
-  test('es 1 (versión congelada al terminar esta spec)', () => {
-    expect(DATABASE_VERSION).toBe(1);
+  test('es 2 (versión congelada al terminar esta spec)', () => {
+    expect(DATABASE_VERSION).toBe(2);
   });
 });
 
@@ -111,23 +166,40 @@ describe('runMigrations', () => {
 
     await runMigrations(db);
 
-    expect(withTransactionAsync).toHaveBeenCalledTimes(1);
+    expect(withTransactionAsync).toHaveBeenCalledTimes(2);
     expect(statementEvents(events).length).toBeGreaterThan(0);
   });
 
-  describe('migración inicial (user_version = 0)', () => {
-    test('ejecuta toda la migración dentro de withTransactionAsync', async () => {
+  describe('base nueva (user_version = 0)', () => {
+    test('ejecuta V1 y después V2, cada una en su propia transacción', async () => {
       const events = await runOnFreshDatabase();
 
-      expect(events[0]).toEqual({ kind: 'begin' });
-      expect(events[events.length - 1]).toEqual({ kind: 'commit' });
-      expect(statementEvents(events).length).toBe(events.length - 2);
+      const kinds = events.map((event) => event.kind);
+      expect(kinds[0]).toBe('begin');
+      expect(kinds[kinds.length - 1]).toBe('commit');
+      expect(kinds.filter((kind) => kind === 'begin')).toHaveLength(2);
+      expect(kinds.filter((kind) => kind === 'commit')).toHaveLength(2);
+      // V1 compromete su transacción antes de abrir la de V2.
+      expect(kinds.indexOf('commit')).toBeLessThan(kinds.lastIndexOf('begin'));
     });
 
-    test('crea exactamente las tablas categories, stores y products', async () => {
-      const createTableEvents = statementEvents(
-        await runOnFreshDatabase(),
-      ).filter((event) => event.source.includes('CREATE TABLE'));
+    test('V1 termina fijando PRAGMA user_version = 1 de forma explícita', async () => {
+      const v1 = await v1Statements();
+
+      expect(v1[v1.length - 1]?.source).toBe('PRAGMA user_version = 1');
+    });
+
+    test('V2 se ejecuta como segunda transacción y termina en PRAGMA user_version = 2', async () => {
+      const v2 = transactionStatements(await runOnFreshDatabase(), 1);
+
+      expect(v2.length).toBeGreaterThan(0);
+      expect(v2[v2.length - 1]?.source).toBe('PRAGMA user_version = 2');
+    });
+
+    test('crea exactamente las tablas categories, stores y products en V1', async () => {
+      const createTableEvents = (await v1Statements()).filter((event) =>
+        event.source.includes('CREATE TABLE'),
+      );
 
       const tableNames = createTableEvents.map(
         (event) => /CREATE TABLE (\w+)/.exec(event.source)?.[1],
@@ -138,7 +210,7 @@ describe('runMigrations', () => {
     });
 
     test('products declara claves foráneas ON DELETE RESTRICT y la paridad del precio', async () => {
-      const productsTable = statementEvents(await runOnFreshDatabase())
+      const productsTable = (await v1Statements())
         .map((event) => event.source)
         .find((source) => source.includes('CREATE TABLE products'));
 
@@ -153,8 +225,8 @@ describe('runMigrations', () => {
       expect(productsTable).toContain('purchase_price_currency IS NOT NULL');
     });
 
-    test('crea los índices por categoría y por tienda', async () => {
-      const indexNames = statementEvents(await runOnFreshDatabase())
+    test('crea los índices por categoría y por tienda en V1', async () => {
+      const indexNames = (await v1Statements())
         .filter((event) => event.source.includes('CREATE INDEX'))
         .map((event) => /CREATE INDEX (\w+)/.exec(event.source)?.[1]);
 
@@ -164,8 +236,8 @@ describe('runMigrations', () => {
       ]);
     });
 
-    test('crea los triggers que protegen las categorías del sistema', async () => {
-      const triggerSources = statementEvents(await runOnFreshDatabase())
+    test('crea los triggers que protegen las categorías del sistema en V1', async () => {
+      const triggerSources = (await v1Statements())
         .filter((event) => event.source.includes('CREATE TRIGGER'))
         .map((event) => event.source);
 
@@ -192,8 +264,8 @@ describe('runMigrations', () => {
       expect(deleteGuard).toContain('RAISE(ABORT');
     });
 
-    test('siembra las cuatro semillas con INSERT OR IGNORE y parámetros', async () => {
-      const seedEvents = statementEvents(await runOnFreshDatabase()).filter(
+    test('siembra las cuatro semillas con INSERT OR IGNORE y parámetros en V1', async () => {
+      const seedEvents = (await v1Statements()).filter(
         (event) => event.source.includes('INSERT OR IGNORE INTO categories'),
       );
 
@@ -210,13 +282,163 @@ describe('runMigrations', () => {
         ]);
       });
     });
+  });
 
-    test('termina actualizando PRAGMA user_version a 1', async () => {
-      const statements = statementEvents(await runOnFreshDatabase());
+  describe('base con user_version = 1', () => {
+    test('ejecuta solamente V2 dentro de una única transacción', async () => {
+      const { db, events, withTransactionAsync } = createDatabaseDouble(1);
+
+      await runMigrations(db);
+
+      expect(withTransactionAsync).toHaveBeenCalledTimes(1);
+      expect(events[0]).toEqual({ kind: 'begin' });
+      expect(events[events.length - 1]).toEqual({ kind: 'commit' });
+    });
+
+    test('ejecuta exactamente las siete sentencias de V2', async () => {
+      const statements = await v2Statements();
+
+      // 3 tablas + 3 índices + PRAGMA user_version = 2.
+      expect(statements).toHaveLength(7);
+    });
+
+    test('no re-ejecuta ninguna sentencia de V1', async () => {
+      const sources = (await v2Statements()).map((event) => event.source);
+
+      expect(
+        sources.some((source) => source.includes('CREATE TABLE categories')),
+      ).toBe(false);
+      expect(
+        sources.some((source) => source.includes('CREATE TABLE stores')),
+      ).toBe(false);
+      expect(
+        sources.some((source) => source.includes('CREATE TABLE products')),
+      ).toBe(false);
+      expect(
+        sources.some((source) => source.includes('CREATE TRIGGER')),
+      ).toBe(false);
+      expect(
+        sources.some((source) => source.includes('INSERT OR IGNORE')),
+      ).toBe(false);
+      expect(
+        sources.some((source) => source.includes('PRAGMA user_version = 1')),
+      ).toBe(false);
+    });
+
+    test('termina actualizando PRAGMA user_version = 2', async () => {
+      const statements = await v2Statements();
 
       expect(statements[statements.length - 1]?.source).toBe(
-        'PRAGMA user_version = 1',
+        'PRAGMA user_version = 2',
       );
+    });
+  });
+
+  describe('migración V2 (objetos nuevos)', () => {
+    test('crea exactamente las tablas warranties, reminders y claims', async () => {
+      const createTableEvents = (await v2Statements()).filter((event) =>
+        event.source.includes('CREATE TABLE'),
+      );
+
+      const tableNames = createTableEvents.map(
+        (event) => /CREATE TABLE (\w+)/.exec(event.source)?.[1],
+      );
+
+      expect(createTableEvents).toHaveLength(3);
+      expect(tableNames).toEqual(['warranties', 'reminders', 'claims']);
+    });
+
+    test('crea los índices por producto y por garantía', async () => {
+      const indexNames = (await v2Statements())
+        .filter((event) => event.source.includes('CREATE INDEX'))
+        .map((event) => /CREATE INDEX (\w+)/.exec(event.source)?.[1]);
+
+      expect(indexNames).toEqual([
+        'warranties_product_id_idx',
+        'reminders_warranty_id_idx',
+        'claims_warranty_id_idx',
+      ]);
+    });
+
+    test('warranties declara la clave foránea restrictiva y sus checks', async () => {
+      const warrantiesTable = (await v2Statements())
+        .map((event) => event.source)
+        .find((source) => source.includes('CREATE TABLE warranties'));
+
+      expect(warrantiesTable).toContain(
+        'FOREIGN KEY (product_id) REFERENCES products(id)',
+      );
+      expect(warrantiesTable).toContain('ON DELETE RESTRICT');
+      expect(warrantiesTable).toContain(
+        "CHECK (type IN ('manufacturer', 'store', 'extended'))",
+      );
+      expect(warrantiesTable).toContain(
+        'CHECK (duration_months BETWEEN 1 AND 240)',
+      );
+      expect(warrantiesTable).toContain('CHECK (is_archived IN (0, 1))');
+    });
+
+    test('warranties persiste end_date como columna derivada y no tiene columna de estado', async () => {
+      const warrantiesTable = (await v2Statements())
+        .map((event) => event.source)
+        .find((source) => source.includes('CREATE TABLE warranties'));
+
+      expect(warrantiesTable).toContain('end_date TEXT NOT NULL');
+      // WarrantyStatus nunca se persiste: se calcula con getWarrantyStatus.
+      expect(warrantiesTable).not.toContain('status');
+    });
+
+    test('reminders declara la clave foránea restrictiva y sus checks', async () => {
+      const remindersTable = (await v2Statements())
+        .map((event) => event.source)
+        .find((source) => source.includes('CREATE TABLE reminders'));
+
+      expect(remindersTable).toContain(
+        'FOREIGN KEY (warranty_id) REFERENCES warranties(id)',
+      );
+      expect(remindersTable).toContain('ON DELETE RESTRICT');
+      expect(remindersTable).toContain('CHECK (offset_days > 0)');
+      expect(remindersTable).toContain(
+        "CHECK (status IN ('scheduled', 'sent', 'cancelled'))",
+      );
+    });
+
+    test('reminders persiste fire_at como columna derivada y notification_id opcional', async () => {
+      const remindersTable = (await v2Statements())
+        .map((event) => event.source)
+        .find((source) => source.includes('CREATE TABLE reminders'));
+
+      expect(remindersTable).toContain('fire_at TEXT NOT NULL');
+      expect(remindersTable).toContain('notification_id TEXT');
+    });
+
+    test('claims declara la clave foránea restrictiva y el check de status', async () => {
+      const claimsTable = (await v2Statements())
+        .map((event) => event.source)
+        .find((source) => source.includes('CREATE TABLE claims'));
+
+      expect(claimsTable).toContain(
+        'FOREIGN KEY (warranty_id) REFERENCES warranties(id)',
+      );
+      expect(claimsTable).toContain('ON DELETE RESTRICT');
+      expect(claimsTable).toContain(
+        "CHECK (status IN ('open', 'in_progress', 'resolved', 'rejected'))",
+      );
+    });
+
+    test('claims exige resolved_at en los estados finales y lo prohíbe en los abiertos', async () => {
+      const claimsTable = (await v2Statements())
+        .map((event) => event.source)
+        .find((source) => source.includes('CREATE TABLE claims'));
+
+      expect(claimsTable).toContain(
+        "(status IN ('resolved', 'rejected') AND resolved_at IS NOT NULL)",
+      );
+      expect(claimsTable).toContain(
+        "(status IN ('open', 'in_progress')",
+      );
+      expect(claimsTable).toContain('AND resolved_at IS NULL');
+      expect(claimsTable).toContain('AND resolution IS NULL');
     });
   });
 });

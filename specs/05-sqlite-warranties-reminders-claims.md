@@ -1,6 +1,6 @@
 # SPEC 05 — Persistencia SQLite de garantías, recordatorios y reclamaciones
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 04
 > **Date:** 2026-12-05
 > **Objective:** Añadir la migración SQLite versión 2 y los mappers y repositorios de `warranties`, `reminders` y `claims` con rehidratación mediante factorías y pruebas unitarias.
@@ -248,41 +248,41 @@ Columnas actualizables por `save`:
 
 ## Acceptance criteria
 
-- [ ] `DATABASE_VERSION` vale `2` y `migrateToV1` fija `PRAGMA user_version = 1` de forma explícita.
-- [ ] Una base con `user_version = 0` ejecuta V1 y V2, cada una dentro de su propia `withTransactionAsync`.
-- [ ] Una base con `user_version = 1` ejecuta solamente V2 y actualiza a `PRAGMA user_version = 2`.
-- [ ] Una base con `user_version >= 2` no ejecuta ninguna sentencia.
-- [ ] La migración V2 crea exactamente `warranties`, `reminders` y `claims`.
-- [ ] Existen los índices `warranties_product_id_idx`, `reminders_warranty_id_idx` y `claims_warranty_id_idx`.
-- [ ] Las tres claves foráneas usan `ON DELETE RESTRICT`.
-- [ ] `warranties` restringe `type`, `duration_months` e `is_archived` con checks.
-- [ ] `reminders` restringe `offset_days` y `status` con checks.
-- [ ] `claims` restringe `status` y la coherencia entre estados finales y `resolved_at` con checks.
-- [ ] `warranties.end_date` y `reminders.fire_at` se persisten y se recalculan durante la rehidratación.
-- [ ] No existe ninguna columna para `WarrantyStatus`.
-- [ ] Existen los tres mappers y los tres repositorios en las rutas exactas definidas.
-- [ ] Cada repositorio recibe `SQLiteDatabase` por constructor e implementa su contrato de dominio.
-- [ ] Las lecturas usan `INNER JOIN` y obtienen el contexto de los padres sin consultas adicionales.
-- [ ] `toWarranty` reconstruye mediante `createWarranty` con la fecha de compra unida.
-- [ ] `toReminder` reconstruye mediante `createReminder` con el fin de garantía unido.
-- [ ] `toClaim` reconstruye mediante `openClaim` y `updateClaimStatus` con umbral `0`.
-- [ ] Ninguna rehidratación usa un cast directo de fila a entidad.
-- [ ] `findById` devuelve `null` cuando no encuentra la fila.
-- [ ] Todas las escrituras y consultas con valores externos utilizan parámetros, no interpolación.
-- [ ] `save` realiza upsert y no modifica `product_id`, `warranty_id`, `created_at` ni `opened_at` al actualizar.
-- [ ] El upsert de `Warranty` actualiza solamente los campos modificables y `end_date`.
-- [ ] El upsert de `Reminder` actualiza solamente `notification_id` y `status`.
-- [ ] El upsert de `Claim` actualiza solamente `status`, `resolved_at`, `resolution` y `updated_at`.
-- [ ] `delete` no falla cuando el identificador no existe.
-- [ ] Los mappers convierten correctamente fechas, opcionales y booleanos.
-- [ ] Los errores de SQLite y de las factorías llegan al llamador sin wrappers ni valores de fallback.
-- [ ] Existen las seis suites nuevas bajo `tests/`, con rutas reflejadas desde `src/`.
-- [ ] `tests/shared/infrastructure/sqlite/migrations.test.ts` cubre los puntos de partida `0`, `1`, `2` y posterior.
-- [ ] `npm test` ejecuta las 22 suites resultantes (16 existentes y 6 nuevas) con código `0`.
-- [ ] `npx.cmd tsc --noEmit` no añade errores nuevos respecto al error preexistente documentado.
-- [ ] No se modifican entidades, value objects, errores, contratos, pantallas ni `src/app/_layout.tsx`.
-- [ ] No se crean tablas o repositorios de `attachments` y `settings`.
-- [ ] No se añaden `index.ts`, cascadas, `deleteBy*`, ordenamiento ni paginación.
+- [x] `DATABASE_VERSION` vale `2` y `migrateToV1` fija `PRAGMA user_version = 1` de forma explícita.
+- [x] Una base con `user_version = 0` ejecuta V1 y V2, cada una dentro de su propia `withTransactionAsync`.
+- [x] Una base con `user_version = 1` ejecuta solamente V2 y actualiza a `PRAGMA user_version = 2`.
+- [x] Una base con `user_version >= 2` no ejecuta ninguna sentencia.
+- [x] La migración V2 crea exactamente `warranties`, `reminders` y `claims`.
+- [x] Existen los índices `warranties_product_id_idx`, `reminders_warranty_id_idx` y `claims_warranty_id_idx`.
+- [x] Las tres claves foráneas usan `ON DELETE RESTRICT`.
+- [x] `warranties` restringe `type`, `duration_months` e `is_archived` con checks.
+- [x] `reminders` restringe `offset_days` y `status` con checks.
+- [x] `claims` restringe `status` y la coherencia entre estados finales y `resolved_at` con checks.
+- [x] `warranties.end_date` y `reminders.fire_at` se persisten y se recalculan durante la rehidratación.
+- [x] No existe ninguna columna para `WarrantyStatus`.
+- [x] Existen los tres mappers y los tres repositorios en las rutas exactas definidas.
+- [x] Cada repositorio recibe `SQLiteDatabase` por constructor e implementa su contrato de dominio.
+- [x] Las lecturas usan `INNER JOIN` y obtienen el contexto de los padres sin consultas adicionales.
+- [x] `toWarranty` reconstruye mediante `createWarranty` con la fecha de compra unida.
+- [x] `toReminder` reconstruye mediante `createReminder` con el fin de garantía unido.
+- [x] `toClaim` reconstruye mediante `openClaim` y `updateClaimStatus` con umbral `0`.
+- [x] Ninguna rehidratación usa un cast directo de fila a entidad.
+- [x] `findById` devuelve `null` cuando no encuentra la fila.
+- [x] Todas las escrituras y consultas con valores externos utilizan parámetros, no interpolación.
+- [x] `save` realiza upsert y no modifica `product_id`, `warranty_id`, `created_at` ni `opened_at` al actualizar.
+- [x] El upsert de `Warranty` actualiza solamente los campos modificables y `end_date`.
+- [x] El upsert de `Reminder` actualiza solamente `notification_id` y `status`.
+- [x] El upsert de `Claim` actualiza solamente `status`, `resolved_at`, `resolution` y `updated_at`.
+- [x] `delete` no falla cuando el identificador no existe.
+- [x] Los mappers convierten correctamente fechas, opcionales y booleanos.
+- [x] Los errores de SQLite y de las factorías llegan al llamador sin wrappers ni valores de fallback.
+- [x] Existen las seis suites nuevas bajo `tests/`, con rutas reflejadas desde `src/`.
+- [x] `tests/shared/infrastructure/sqlite/migrations.test.ts` cubre los puntos de partida `0`, `1`, `2` y posterior.
+- [x] `npm test` ejecuta las 22 suites resultantes (16 existentes y 6 nuevas) con código `0`.
+- [x] `npx.cmd tsc --noEmit` no añade errores nuevos respecto al error preexistente documentado.
+- [x] No se modifican entidades, value objects, errores, contratos, pantallas ni `src/app/_layout.tsx`.
+- [x] No se crean tablas o repositorios de `attachments` y `settings`.
+- [x] No se añaden `index.ts`, cascadas, `deleteBy*`, ordenamiento ni paginación.
 
 ---
 

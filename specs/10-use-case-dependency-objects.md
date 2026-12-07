@@ -1,6 +1,6 @@
 # SPEC 10 — Dependencias nombradas en casos de uso
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 09
 > **Date:** 2026-12-07
 > **Objective:** Sustituir los parámetros posicionales de los 44 casos de uso por un objeto de dependencias desestructurable y actualizar sus 44 suites sin cambiar el comportamiento.
@@ -149,25 +149,25 @@ Las suites no necesitan importar las interfaces de dependencias: TypeScript infi
 
 ## Acceptance criteria
 
-- [ ] Los 44 casos de uso listados en el alcance tienen un constructor con un único objeto de dependencias como parámetro.
-- [ ] Ningún constructor de caso de uso conserva parámetros posicionales ni admite la forma anterior.
-- [ ] Existen las 44 interfaces `<NombreDeLaClase>Dependencies`, una por caso de uso.
-- [ ] Cada interface está exportada desde el mismo archivo de su caso de uso.
-- [ ] Todas las propiedades de las interfaces son `readonly` y obligatorias.
-- [ ] Los nombres de las propiedades coinciden con los parámetros actuales de cada constructor.
-- [ ] Ninguna interface incluye una dependencia que su caso de uso no use.
-- [ ] Cada constructor desestructurará sus dependencias directamente en el parámetro.
-- [ ] Cada clase conserva sus propiedades privadas y las asignaciones en el cuerpo del constructor.
-- [ ] Ningún método `execute` cambia su firma, sus entradas ni sus salidas.
-- [ ] Las 160 instanciaciones de las 44 suites usan objetos literales con dependencias nombradas.
-- [ ] Las propiedades abreviadas se usan solo cuando el nombre local coincide con el nombre de la propiedad.
-- [ ] Los casos de prueba, dobles y aserciones de las suites permanecen sin cambios.
-- [ ] No se añaden suites nuevas ni pruebas específicas de constructores.
-- [ ] No existe ningún contenedor de dependencias, composition root, factoría compartida ni barrel export.
-- [ ] `npm test` ejecuta las 70 suites existentes con código `0`.
-- [ ] `npx.cmd tsc --noEmit` no añade errores nuevos respecto al error preexistente de `app-tabs.web.tsx`.
-- [ ] No se modifica ningún archivo fuera de los 44 casos de uso y sus 44 suites.
-- [ ] SPEC 07, SPEC 08 y SPEC 09 permanecen sin cambios.
+- [x] Los 44 casos de uso listados en el alcance tienen un constructor con un único objeto de dependencias como parámetro.
+- [x] Ningún constructor de caso de uso conserva parámetros posicionales ni admite la forma anterior.
+- [x] Existen las 44 interfaces `<NombreDeLaClase>Dependencies`, una por caso de uso.
+- [x] Cada interface está exportada desde el mismo archivo de su caso de uso.
+- [x] Todas las propiedades de las interfaces son `readonly` y obligatorias.
+- [x] Los nombres de las propiedades coinciden con los parámetros actuales de cada constructor.
+- [x] Ninguna interface incluye una dependencia que su caso de uso no use.
+- [x] Cada constructor desestructurará sus dependencias directamente en el parámetro.
+- [x] Cada clase conserva sus propiedades privadas y las asignaciones en el cuerpo del constructor.
+- [x] Ningún método `execute` cambia su firma, sus entradas ni sus salidas.
+- [x] Las 160 instanciaciones de las 44 suites usan objetos literales con dependencias nombradas.
+- [x] Las propiedades abreviadas se usan solo cuando el nombre local coincide con el nombre de la propiedad.
+- [x] Los casos de prueba, dobles y aserciones de las suites permanecen sin cambios.
+- [x] No se añaden suites nuevas ni pruebas específicas de constructores.
+- [x] No existe ningún contenedor de dependencias, composition root, factoría compartida ni barrel export.
+- [x] `npm test` ejecuta las 70 suites existentes con código `0`.
+- [x] `npx.cmd tsc --noEmit` no añade errores nuevos respecto al error preexistente de `app-tabs.web.tsx`.
+- [x] No se modifica ningún archivo fuera de los 44 casos de uso y sus 44 suites.
+- [x] SPEC 07, SPEC 08 y SPEC 09 permanecen sin cambios.
 
 ---
 

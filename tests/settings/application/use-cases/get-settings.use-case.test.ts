@@ -35,7 +35,7 @@ describe('GetSettingsUseCase', () => {
     const { repository, get } = createSettingsRepositoryDouble();
     const settings = persistedSettings();
     get.mockResolvedValue(settings);
-    const useCase = new GetSettingsUseCase(repository);
+    const useCase = new GetSettingsUseCase({ settingsRepository: repository });
 
     const result = await useCase.execute();
 
@@ -47,7 +47,7 @@ describe('GetSettingsUseCase', () => {
     const { repository, get } = createSettingsRepositoryDouble();
     // El repositorio garantiza el fallback: nunca devuelve ausencia.
     get.mockResolvedValue(DEFAULT_SETTINGS);
-    const useCase = new GetSettingsUseCase(repository);
+    const useCase = new GetSettingsUseCase({ settingsRepository: repository });
 
     const result = await useCase.execute();
 
@@ -59,7 +59,7 @@ describe('GetSettingsUseCase', () => {
     const { repository, get } = createSettingsRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     get.mockRejectedValue(failure);
-    const useCase = new GetSettingsUseCase(repository);
+    const useCase = new GetSettingsUseCase({ settingsRepository: repository });
 
     await expect(useCase.execute()).rejects.toBe(failure);
   });

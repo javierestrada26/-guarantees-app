@@ -22,10 +22,15 @@ import type { SettingsRepository } from '../../domain/repositories/settings.repo
  *   operaciones futuras (reprogramar o cancelar recordatorios sería
  *   una intención independiente, fuera del alcance de esta spec).
  */
+/** Dependencias de `UpdateSettingsUseCase`. */
+export interface UpdateSettingsUseCaseDependencies {
+  readonly settingsRepository: SettingsRepository;
+}
+
 export class UpdateSettingsUseCase {
   private readonly settingsRepository: SettingsRepository;
 
-  constructor(settingsRepository: SettingsRepository) {
+  constructor({ settingsRepository }: UpdateSettingsUseCaseDependencies) {
     this.settingsRepository = settingsRepository;
   }
 

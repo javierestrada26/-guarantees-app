@@ -1,0 +1,23 @@
+- generic [ref=f3e4]:
+  - generic [ref=f3e8]:
+    - generic [ref=f3e9]: Welcome to Expo
+    - generic [ref=f3e12]: get started
+    - generic [ref=f3e13]:
+      - generic [ref=f3e14]:
+        - generic [ref=f3e15]: Try editing
+        - generic [ref=f3e16]: src/app/index.tsx
+      - generic [ref=f3e18]:
+        - generic [ref=f3e19]: Dev tools
+        - generic [ref=f3e20]: use browser devtools
+      - generic [ref=f3e22]:
+        - generic [ref=f3e23]: Fresh start
+        - generic [ref=f3e24]: npm run reset-project
+    - generic [ref=f3e26]: v58.1.1
+  - generic [ref=f3e30]:
+    - generic [ref=f3e31]: Expo Starter
+    - link "Home" [ref=f3e32] [cursor=pointer]:
+      - /url: /
+    - link "Explore" [ref=f3e35] [cursor=pointer]:
+      - /url: /explore
+    - link "Docs" [ref=f3e38] [cursor=pointer]:
+      - /url: https://docs.expo.dev

@@ -242,6 +242,7 @@ describe('seedDemoDatabase', () => {
       notificationsEnabled: true,
       theme: 'light',
       expiringThresholdDays: 30,
+      defaultWarrantyMonths: 12,
     });
   });
 

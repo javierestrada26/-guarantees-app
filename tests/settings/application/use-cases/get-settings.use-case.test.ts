@@ -14,6 +14,7 @@ function persistedSettings(): Settings {
     notificationsEnabled: false,
     theme: 'dark',
     expiringThresholdDays: 7,
+    defaultWarrantyMonths: 24,
   };
 }
 

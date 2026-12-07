@@ -15,6 +15,7 @@ function persistedSettings(): Settings {
     notificationsEnabled: false,
     theme: 'dark',
     expiringThresholdDays: 7,
+    defaultWarrantyMonths: 24,
   };
 }
 
@@ -52,6 +53,7 @@ describe('UpdateSettingsUseCase', () => {
     expect(updated.currency).toBe('USD');
     expect(updated.notificationsEnabled).toBe(false);
     expect(updated.reminderOffsetsDays).toEqual([3, 14]);
+    expect(updated.defaultWarrantyMonths).toBe(24);
   });
 
   test('los cambios de notificaciones y umbrales no interactúan con recordatorios', async () => {

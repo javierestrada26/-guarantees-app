@@ -150,6 +150,7 @@ describe('ListPurchaseItemsUseCase', () => {
         notificationsEnabled: true,
         theme: 'light',
         expiringThresholdDays: 0,
+        defaultWarrantyMonths: 12,
       }),
     );
 

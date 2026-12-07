@@ -18,6 +18,7 @@ function fullRow(): SettingsRow {
     notifications_enabled: 0,
     theme: 'dark',
     expiring_threshold_days: 45,
+    default_warranty_months: 24,
   };
 }
 
@@ -28,6 +29,7 @@ const fullSettings: Settings = {
   notificationsEnabled: false,
   theme: 'dark',
   expiringThresholdDays: 45,
+  defaultWarrantyMonths: 24,
 };
 
 /** Doble de `SQLiteDatabase`: solo los métodos que usa el repositorio. */

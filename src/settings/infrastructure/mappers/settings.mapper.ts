@@ -21,6 +21,7 @@ export interface SettingsRow {
   readonly notifications_enabled: 0 | 1;
   readonly theme: Theme;
   readonly expiring_threshold_days: number;
+  readonly default_warranty_months: number;
 }
 
 /**
@@ -70,6 +71,7 @@ export function toSettings(row: SettingsRow): Settings {
     notificationsEnabled: row.notifications_enabled === 1,
     theme: row.theme,
     expiringThresholdDays: row.expiring_threshold_days,
+    defaultWarrantyMonths: row.default_warranty_months,
   });
 }
 
@@ -83,5 +85,6 @@ export function toSettingsRow(settings: Settings): SettingsRow {
     notifications_enabled: settings.notificationsEnabled ? 1 : 0,
     theme: settings.theme,
     expiring_threshold_days: settings.expiringThresholdDays,
+    default_warranty_months: settings.defaultWarrantyMonths,
   };
 }

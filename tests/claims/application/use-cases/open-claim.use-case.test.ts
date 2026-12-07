@@ -57,6 +57,7 @@ function settingsWith(expiringThresholdDays: number): Settings {
     notificationsEnabled: true,
     theme: 'system',
     expiringThresholdDays,
+    defaultWarrantyMonths: 12,
   };
 }
 

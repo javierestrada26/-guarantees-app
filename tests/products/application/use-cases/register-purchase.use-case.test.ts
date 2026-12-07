@@ -45,6 +45,7 @@ function demoSettings(overrides: Partial<Settings> = {}): Settings {
     notificationsEnabled: true,
     theme: 'light',
     expiringThresholdDays: 30,
+    defaultWarrantyMonths: 12,
     ...overrides,
   });
 }

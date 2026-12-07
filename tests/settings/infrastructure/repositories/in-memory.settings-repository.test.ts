@@ -15,6 +15,7 @@ function demoSettings(): Settings {
     notificationsEnabled: true,
     theme: 'light',
     expiringThresholdDays: 30,
+    defaultWarrantyMonths: 12,
   });
 }
 

@@ -18,6 +18,7 @@ export interface Settings {
   readonly notificationsEnabled: boolean;
   readonly theme: Theme;
   readonly expiringThresholdDays: number;
+  readonly defaultWarrantyMonths: number;
 }
 
 /** Cambios parciales aplicables con `updateSettings` (todos los campos). */
@@ -32,17 +33,19 @@ const SUPPORTED_THEMES = ['system', 'light', 'dark'] as const;
  * módulo.
  */
 export const DEFAULT_SETTINGS: Settings = createSettings({
-  currency: 'MXN',
-  locale: 'es-MX',
-  reminderOffsetsDays: [7, 30, 90],
+  currency: 'CLP',
+  locale: 'es-CL',
+  reminderOffsetsDays: [30, 7],
   notificationsEnabled: true,
-  theme: 'system',
+  theme: 'light',
   expiringThresholdDays: 30,
+  defaultWarrantyMonths: 12,
 });
 
 /**
  * Factoría de `Settings`. Valida:
  * - `expiringThresholdDays` entero >= 0.
+ * - `defaultWarrantyMonths` entero entre 1 y 240.
  * - `reminderOffsetsDays` con enteros estrictamente positivos (una lista
  *   vacía es válida: el usuario prefiera no recibir recordatorios).
  * - `currency` soportada y `theme` soportado (validación runtime porque el
@@ -73,6 +76,17 @@ export function createSettings(settings: Settings): Settings {
     throw new DomainValidationError(
       `'expiringThresholdDays' debe ser un entero mayor o igual a 0, se recibió ${settings.expiringThresholdDays}.`,
       'expiringThresholdDays',
+    );
+  }
+
+  if (
+    !Number.isInteger(settings.defaultWarrantyMonths) ||
+    settings.defaultWarrantyMonths < 1 ||
+    settings.defaultWarrantyMonths > 240
+  ) {
+    throw new DomainValidationError(
+      `'defaultWarrantyMonths' debe ser un entero entre 1 y 240, se recibió ${settings.defaultWarrantyMonths}.`,
+      'defaultWarrantyMonths',
     );
   }
 
@@ -112,5 +126,7 @@ export function updateSettings(
     theme: changes.theme ?? settings.theme,
     expiringThresholdDays:
       changes.expiringThresholdDays ?? settings.expiringThresholdDays,
+    defaultWarrantyMonths:
+      changes.defaultWarrantyMonths ?? settings.defaultWarrantyMonths,
   });
 }

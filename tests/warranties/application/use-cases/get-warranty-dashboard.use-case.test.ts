@@ -120,6 +120,7 @@ describe('GetWarrantyDashboardUseCase', () => {
         notificationsEnabled: true,
         theme: 'light',
         expiringThresholdDays: 30,
+        defaultWarrantyMonths: 12,
       }),
     );
     const settingsRepository = new InMemorySettingsRepository(database);

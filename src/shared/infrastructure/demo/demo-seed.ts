@@ -233,6 +233,7 @@ export const DEMO_SETTINGS: Settings = createSettings({
   notificationsEnabled: true,
   theme: 'light',
   expiringThresholdDays: 30,
+  defaultWarrantyMonths: 12,
 });
 
 /** Id de producto determinista por posición en la tabla. */

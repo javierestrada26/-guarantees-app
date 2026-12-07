@@ -1,6 +1,6 @@
 # SPEC 12 — Integración real de la interfaz con SQLite
 
-> **Status:** Borrador
+> **Status:** Aprobado
 > **Depends on:** SPEC 11
 > **Date:** 2026-12-07
 > **Objective:** Sustituir la capa demo por SQLite y ajustar el dominio y las migraciones mínimas necesarias para que la misma interfaz opere con datos reales persistentes.
@@ -137,11 +137,11 @@ Defaults nuevos:
 
 ```ts
 export const DEFAULT_SETTINGS: Settings = createSettings({
-  currency: 'CLP',
-  locale: 'es-CL',
+  currency: "CLP",
+  locale: "es-CL",
   reminderOffsetsDays: [30, 7],
   notificationsEnabled: true,
-  theme: 'light',
+  theme: "light",
   expiringThresholdDays: 30,
   defaultWarrantyMonths: 12,
 });
@@ -183,14 +183,14 @@ DATABASE_VERSION = 4
 
 Categorías del sistema finales:
 
-| ID | Nombre | Origen |
-| --- | --- | --- |
-| `category-system-electronica` | Tecnología | Renombrada desde Electrónica |
-| `category-system-hogar` | Hogar | Sin cambios |
-| `category-system-electrodomesticos` | Electrodomésticos | Sin cambios |
-| `category-system-vehiculos` | Herramientas | Renombrada desde Vehículos |
-| `category-system-deportes` | Deportes | Nueva |
-| `category-system-otros` | Otros | Nueva |
+| ID                                  | Nombre            | Origen                       |
+| ----------------------------------- | ----------------- | ---------------------------- |
+| `category-system-electronica`       | Tecnología        | Renombrada desde Electrónica |
+| `category-system-hogar`             | Hogar             | Sin cambios                  |
+| `category-system-electrodomesticos` | Electrodomésticos | Sin cambios                  |
+| `category-system-vehiculos`         | Herramientas      | Renombrada desde Vehículos   |
+| `category-system-deportes`          | Deportes          | Nueva                        |
+| `category-system-otros`             | Otros             | Nueva                        |
 
 Reglas:
 
@@ -372,16 +372,16 @@ Reglas:
 
 ## Risks
 
-| Riesgo | Mitigación |
-| --- | --- |
-| La migración renombra filas protegidas por triggers | Gestionar los triggers dentro de la migración y recrearlos antes de terminar; suite V3→V4 obligatoria. |
-| Una instalación antigua tiene productos en `Vehículos` | El ID no cambia; solo cambia el nombre a Herramientas y la referencia sigue válida. |
-| `ALTER TABLE` con `NOT NULL` puede variar entre versiones de SQLite | Se añade con `DEFAULT 12`, valor válido para todas las filas existentes. |
-| El usuario puede confundir `Herramientas` con el antiguo `Vehículos` | El cambio se documenta en la spec y la UI no muestra IDs internos. |
-| El cierre de la base puede fallar al desmontar | Propagar el error al logger del borde sin bloquear el desmontaje. |
-| Web requiere WASM y cabeceras COOP/COEP | La configuración ya existe en `metro.config.js` y `app.json`. |
-| La restauración de ejemplo es destructiva | Confirmación explícita y transacción con rollback. |
-| Los checklists nativos pueden quedar sin ejecutar | Son criterios de aceptación bloqueantes de esta spec. |
+| Riesgo                                                               | Mitigación                                                                                             |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| La migración renombra filas protegidas por triggers                  | Gestionar los triggers dentro de la migración y recrearlos antes de terminar; suite V3→V4 obligatoria. |
+| Una instalación antigua tiene productos en `Vehículos`               | El ID no cambia; solo cambia el nombre a Herramientas y la referencia sigue válida.                    |
+| `ALTER TABLE` con `NOT NULL` puede variar entre versiones de SQLite  | Se añade con `DEFAULT 12`, valor válido para todas las filas existentes.                               |
+| El usuario puede confundir `Herramientas` con el antiguo `Vehículos` | El cambio se documenta en la spec y la UI no muestra IDs internos.                                     |
+| El cierre de la base puede fallar al desmontar                       | Propagar el error al logger del borde sin bloquear el desmontaje.                                      |
+| Web requiere WASM y cabeceras COOP/COEP                              | La configuración ya existe en `metro.config.js` y `app.json`.                                          |
+| La restauración de ejemplo es destructiva                            | Confirmación explícita y transacción con rollback.                                                     |
+| Los checklists nativos pueden quedar sin ejecutar                    | Son criterios de aceptación bloqueantes de esta spec.                                                  |
 
 ---
 

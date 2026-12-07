@@ -11,7 +11,7 @@ import {
 } from '../../../../src/shared/domain/value-objects/money.vo';
 import { DomainValidationError } from '../../../../src/shared/domain/errors/domain.errors';
 
-/** Datos base válidos (coinciden con los valores por defecto). */
+/** Datos base válidos. */
 function validSettings(): Settings {
   return {
     currency: 'MXN',
@@ -20,6 +20,7 @@ function validSettings(): Settings {
     notificationsEnabled: true,
     theme: 'system',
     expiringThresholdDays: 30,
+    defaultWarrantyMonths: 12,
   };
 }
 
@@ -46,14 +47,15 @@ function expectDomainValidation(field: string, build: () => unknown): void {
 }
 
 describe('DEFAULT_SETTINGS', () => {
-  test('contiene los valores por defecto documentados', () => {
+  test('contiene los valores por defecto del prototipo', () => {
     expect(DEFAULT_SETTINGS).toEqual({
-      currency: 'MXN',
-      locale: 'es-MX',
-      reminderOffsetsDays: [7, 30, 90],
+      currency: 'CLP',
+      locale: 'es-CL',
+      reminderOffsetsDays: [30, 7],
       notificationsEnabled: true,
-      theme: 'system',
+      theme: 'light',
       expiringThresholdDays: 30,
+      defaultWarrantyMonths: 12,
     });
   });
 });
@@ -122,6 +124,24 @@ describe('createSettings', () => {
     },
   );
 
+  test.each([1, 12, 240])(
+    'acepta la garantía por defecto entera %p (1 y 240 inclusive)',
+    (defaultWarrantyMonths) => {
+      expect(() =>
+        createSettings({ ...validSettings(), defaultWarrantyMonths }),
+      ).not.toThrow();
+    },
+  );
+
+  test.each([0, 241, 1.5, Number.NaN, Number.POSITIVE_INFINITY])(
+    'lanza DomainValidationError para la garantía por defecto %p',
+    (defaultWarrantyMonths) => {
+      expectDomainValidation('defaultWarrantyMonths', () =>
+        createSettings({ ...validSettings(), defaultWarrantyMonths }),
+      );
+    },
+  );
+
   test('permite una lista vacía de offsets', () => {
     const settings = createSettings({
       ...validSettings(),
@@ -169,6 +189,7 @@ describe('updateSettings', () => {
     expect(updated.notificationsEnabled).toBe(true);
     expect(updated.theme).toBe('system');
     expect(updated.expiringThresholdDays).toBe(30);
+    expect(updated.defaultWarrantyMonths).toBe(12);
   });
 
   test('actualiza varios campos a la vez', () => {
@@ -177,12 +198,14 @@ describe('updateSettings', () => {
       notificationsEnabled: false,
       theme: 'dark',
       expiringThresholdDays: 60,
+      defaultWarrantyMonths: 24,
     });
 
     expect(updated.locale).toBe('en-US');
     expect(updated.notificationsEnabled).toBe(false);
     expect(updated.theme).toBe('dark');
     expect(updated.expiringThresholdDays).toBe(60);
+    expect(updated.defaultWarrantyMonths).toBe(24);
   });
 
   test('conserva los valores al omitir o pasar undefined', () => {
@@ -222,6 +245,9 @@ describe('updateSettings', () => {
       [{ reminderOffsetsDays: [7, -1] }, 'reminderOffsetsDays'],
       [{ expiringThresholdDays: -1 }, 'expiringThresholdDays'],
       [{ expiringThresholdDays: 0.5 }, 'expiringThresholdDays'],
+      [{ defaultWarrantyMonths: 0 }, 'defaultWarrantyMonths'],
+      [{ defaultWarrantyMonths: 241 }, 'defaultWarrantyMonths'],
+      [{ defaultWarrantyMonths: 1.5 }, 'defaultWarrantyMonths'],
     ] as const;
 
     for (const [changes, field] of cases) {
@@ -243,5 +269,6 @@ describe('updateSettings', () => {
     expect(original.currency).toBe('MXN');
     expect(original.theme).toBe('system');
     expect(original.reminderOffsetsDays).toEqual([7, 30, 90]);
+    expect(original.defaultWarrantyMonths).toBe(12);
   });
 });

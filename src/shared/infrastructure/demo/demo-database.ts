@@ -103,6 +103,17 @@ export class DemoDatabase {
   }
 
   /**
+   * Vacía todas las colecciones y la fila de ajustes. Lo usa el seed demo
+   * para restablecer el estado en cada arranque (SPEC 11).
+   */
+  clear(): void {
+    for (const name of COLLECTION_NAMES) {
+      this.collections[name].clear();
+    }
+    this.settings = undefined;
+  }
+
+  /**
    * Reemplaza el estado actual por el instantáneo, repoblando las MISMAS
    * instancias de los `Map` (las referencias obtenidas con `collection`
    * no se invalidan).

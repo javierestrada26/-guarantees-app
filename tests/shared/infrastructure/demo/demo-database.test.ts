@@ -104,4 +104,19 @@ describe('DemoDatabase', () => {
 
     expect(database.getSettings()).toBeUndefined();
   });
+
+  test('clear vacía todas las colecciones y la fila de ajustes (re-sembreado)', () => {
+    const database = new DemoDatabase();
+    database.collection<Row>('products').set('product-1', row('product-1', 1));
+    database.collection<Row>('claims').set('claim-1', row('claim-1', 2));
+    database.setSettings({ theme: 'dark' });
+
+    database.clear();
+
+    expect(database.collection<Row>('products').size).toBe(0);
+    expect(database.collection<Row>('claims').size).toBe(0);
+    expect(database.getSettings()).toBeUndefined();
+    // Las instancias de los Map se conservan: los adaptadores siguen válidos.
+    expect(database.collection<Row>('products').has('product-1')).toBe(false);
+  });
 });

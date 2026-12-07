@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
@@ -22,6 +23,7 @@ import { formatIsoDate, formatMoney } from '@/shared/presentation/utils/format';
 import { useAppTheme } from '@/shared/presentation/providers/app-theme-provider';
 import { useAttachReceipt } from '@/products/presentation/hooks/use-attach-receipt';
 import { useDeletePurchase } from '@/products/presentation/hooks/use-delete-purchase';
+import { ConfirmSheet } from '@/shared/presentation/components/confirm-sheet';
 import { usePurchaseDetails } from '@/products/presentation/hooks/use-purchase-details';
 import { ExtendWarrantySheet } from '@/warranties/presentation/components/extend-warranty-sheet';
 import { ClaimDocumentSheet } from '@/claims/presentation/components/claim-document-sheet';
@@ -309,6 +311,7 @@ export function PurchaseDetails({ productId }: { readonly productId: string }) {
   const setReminderEnabled = useSetReminderEnabled();
   const openSheet = useAppUiStore((state) => state.openSheet);
   const showToast = useAppUiStore((state) => state.showToast);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   if (detailsQuery.isPending) {
     return (
@@ -360,6 +363,7 @@ export function PurchaseDetails({ productId }: { readonly productId: string }) {
       : 0;
 
   const handleDelete = () => {
+    setConfirmingDelete(false);
     deletePurchase.mutate(productId, {
       onSuccess: () => {
         showToast('Compra eliminada');
@@ -400,7 +404,7 @@ export function PurchaseDetails({ productId }: { readonly productId: string }) {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Eliminar compra"
-            onPress={handleDelete}
+            onPress={() => setConfirmingDelete(true)}
             style={({ pressed }) => (pressed ? { opacity: 0.7 } : null)}>
             <Text style={{ fontFamily: AppFonts.sans400, fontSize: 14, color: colors.danger }}>
               Eliminar
@@ -577,6 +581,16 @@ export function PurchaseDetails({ productId }: { readonly productId: string }) {
         {/* Hojas superpuestas del detalle (estado global de UI). */}
         <ExtendWarrantySheet productId={productId} currentEndDate={lastWarranty?.endDate} />
         <ClaimDocumentSheet details={details} />
+
+        {/* Confirmación de borrado (SPEC 12): cancelar no modifica datos. */}
+        <ConfirmSheet
+          visible={confirmingDelete}
+          title="Eliminar compra"
+          description={`Se elimina «${details.product.name}» con sus garantías, avisos, reclamaciones y recibos. Esta acción no se puede deshacer.`}
+          confirmLabel="Eliminar compra"
+          onConfirm={handleDelete}
+          onCancel={() => setConfirmingDelete(false)}
+        />
       </View>
     </ScreenScroll>
   );

@@ -1,0 +1,75 @@
+- generic [ref=f97e11]:
+  - generic [ref=f97e16]:
+    - generic [ref=f97e17]:
+      - generic [ref=f97e18]: 7 dic 2026
+      - generic [ref=f97e19]: Tus garantías
+    - generic [ref=f97e20]:
+      - generic [ref=f97e21]: Dinero protegido
+      - generic [ref=f97e22]: $3.399.950
+      - generic [ref=f97e23]: en 5 garantías activas de 8 compras
+      - generic [ref=f97e28]:
+        - generic [ref=f97e29]: ● 4 vigentes
+        - generic [ref=f97e30]: ● 1 por vencer
+        - generic [ref=f97e31]: ● 3 vencidas
+    - generic [ref=f97e32]:
+      - generic [ref=f97e33]:
+        - generic [ref=f97e34]: "1"
+        - generic [ref=f97e35]: vencen este mes
+      - generic [ref=f97e36]:
+        - generic [ref=f97e37]: "1"
+        - generic [ref=f97e38]: avisos en los próximos 30 días
+    - generic [ref=f97e39]:
+      - generic [ref=f97e40]: Próximos vencimientos
+      - button "Ver todas" [ref=f97e41] [cursor=pointer]
+    - generic [ref=f97e43]:
+      - button "MacBook Air M3" [ref=f97e45] [cursor=pointer]:
+        - generic [ref=f97e46]: TEC
+        - generic [ref=f97e48]:
+          - generic [ref=f97e49]: MacBook Air M3
+          - generic [ref=f97e50]: Apple Store · vence 10 dic 2026
+        - generic [ref=f97e51]:
+          - generic [ref=f97e52]: Por vencer
+          - generic [ref=f97e54]: en 3 d
+      - button "iPhone 16" [ref=f97e57] [cursor=pointer]:
+        - generic [ref=f97e58]: TEC
+        - generic [ref=f97e60]:
+          - generic [ref=f97e61]: iPhone 16
+          - generic [ref=f97e62]: Entel · vence 15 ene 2027
+        - generic [ref=f97e63]:
+          - generic [ref=f97e64]: Vigente
+          - generic [ref=f97e66]: en 39 d
+      - button "Lavadora LG 9 kg" [ref=f97e69] [cursor=pointer]:
+        - generic [ref=f97e70]: ELE
+        - generic [ref=f97e72]:
+          - generic [ref=f97e73]: Lavadora LG 9 kg
+          - generic [ref=f97e74]: Ripley · vence 15 mar 2027
+        - generic [ref=f97e75]:
+          - generic [ref=f97e76]: Vigente
+          - generic [ref=f97e78]: en 3 m
+      - button "Bicicleta Trek Marlin 5" [ref=f97e81] [cursor=pointer]:
+        - generic [ref=f97e82]: DEP
+        - generic [ref=f97e84]:
+          - generic [ref=f97e85]: Bicicleta Trek Marlin 5
+          - generic [ref=f97e86]: Trek Store · vence 10 abr 2028
+        - generic [ref=f97e87]:
+          - generic [ref=f97e88]: Vigente
+          - generic [ref=f97e90]: en 16 m
+      - button "Taladro Bosch GSB 13" [ref=f97e93] [cursor=pointer]:
+        - generic [ref=f97e94]: HER
+        - generic [ref=f97e96]:
+          - generic [ref=f97e97]: Taladro Bosch GSB 13
+          - generic [ref=f97e98]: Sodimac · vence 1 sep 2028
+        - generic [ref=f97e99]:
+          - generic [ref=f97e100]: Vigente
+          - generic [ref=f97e102]: en 21 m
+  - generic:
+    - generic [ref=f97e103]:
+      - tab "Resumen" [ref=f97e104] [cursor=pointer]:
+        - generic [ref=f97e105]: ◐
+      - tab "Compras" [ref=f97e107] [cursor=pointer]:
+        - generic [ref=f97e108]: ≡
+      - tab "Ajustes" [ref=f97e110] [cursor=pointer]:
+        - generic [ref=f97e111]: ⚙
+    - link "Nueva compra" [ref=f97e113] [cursor=pointer]:
+      - /url: /purchases/new
+      - generic [ref=f97e114]: +

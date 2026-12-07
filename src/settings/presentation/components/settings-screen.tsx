@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { createMoney, type CurrencyCode } from '@/shared/domain/value-objects/money.vo';
 import { AppCard } from '@/shared/presentation/components/app-card';
 import { AppSegmentedControl } from '@/shared/presentation/components/app-segmented-control';
 import { AppSwitch } from '@/shared/presentation/components/app-switch';
+import { ConfirmSheet } from '@/shared/presentation/components/confirm-sheet';
 import { ScreenScroll } from '@/shared/presentation/components/screen-scroll';
 import { AppFonts } from '@/shared/presentation/constants/theme';
 import { formatMoney } from '@/shared/presentation/utils/format';
@@ -143,6 +145,7 @@ export function SettingsScreen() {
   const resetDemoData = useResetDemoData();
   const dashboardQuery = useWarrantyDashboard();
   const showToast = useAppUiStore((state) => state.showToast);
+  const [confirmingRestore, setConfirmingRestore] = useState(false);
 
   const settings: Settings | undefined = settingsQuery.data;
   const total = dashboardQuery.data?.totalCount ?? 0;
@@ -164,6 +167,12 @@ export function SettingsScreen() {
       ? [...new Set([offsetDays, ...current])]
       : current.filter((offset) => offset !== offsetDays);
     updateSettings.mutate({ reminderOffsetsDays: next });
+  };
+
+  const handleRestore = async () => {
+    setConfirmingRestore(false);
+    await resetDemoData();
+    showToast('Datos de ejemplo restaurados');
   };
 
   return (
@@ -247,13 +256,22 @@ export function SettingsScreen() {
             <DataRow
               label="Restaurar datos de ejemplo"
               danger
-              onPress={async () => {
-                await resetDemoData();
-                showToast('Datos de ejemplo restaurados');
-              }}
+              onPress={() => setConfirmingRestore(true)}
             />
           </AppCard>
         </View>
+
+        {/* Confirmación de restauración (SPEC 12): cancelar no modifica datos. */}
+        <ConfirmSheet
+          visible={confirmingRestore}
+          title="Restaurar datos de ejemplo"
+          description="Se reemplazan tus compras actuales por las ocho de ejemplo del prototipo. Categorías, tiendas y ajustes no cambian. Esta acción no se puede deshacer."
+          confirmLabel="Restaurar datos"
+          onConfirm={() => {
+            void handleRestore();
+          }}
+          onCancel={() => setConfirmingRestore(false)}
+        />
       </View>
     </ScreenScroll>
   );

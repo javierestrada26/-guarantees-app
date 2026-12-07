@@ -30,6 +30,7 @@ import { ExtendProductWarrantyUseCase } from '@/warranties/application/use-cases
 import { SetReminderEnabledUseCase } from '@/reminders/application/use-cases/set-reminder-enabled.use-case';
 import { ScheduleWarrantyRemindersUseCase } from '@/reminders/application/use-cases/schedule-warranty-reminders.use-case';
 import { CancelReminderUseCase } from '@/reminders/application/use-cases/cancel-reminder.use-case';
+import type { Clock } from '@/shared/domain/services/clock';
 
 /**
  * Casos de uso disponibles para los hooks de presentación (SPEC 11).
@@ -50,6 +51,8 @@ export interface AppDependencies {
   readonly getWarrantyDashboard: GetWarrantyDashboardUseCase;
   readonly extendProductWarranty: ExtendProductWarrantyUseCase;
   readonly setReminderEnabled: SetReminderEnabledUseCase;
+  /** Reloj inyectado (la demo fija 2026-11-19): fuente de «hoy» para etiquetas. */
+  readonly clock: Clock;
 }
 
 /**
@@ -158,6 +161,7 @@ export function createDemoDependencies(): AppDependencies {
       cancelReminder: new CancelReminderUseCase({ reminderRepository }),
       clock,
     }),
+    clock,
   };
 }
 

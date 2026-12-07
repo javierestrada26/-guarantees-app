@@ -17,8 +17,10 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 
 import AppTabs from '@/shared/presentation/components/app-tabs';
+import { AppToast } from '@/shared/presentation/components/app-toast';
 import { AppProviders } from '@/shared/presentation/providers/app-providers';
 import { AppFonts } from '@/shared/presentation/constants/theme';
+import { useAppUiStore } from '@/shared/presentation/stores/app-ui.store';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -40,6 +42,7 @@ const FONT_MAP = {
  */
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(FONT_MAP);
+  const toast = useAppUiStore((state) => state.toast);
 
   useEffect(() => {
     if (fontsLoaded || fontError) {
@@ -55,6 +58,7 @@ export default function RootLayout() {
   return (
     <AppProviders>
       <AppTabs />
+      <AppToast message={toast} />
     </AppProviders>
   );
 }

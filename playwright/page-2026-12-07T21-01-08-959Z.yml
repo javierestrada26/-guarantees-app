@@ -1,0 +1,75 @@
+- generic [ref=f22e4]:
+  - generic [ref=f22e34]:
+    - generic [ref=f22e35]:
+      - generic [ref=f22e36]: 19 nov 2026
+      - generic [ref=f22e37]: Tus garantías
+    - generic [ref=f22e38]:
+      - generic [ref=f22e39]: Dinero protegido
+      - generic [ref=f22e40]: $4.049.940
+      - generic [ref=f22e41]: en 6 garantías activas de 8 compras
+      - generic [ref=f22e46]:
+        - generic [ref=f22e47]: ● 4 vigentes
+        - generic [ref=f22e48]: ● 2 por vencer
+        - generic [ref=f22e49]: ● 2 vencidas
+    - generic [ref=f22e50]:
+      - generic [ref=f22e51]:
+        - generic [ref=f22e52]: "1"
+        - generic [ref=f22e53]: vencen este mes
+      - generic [ref=f22e54]:
+        - generic [ref=f22e55]: "3"
+        - generic [ref=f22e56]: avisos en los próximos 30 días
+    - generic [ref=f22e57]:
+      - generic [ref=f22e58]: Próximos vencimientos
+      - button "Ver todas" [ref=f22e59] [cursor=pointer]
+    - generic [ref=f22e61]:
+      - button "Refrigerador Samsung No Frost" [ref=f22e63] [cursor=pointer]:
+        - generic [ref=f22e64]: ELE
+        - generic [ref=f22e66]:
+          - generic [ref=f22e67]: Refrigerador Samsung No Frost
+          - generic [ref=f22e68]: Falabella · vence 28 nov 2026
+        - generic [ref=f22e69]:
+          - generic [ref=f22e70]: Por vencer
+          - generic [ref=f22e72]: en 9 d
+      - button "MacBook Air M3" [ref=f22e75] [cursor=pointer]:
+        - generic [ref=f22e76]: TEC
+        - generic [ref=f22e78]:
+          - generic [ref=f22e79]: MacBook Air M3
+          - generic [ref=f22e80]: Apple Store · vence 10 dic 2026
+        - generic [ref=f22e81]:
+          - generic [ref=f22e82]: Por vencer
+          - generic [ref=f22e84]: en 21 d
+      - button "iPhone 16" [ref=f22e87] [cursor=pointer]:
+        - generic [ref=f22e88]: TEC
+        - generic [ref=f22e90]:
+          - generic [ref=f22e91]: iPhone 16
+          - generic [ref=f22e92]: Entel · vence 15 ene 2027
+        - generic [ref=f22e93]:
+          - generic [ref=f22e94]: Vigente
+          - generic [ref=f22e96]: en 57 d
+      - button "Lavadora LG 9 kg" [ref=f22e99] [cursor=pointer]:
+        - generic [ref=f22e100]: ELE
+        - generic [ref=f22e102]:
+          - generic [ref=f22e103]: Lavadora LG 9 kg
+          - generic [ref=f22e104]: Ripley · vence 15 mar 2027
+        - generic [ref=f22e105]:
+          - generic [ref=f22e106]: Vigente
+          - generic [ref=f22e108]: en 4 m
+      - button "Bicicleta Trek Marlin 5" [ref=f22e111] [cursor=pointer]:
+        - generic [ref=f22e112]: DEP
+        - generic [ref=f22e114]:
+          - generic [ref=f22e115]: Bicicleta Trek Marlin 5
+          - generic [ref=f22e116]: Trek Store · vence 10 abr 2028
+        - generic [ref=f22e117]:
+          - generic [ref=f22e118]: Vigente
+          - generic [ref=f22e120]: en 17 m
+  - generic:
+    - generic [ref=f22e20]:
+      - tab "Resumen" [ref=f22e21] [cursor=pointer]:
+        - generic [ref=f22e22]: ◐
+      - tab "Compras" [ref=f22e24] [cursor=pointer]:
+        - generic [ref=f22e25]: ≡
+      - tab "Ajustes" [ref=f22e27] [cursor=pointer]:
+        - generic [ref=f22e28]: ⚙
+    - link "Nueva compra" [ref=f22e30] [cursor=pointer]:
+      - /url: /purchases/new
+      - generic [ref=f22e31]: +

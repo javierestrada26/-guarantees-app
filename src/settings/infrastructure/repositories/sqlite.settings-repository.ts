@@ -12,17 +12,18 @@ import {
 
 const SELECT_SINGLETON = 'SELECT * FROM settings WHERE id = 1;';
 
-/** Upsert de la fila singleton y de sus seis ajustes modificables. */
+/** Upsert de la fila singleton y de sus siete ajustes modificables. */
 const UPSERT_SETTINGS = `
-INSERT INTO settings (id, currency, locale, reminder_offsets_days, notifications_enabled, theme, expiring_threshold_days)
-VALUES (?, ?, ?, ?, ?, ?, ?)
+INSERT INTO settings (id, currency, locale, reminder_offsets_days, notifications_enabled, theme, expiring_threshold_days, default_warranty_months)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 ON CONFLICT(id) DO UPDATE SET
   currency = excluded.currency,
   locale = excluded.locale,
   reminder_offsets_days = excluded.reminder_offsets_days,
   notifications_enabled = excluded.notifications_enabled,
   theme = excluded.theme,
-  expiring_threshold_days = excluded.expiring_threshold_days;
+  expiring_threshold_days = excluded.expiring_threshold_days,
+  default_warranty_months = excluded.default_warranty_months;
 `;
 
 /**
@@ -56,6 +57,7 @@ export class SQLiteSettingsRepository implements SettingsRepository {
       row.notifications_enabled,
       row.theme,
       row.expiring_threshold_days,
+      row.default_warranty_months,
     ]);
   }
 }

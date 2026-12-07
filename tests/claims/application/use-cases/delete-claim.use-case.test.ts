@@ -151,11 +151,11 @@ function createScenario(data: ScenarioData): {
     }),
   };
 
-  const useCase = new DeleteClaimUseCase(
+  const useCase = new DeleteClaimUseCase({
     claimRepository,
     attachmentRepository,
     transactionManager,
-  );
+  });
 
   return { order, runInTransaction, useCase };
 }

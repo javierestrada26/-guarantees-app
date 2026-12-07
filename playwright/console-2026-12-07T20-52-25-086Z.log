@@ -1,0 +1,6 @@
+[     586ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:8081/products/product-demo-1:1
+[    2614ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/.expo%5Cstatic-tmp%5C_error.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:21109
+[    2619ms] [LOG] Running application "main" with appParams:
+ {rootTag: #shadow-root} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/.expo%5Cstatic-tmp%5C_error.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:28260

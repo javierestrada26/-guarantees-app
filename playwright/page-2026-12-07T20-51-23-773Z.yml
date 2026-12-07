@@ -1,0 +1,13 @@
+- generic [ref=f14e4]:
+  - generic [ref=f14e5]: Tus garantías
+  - generic:
+    - generic [ref=f14e9]:
+      - tab "Resumen" [ref=f14e10] [cursor=pointer]:
+        - generic [ref=f14e11]: ◐
+      - tab "Compras" [ref=f14e13] [cursor=pointer]:
+        - generic [ref=f14e14]: ≡
+      - tab "Ajustes" [ref=f14e16] [cursor=pointer]:
+        - generic [ref=f14e17]: ⚙
+    - link "Nueva compra" [ref=f14e19] [cursor=pointer]:
+      - /url: /purchases/new
+      - generic [ref=f14e20]: +

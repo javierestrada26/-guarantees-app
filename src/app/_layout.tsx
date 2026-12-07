@@ -12,13 +12,10 @@ import {
   GeistMono_400Regular,
   GeistMono_500Medium,
 } from '@expo-google-fonts/geist-mono';
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
 
-import { AnimatedSplashOverlay } from '@/shared/presentation/components/animated-icon';
 import AppTabs from '@/shared/presentation/components/app-tabs';
 import { AppProviders } from '@/shared/presentation/providers/app-providers';
 import { AppFonts } from '@/shared/presentation/constants/theme';
@@ -36,8 +33,12 @@ const FONT_MAP = {
   [AppFonts.mono500]: GeistMono_500Medium,
 } as const;
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+/**
+ * Layout raíz (SPEC 11): retiene el splash hasta que las fuentes están
+ * listas y monta los proveedores (React Query, dependencias demo y tema)
+ * alrededor de la navegación de pestañas compartida.
+ */
+export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(FONT_MAP);
 
   useEffect(() => {
@@ -53,10 +54,7 @@ export default function TabLayout() {
 
   return (
     <AppProviders>
-      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <AnimatedSplashOverlay />
-        <AppTabs />
-      </ThemeProvider>
+      <AppTabs />
     </AppProviders>
   );
 }

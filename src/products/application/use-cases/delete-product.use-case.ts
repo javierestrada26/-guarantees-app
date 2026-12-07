@@ -34,6 +34,16 @@ import type { TransactionManager } from '../../../shared/application/ports/trans
  * - La cascada elimina metadatos persistidos; los archivos físicos y las
  *   notificaciones externas quedan fuera de alcance (specs futuras).
  */
+/** Dependencias de `DeleteProductUseCase`. */
+export interface DeleteProductUseCaseDependencies {
+  readonly productRepository: ProductRepository;
+  readonly warrantyRepository: WarrantyRepository;
+  readonly reminderRepository: ReminderRepository;
+  readonly claimRepository: ClaimRepository;
+  readonly attachmentRepository: AttachmentRepository;
+  readonly transactionManager: TransactionManager;
+}
+
 export class DeleteProductUseCase {
   private readonly productRepository: ProductRepository;
   private readonly warrantyRepository: WarrantyRepository;
@@ -42,14 +52,14 @@ export class DeleteProductUseCase {
   private readonly attachmentRepository: AttachmentRepository;
   private readonly transactionManager: TransactionManager;
 
-  constructor(
-    productRepository: ProductRepository,
-    warrantyRepository: WarrantyRepository,
-    reminderRepository: ReminderRepository,
-    claimRepository: ClaimRepository,
-    attachmentRepository: AttachmentRepository,
-    transactionManager: TransactionManager,
-  ) {
+  constructor({
+    productRepository,
+    warrantyRepository,
+    reminderRepository,
+    claimRepository,
+    attachmentRepository,
+    transactionManager,
+  }: DeleteProductUseCaseDependencies) {
     this.productRepository = productRepository;
     this.warrantyRepository = warrantyRepository;
     this.reminderRepository = reminderRepository;

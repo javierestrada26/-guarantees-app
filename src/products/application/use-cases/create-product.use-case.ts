@@ -28,6 +28,15 @@ export type CreateProductInput = Omit<Product, 'id' | 'createdAt' | 'updatedAt'>
  * - Devuelve la entidad construida (el repositorio persiste con
  *   `save(entity): Promise<void>`, no se relee).
  */
+/** Dependencias de `CreateProductUseCase`. */
+export interface CreateProductUseCaseDependencies {
+  readonly productRepository: ProductRepository;
+  readonly categoryRepository: CategoryRepository;
+  readonly storeRepository: StoreRepository;
+  readonly clock: Clock;
+  readonly idGenerator: IdGenerator;
+}
+
 export class CreateProductUseCase {
   private readonly productRepository: ProductRepository;
   private readonly categoryRepository: CategoryRepository;
@@ -35,13 +44,13 @@ export class CreateProductUseCase {
   private readonly clock: Clock;
   private readonly idGenerator: IdGenerator;
 
-  constructor(
-    productRepository: ProductRepository,
-    categoryRepository: CategoryRepository,
-    storeRepository: StoreRepository,
-    clock: Clock,
-    idGenerator: IdGenerator,
-  ) {
+  constructor({
+    productRepository,
+    categoryRepository,
+    storeRepository,
+    clock,
+    idGenerator,
+  }: CreateProductUseCaseDependencies) {
     this.productRepository = productRepository;
     this.categoryRepository = categoryRepository;
     this.storeRepository = storeRepository;

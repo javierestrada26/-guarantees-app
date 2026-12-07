@@ -19,16 +19,23 @@ export type CreateStoreInput = Omit<Store, 'id' | 'createdAt'>;
  * - Devuelve la entidad construida (el repositorio persiste con
  *   `save(entity): Promise<void>`, no se relee).
  */
+/** Dependencias de `CreateStoreUseCase`. */
+export interface CreateStoreUseCaseDependencies {
+  readonly storeRepository: StoreRepository;
+  readonly clock: Clock;
+  readonly idGenerator: IdGenerator;
+}
+
 export class CreateStoreUseCase {
   private readonly storeRepository: StoreRepository;
   private readonly clock: Clock;
   private readonly idGenerator: IdGenerator;
 
-  constructor(
-    storeRepository: StoreRepository,
-    clock: Clock,
-    idGenerator: IdGenerator,
-  ) {
+  constructor({
+    storeRepository,
+    clock,
+    idGenerator,
+  }: CreateStoreUseCaseDependencies) {
     this.storeRepository = storeRepository;
     this.clock = clock;
     this.idGenerator = idGenerator;

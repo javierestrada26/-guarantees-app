@@ -41,7 +41,7 @@ describe('GetCategoryByIdUseCase', () => {
     const { repository, findById } = createCategoryRepositoryDouble();
     const category = existingCategory();
     findById.mockResolvedValue(category);
-    const useCase = new GetCategoryByIdUseCase(repository);
+    const useCase = new GetCategoryByIdUseCase({ categoryRepository: repository });
 
     const found = await useCase.execute('category-user-herramientas');
 
@@ -53,7 +53,7 @@ describe('GetCategoryByIdUseCase', () => {
   test('devuelve null cuando la categoría no existe', async () => {
     const { repository, findById } = createCategoryRepositoryDouble();
     findById.mockResolvedValue(null);
-    const useCase = new GetCategoryByIdUseCase(repository);
+    const useCase = new GetCategoryByIdUseCase({ categoryRepository: repository });
 
     await expect(useCase.execute('category-inexistente')).resolves.toBeNull();
     expect(findById).toHaveBeenCalledWith('category-inexistente');
@@ -63,7 +63,7 @@ describe('GetCategoryByIdUseCase', () => {
     const { repository, findById } = createCategoryRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findById.mockRejectedValue(failure);
-    const useCase = new GetCategoryByIdUseCase(repository);
+    const useCase = new GetCategoryByIdUseCase({ categoryRepository: repository });
 
     await expect(useCase.execute('cualquier-id')).rejects.toBe(failure);
   });

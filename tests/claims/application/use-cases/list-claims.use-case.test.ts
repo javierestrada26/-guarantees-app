@@ -62,7 +62,7 @@ describe('ListClaimsUseCase', () => {
     const { repository, findAll } = createClaimRepositoryDouble();
     const claims = [openClaim(), inProgressClaim(), resolvedClaim()];
     findAll.mockResolvedValue(claims);
-    const useCase = new ListClaimsUseCase(repository);
+    const useCase = new ListClaimsUseCase({ claimRepository: repository });
 
     const result = await useCase.execute();
 
@@ -73,7 +73,7 @@ describe('ListClaimsUseCase', () => {
   test('devuelve el array vacío cuando no hay reclamaciones', async () => {
     const { repository, findAll } = createClaimRepositoryDouble();
     findAll.mockResolvedValue([]);
-    const useCase = new ListClaimsUseCase(repository);
+    const useCase = new ListClaimsUseCase({ claimRepository: repository });
 
     await expect(useCase.execute()).resolves.toEqual([]);
     expect(findAll).toHaveBeenCalledTimes(1);
@@ -83,7 +83,7 @@ describe('ListClaimsUseCase', () => {
     const { repository, findAll } = createClaimRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findAll.mockRejectedValue(failure);
-    const useCase = new ListClaimsUseCase(repository);
+    const useCase = new ListClaimsUseCase({ claimRepository: repository });
 
     await expect(useCase.execute()).rejects.toBe(failure);
   });

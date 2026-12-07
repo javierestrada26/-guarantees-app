@@ -35,7 +35,7 @@ describe('ListClaimsByWarrantyUseCase', () => {
     const { repository, findByWarrantyId } = createClaimRepositoryDouble();
     const claims = [warrantyClaim()];
     findByWarrantyId.mockResolvedValue(claims);
-    const useCase = new ListClaimsByWarrantyUseCase(repository);
+    const useCase = new ListClaimsByWarrantyUseCase({ claimRepository: repository });
 
     const result = await useCase.execute('warranty-fabricante-taladro');
 
@@ -49,7 +49,7 @@ describe('ListClaimsByWarrantyUseCase', () => {
   test('devuelve el array vacío sin comprobar si la garantía existe', async () => {
     const { repository, findByWarrantyId } = createClaimRepositoryDouble();
     findByWarrantyId.mockResolvedValue([]);
-    const useCase = new ListClaimsByWarrantyUseCase(repository);
+    const useCase = new ListClaimsByWarrantyUseCase({ claimRepository: repository });
 
     await expect(useCase.execute('warranty-inexistente')).resolves.toEqual(
       [],
@@ -61,7 +61,7 @@ describe('ListClaimsByWarrantyUseCase', () => {
     const { repository, findByWarrantyId } = createClaimRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findByWarrantyId.mockRejectedValue(failure);
-    const useCase = new ListClaimsByWarrantyUseCase(repository);
+    const useCase = new ListClaimsByWarrantyUseCase({ claimRepository: repository });
 
     await expect(useCase.execute('cualquier-id')).rejects.toBe(failure);
   });

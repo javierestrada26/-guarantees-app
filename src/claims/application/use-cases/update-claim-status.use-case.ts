@@ -33,11 +33,17 @@ export interface UpdateClaimStatusInput {
  * - Devuelve la entidad actualizada (el repositorio persiste con
  *   `save(entity): Promise<void>`, no se relee).
  */
+/** Dependencias de `UpdateClaimStatusUseCase`. */
+export interface UpdateClaimStatusUseCaseDependencies {
+  readonly claimRepository: ClaimRepository;
+  readonly clock: Clock;
+}
+
 export class UpdateClaimStatusUseCase {
   private readonly claimRepository: ClaimRepository;
   private readonly clock: Clock;
 
-  constructor(claimRepository: ClaimRepository, clock: Clock) {
+  constructor({ claimRepository, clock }: UpdateClaimStatusUseCaseDependencies) {
     this.claimRepository = claimRepository;
     this.clock = clock;
   }

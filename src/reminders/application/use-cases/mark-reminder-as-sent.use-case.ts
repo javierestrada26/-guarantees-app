@@ -17,10 +17,17 @@ import { NotFoundError } from '../../../shared/application/errors/application.er
  * - Devuelve la entidad actualizada (el repositorio persiste con
  *   `save(entity): Promise<void>`, no se relee).
  */
+/** Dependencias de `MarkReminderAsSentUseCase`. */
+export interface MarkReminderAsSentUseCaseDependencies {
+  readonly reminderRepository: ReminderRepository;
+}
+
 export class MarkReminderAsSentUseCase {
   private readonly reminderRepository: ReminderRepository;
 
-  constructor(reminderRepository: ReminderRepository) {
+  constructor({
+    reminderRepository,
+  }: MarkReminderAsSentUseCaseDependencies) {
     this.reminderRepository = reminderRepository;
   }
 

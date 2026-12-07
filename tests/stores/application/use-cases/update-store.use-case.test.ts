@@ -39,7 +39,7 @@ describe('UpdateStoreUseCase', () => {
     const { repository, findById, save } = createStoreRepositoryDouble();
     const store = existingStore();
     findById.mockResolvedValue(store);
-    const useCase = new UpdateStoreUseCase(repository);
+    const useCase = new UpdateStoreUseCase({ storeRepository: repository });
 
     const updated = await useCase.execute({
       id: store.id,
@@ -66,7 +66,7 @@ describe('UpdateStoreUseCase', () => {
     const { repository, findById, save } = createStoreRepositoryDouble();
     const store = existingStore();
     findById.mockResolvedValue(store);
-    const useCase = new UpdateStoreUseCase(repository);
+    const useCase = new UpdateStoreUseCase({ storeRepository: repository });
 
     const updated = await useCase.execute({
       id: store.id,
@@ -80,7 +80,7 @@ describe('UpdateStoreUseCase', () => {
   test('lanza NotFoundError y no guarda cuando la tienda no existe', async () => {
     const { repository, findById, save } = createStoreRepositoryDouble();
     findById.mockResolvedValue(null);
-    const useCase = new UpdateStoreUseCase(repository);
+    const useCase = new UpdateStoreUseCase({ storeRepository: repository });
 
     let thrown: unknown;
     try {
@@ -98,7 +98,7 @@ describe('UpdateStoreUseCase', () => {
   test('propaga el DomainValidationError de la factoría sin envolver y sin guardar', async () => {
     const { repository, findById, save } = createStoreRepositoryDouble();
     findById.mockResolvedValue(existingStore());
-    const useCase = new UpdateStoreUseCase(repository);
+    const useCase = new UpdateStoreUseCase({ storeRepository: repository });
 
     let thrown: unknown;
     try {
@@ -120,7 +120,7 @@ describe('UpdateStoreUseCase', () => {
     findById.mockResolvedValue(existingStore());
     const failure = new Error('fallo de escritura del almacenamiento');
     save.mockRejectedValue(failure);
-    const useCase = new UpdateStoreUseCase(repository);
+    const useCase = new UpdateStoreUseCase({ storeRepository: repository });
 
     await expect(
       useCase.execute({ id: existingStore().id, changes: { name: 'Otro' } }),

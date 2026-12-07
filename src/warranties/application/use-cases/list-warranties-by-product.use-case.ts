@@ -1,6 +1,11 @@
 import type { Warranty } from '../../domain/entities/warranty.entity';
 import type { WarrantyRepository } from '../../domain/repositories/warranty.repository';
 
+/** Dependencias de `ListWarrantiesByProductUseCase`. */
+export interface ListWarrantiesByProductUseCaseDependencies {
+  readonly warrantyRepository: WarrantyRepository;
+}
+
 /**
  * Lista las garantías del producto indicado.
  *
@@ -12,7 +17,9 @@ import type { WarrantyRepository } from '../../domain/repositories/warranty.repo
 export class ListWarrantiesByProductUseCase {
   private readonly warrantyRepository: WarrantyRepository;
 
-  constructor(warrantyRepository: WarrantyRepository) {
+  constructor({
+    warrantyRepository,
+  }: ListWarrantiesByProductUseCaseDependencies) {
     this.warrantyRepository = warrantyRepository;
   }
 

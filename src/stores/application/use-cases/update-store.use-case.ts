@@ -21,10 +21,15 @@ export interface UpdateStoreInput {
  * - Devuelve la entidad actualizada (el repositorio persiste con
  *   `save(entity): Promise<void>`, no se relee).
  */
+/** Dependencias de `UpdateStoreUseCase`. */
+export interface UpdateStoreUseCaseDependencies {
+  readonly storeRepository: StoreRepository;
+}
+
 export class UpdateStoreUseCase {
   private readonly storeRepository: StoreRepository;
 
-  constructor(storeRepository: StoreRepository) {
+  constructor({ storeRepository }: UpdateStoreUseCaseDependencies) {
     this.storeRepository = storeRepository;
   }
 

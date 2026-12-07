@@ -44,6 +44,16 @@ import { NotFoundError } from '../../../shared/application/errors/application.er
  *   si el plan queda vacío, no genera identificadores ni ejecuta `save`.
  * - Un error interrumpe la operación y llega al llamador sin fallback.
  */
+/** Dependencias de `ScheduleWarrantyRemindersUseCase`. */
+export interface ScheduleWarrantyRemindersUseCaseDependencies {
+  readonly warrantyRepository: WarrantyRepository;
+  readonly reminderRepository: ReminderRepository;
+  readonly settingsRepository: SettingsRepository;
+  readonly clock: Clock;
+  readonly idGenerator: IdGenerator;
+  readonly transactionManager: TransactionManager;
+}
+
 export class ScheduleWarrantyRemindersUseCase {
   private readonly warrantyRepository: WarrantyRepository;
   private readonly reminderRepository: ReminderRepository;
@@ -52,14 +62,14 @@ export class ScheduleWarrantyRemindersUseCase {
   private readonly idGenerator: IdGenerator;
   private readonly transactionManager: TransactionManager;
 
-  constructor(
-    warrantyRepository: WarrantyRepository,
-    reminderRepository: ReminderRepository,
-    settingsRepository: SettingsRepository,
-    clock: Clock,
-    idGenerator: IdGenerator,
-    transactionManager: TransactionManager,
-  ) {
+  constructor({
+    warrantyRepository,
+    reminderRepository,
+    settingsRepository,
+    clock,
+    idGenerator,
+    transactionManager,
+  }: ScheduleWarrantyRemindersUseCaseDependencies) {
     this.warrantyRepository = warrantyRepository;
     this.reminderRepository = reminderRepository;
     this.settingsRepository = settingsRepository;

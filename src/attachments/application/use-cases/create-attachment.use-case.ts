@@ -35,6 +35,16 @@ export type CreateAttachmentInput = Omit<Attachment, 'id' | 'createdAt'>;
  * - Solo persiste metadatos: no actúa sobre `fileUri` ni sobre ningún
  *   archivo físico (fuera del alcance de esta spec).
  */
+/** Dependencias de `CreateAttachmentUseCase`. */
+export interface CreateAttachmentUseCaseDependencies {
+  readonly attachmentRepository: AttachmentRepository;
+  readonly productRepository: ProductRepository;
+  readonly warrantyRepository: WarrantyRepository;
+  readonly claimRepository: ClaimRepository;
+  readonly clock: Clock;
+  readonly idGenerator: IdGenerator;
+}
+
 export class CreateAttachmentUseCase {
   private readonly attachmentRepository: AttachmentRepository;
   private readonly productRepository: ProductRepository;
@@ -43,14 +53,14 @@ export class CreateAttachmentUseCase {
   private readonly clock: Clock;
   private readonly idGenerator: IdGenerator;
 
-  constructor(
-    attachmentRepository: AttachmentRepository,
-    productRepository: ProductRepository,
-    warrantyRepository: WarrantyRepository,
-    claimRepository: ClaimRepository,
-    clock: Clock,
-    idGenerator: IdGenerator,
-  ) {
+  constructor({
+    attachmentRepository,
+    productRepository,
+    warrantyRepository,
+    claimRepository,
+    clock,
+    idGenerator,
+  }: CreateAttachmentUseCaseDependencies) {
     this.attachmentRepository = attachmentRepository;
     this.productRepository = productRepository;
     this.warrantyRepository = warrantyRepository;

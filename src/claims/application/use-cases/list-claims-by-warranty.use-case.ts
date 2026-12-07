@@ -1,6 +1,11 @@
 import type { Claim } from '../../domain/entities/claim.entity';
 import type { ClaimRepository } from '../../domain/repositories/claim.repository';
 
+/** Dependencias de `ListClaimsByWarrantyUseCase`. */
+export interface ListClaimsByWarrantyUseCaseDependencies {
+  readonly claimRepository: ClaimRepository;
+}
+
 /**
  * Lista las reclamaciones de la garantía indicada.
  *
@@ -12,7 +17,9 @@ import type { ClaimRepository } from '../../domain/repositories/claim.repository
 export class ListClaimsByWarrantyUseCase {
   private readonly claimRepository: ClaimRepository;
 
-  constructor(claimRepository: ClaimRepository) {
+  constructor({
+    claimRepository,
+  }: ListClaimsByWarrantyUseCaseDependencies) {
     this.claimRepository = claimRepository;
   }
 

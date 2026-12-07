@@ -55,7 +55,11 @@ describe('CreateStoreUseCase', () => {
   test('genera id y fecha con los puertos, construye con la factoría, guarda y devuelve la entidad', async () => {
     const { repository, save, today, generate, clock, idGenerator } =
       createDoubles();
-    const useCase = new CreateStoreUseCase(repository, clock, idGenerator);
+    const useCase = new CreateStoreUseCase({
+      storeRepository: repository,
+      clock,
+      idGenerator,
+    });
 
     const created = await useCase.execute(fullInput());
 
@@ -76,7 +80,11 @@ describe('CreateStoreUseCase', () => {
 
   test('crea una tienda mínima (solo nombre) con la misma identidad y fecha', async () => {
     const { repository, save, clock, idGenerator } = createDoubles();
-    const useCase = new CreateStoreUseCase(repository, clock, idGenerator);
+    const useCase = new CreateStoreUseCase({
+      storeRepository: repository,
+      clock,
+      idGenerator,
+    });
     const input: CreateStoreInput = { name: 'Marketplace Online' };
 
     const created = await useCase.execute(input);
@@ -92,7 +100,11 @@ describe('CreateStoreUseCase', () => {
 
   test('propaga el DomainValidationError de la factoría sin envolver y sin guardar', async () => {
     const { repository, save, clock, idGenerator } = createDoubles();
-    const useCase = new CreateStoreUseCase(repository, clock, idGenerator);
+    const useCase = new CreateStoreUseCase({
+      storeRepository: repository,
+      clock,
+      idGenerator,
+    });
     const invalidInput: CreateStoreInput = { name: '   ' };
 
     let thrown: unknown;
@@ -111,7 +123,11 @@ describe('CreateStoreUseCase', () => {
     const { repository, save, clock, idGenerator } = createDoubles();
     const failure = new Error('fallo de escritura del almacenamiento');
     save.mockRejectedValue(failure);
-    const useCase = new CreateStoreUseCase(repository, clock, idGenerator);
+    const useCase = new CreateStoreUseCase({
+      storeRepository: repository,
+      clock,
+      idGenerator,
+    });
 
     await expect(useCase.execute(fullInput())).rejects.toBe(failure);
     expect(save).toHaveBeenCalledTimes(1);

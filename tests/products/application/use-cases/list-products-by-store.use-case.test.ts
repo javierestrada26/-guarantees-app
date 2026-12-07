@@ -37,7 +37,7 @@ describe('ListProductsByStoreUseCase', () => {
     const { repository, findByStoreId } = createProductRepositoryDouble();
     const products = [storeProduct()];
     findByStoreId.mockResolvedValue(products);
-    const useCase = new ListProductsByStoreUseCase(repository);
+    const useCase = new ListProductsByStoreUseCase({ productRepository: repository });
 
     const result = await useCase.execute('store-ferreteria-central');
 
@@ -49,7 +49,7 @@ describe('ListProductsByStoreUseCase', () => {
   test('devuelve el array vacío sin comprobar si la tienda existe', async () => {
     const { repository, findByStoreId } = createProductRepositoryDouble();
     findByStoreId.mockResolvedValue([]);
-    const useCase = new ListProductsByStoreUseCase(repository);
+    const useCase = new ListProductsByStoreUseCase({ productRepository: repository });
 
     await expect(useCase.execute('store-inexistente')).resolves.toEqual([]);
     expect(findByStoreId).toHaveBeenCalledWith('store-inexistente');
@@ -59,7 +59,7 @@ describe('ListProductsByStoreUseCase', () => {
     const { repository, findByStoreId } = createProductRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findByStoreId.mockRejectedValue(failure);
-    const useCase = new ListProductsByStoreUseCase(repository);
+    const useCase = new ListProductsByStoreUseCase({ productRepository: repository });
 
     await expect(useCase.execute('cualquier-id')).rejects.toBe(failure);
   });

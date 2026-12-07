@@ -137,14 +137,14 @@ function createDoubles(): {
   const clock: Clock = { today };
   const generate = jest.fn().mockReturnValue(GENERATED_ID);
   const idGenerator: IdGenerator = { generate };
-  const useCase = new CreateAttachmentUseCase(
+  const useCase = new CreateAttachmentUseCase({
     attachmentRepository,
     productRepository,
     warrantyRepository,
     claimRepository,
     clock,
     idGenerator,
-  );
+  });
   return {
     save,
     findProductById,

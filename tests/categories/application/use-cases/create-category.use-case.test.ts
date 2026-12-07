@@ -53,7 +53,11 @@ function createDoubles(): {
 describe('CreateCategoryUseCase', () => {
   test('genera id y fecha con los puertos, fija isSystem false, guarda y devuelve la entidad', async () => {
     const { repository, save, today, generate, clock, idGenerator } = createDoubles();
-    const useCase = new CreateCategoryUseCase(repository, clock, idGenerator);
+    const useCase = new CreateCategoryUseCase({
+      categoryRepository: repository,
+      clock,
+      idGenerator,
+    });
 
     const created = await useCase.execute(validInput());
 
@@ -76,7 +80,11 @@ describe('CreateCategoryUseCase', () => {
 
   test('fija isSystem false aunque el llamador lo incluya en la entrada', async () => {
     const { repository, save, clock, idGenerator } = createDoubles();
-    const useCase = new CreateCategoryUseCase(repository, clock, idGenerator);
+    const useCase = new CreateCategoryUseCase({
+      categoryRepository: repository,
+      clock,
+      idGenerator,
+    });
     const rogueInput = { ...validInput(), isSystem: true } as CreateCategoryInput;
 
     const created = await useCase.execute(rogueInput);
@@ -89,7 +97,11 @@ describe('CreateCategoryUseCase', () => {
 
   test('propaga el DomainValidationError de la factoría sin envolver y sin guardar', async () => {
     const { repository, save, clock, idGenerator } = createDoubles();
-    const useCase = new CreateCategoryUseCase(repository, clock, idGenerator);
+    const useCase = new CreateCategoryUseCase({
+      categoryRepository: repository,
+      clock,
+      idGenerator,
+    });
     const invalidInput: CreateCategoryInput = {
       ...validInput(),
       color: 'red',
@@ -111,7 +123,11 @@ describe('CreateCategoryUseCase', () => {
     const { repository, save, clock, idGenerator } = createDoubles();
     const failure = new Error('fallo de escritura del almacenamiento');
     save.mockRejectedValue(failure);
-    const useCase = new CreateCategoryUseCase(repository, clock, idGenerator);
+    const useCase = new CreateCategoryUseCase({
+      categoryRepository: repository,
+      clock,
+      idGenerator,
+    });
 
     await expect(useCase.execute(validInput())).rejects.toBe(failure);
     expect(save).toHaveBeenCalledTimes(1);

@@ -13,10 +13,15 @@ import type { AttachmentRepository } from '../../domain/repositories/attachment.
  *   requiere un puerto propio, fuera del alcance de esta spec).
  * - Los errores de los puertos se propagan sin envolver.
  */
+/** Dependencias de `DeleteAttachmentUseCase`. */
+export interface DeleteAttachmentUseCaseDependencies {
+  readonly attachmentRepository: AttachmentRepository;
+}
+
 export class DeleteAttachmentUseCase {
   private readonly attachmentRepository: AttachmentRepository;
 
-  constructor(attachmentRepository: AttachmentRepository) {
+  constructor({ attachmentRepository }: DeleteAttachmentUseCaseDependencies) {
     this.attachmentRepository = attachmentRepository;
   }
 

@@ -49,7 +49,7 @@ describe('ListProductsUseCase', () => {
     const { repository, findAll } = createProductRepositoryDouble();
     const products = [storeProduct(), noStoreProduct()];
     findAll.mockResolvedValue(products);
-    const useCase = new ListProductsUseCase(repository);
+    const useCase = new ListProductsUseCase({ productRepository: repository });
 
     const result = await useCase.execute();
 
@@ -60,7 +60,7 @@ describe('ListProductsUseCase', () => {
   test('devuelve el array vacío cuando no hay productos', async () => {
     const { repository, findAll } = createProductRepositoryDouble();
     findAll.mockResolvedValue([]);
-    const useCase = new ListProductsUseCase(repository);
+    const useCase = new ListProductsUseCase({ productRepository: repository });
 
     await expect(useCase.execute()).resolves.toEqual([]);
   });
@@ -69,7 +69,7 @@ describe('ListProductsUseCase', () => {
     const { repository, findAll } = createProductRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findAll.mockRejectedValue(failure);
-    const useCase = new ListProductsUseCase(repository);
+    const useCase = new ListProductsUseCase({ productRepository: repository });
 
     await expect(useCase.execute()).rejects.toBe(failure);
   });

@@ -1,6 +1,11 @@
 import type { Category } from '../../domain/entities/category.entity';
 import type { CategoryRepository } from '../../domain/repositories/category.repository';
 
+/** Dependencias de `ListCategoriesUseCase`. */
+export interface ListCategoriesUseCaseDependencies {
+  readonly categoryRepository: CategoryRepository;
+}
+
 /**
  * Lista todas las categorías.
  *
@@ -10,7 +15,7 @@ import type { CategoryRepository } from '../../domain/repositories/category.repo
 export class ListCategoriesUseCase {
   private readonly categoryRepository: CategoryRepository;
 
-  constructor(categoryRepository: CategoryRepository) {
+  constructor({ categoryRepository }: ListCategoriesUseCaseDependencies) {
     this.categoryRepository = categoryRepository;
   }
 

@@ -1,6 +1,11 @@
 import type { Settings } from '../../domain/entities/settings.entity';
 import type { SettingsRepository } from '../../domain/repositories/settings.repository';
 
+/** Dependencias de `GetSettingsUseCase`. */
+export interface GetSettingsUseCaseDependencies {
+  readonly settingsRepository: SettingsRepository;
+}
+
 /**
  * Obtiene la configuración de la aplicación.
  *
@@ -12,7 +17,7 @@ import type { SettingsRepository } from '../../domain/repositories/settings.repo
 export class GetSettingsUseCase {
   private readonly settingsRepository: SettingsRepository;
 
-  constructor(settingsRepository: SettingsRepository) {
+  constructor({ settingsRepository }: GetSettingsUseCaseDependencies) {
     this.settingsRepository = settingsRepository;
   }
 

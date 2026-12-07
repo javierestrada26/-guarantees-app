@@ -1,6 +1,11 @@
 import type { Product } from '../../domain/entities/product.entity';
 import type { ProductRepository } from '../../domain/repositories/product.repository';
 
+/** Dependencias de `ListProductsByCategoryUseCase`. */
+export interface ListProductsByCategoryUseCaseDependencies {
+  readonly productRepository: ProductRepository;
+}
+
 /**
  * Lista los productos de la categoría indicada.
  *
@@ -12,7 +17,9 @@ import type { ProductRepository } from '../../domain/repositories/product.reposi
 export class ListProductsByCategoryUseCase {
   private readonly productRepository: ProductRepository;
 
-  constructor(productRepository: ProductRepository) {
+  constructor({
+    productRepository,
+  }: ListProductsByCategoryUseCaseDependencies) {
     this.productRepository = productRepository;
   }
 

@@ -36,7 +36,7 @@ describe('ListProductsByCategoryUseCase', () => {
     const { repository, findByCategoryId } = createProductRepositoryDouble();
     const products = [categoryProduct()];
     findByCategoryId.mockResolvedValue(products);
-    const useCase = new ListProductsByCategoryUseCase(repository);
+    const useCase = new ListProductsByCategoryUseCase({ productRepository: repository });
 
     const result = await useCase.execute('category-user-herramientas');
 
@@ -48,7 +48,7 @@ describe('ListProductsByCategoryUseCase', () => {
   test('devuelve el array vacío sin comprobar si la categoría existe', async () => {
     const { repository, findByCategoryId } = createProductRepositoryDouble();
     findByCategoryId.mockResolvedValue([]);
-    const useCase = new ListProductsByCategoryUseCase(repository);
+    const useCase = new ListProductsByCategoryUseCase({ productRepository: repository });
 
     await expect(useCase.execute('category-inexistente')).resolves.toEqual([]);
     expect(findByCategoryId).toHaveBeenCalledWith('category-inexistente');
@@ -58,7 +58,7 @@ describe('ListProductsByCategoryUseCase', () => {
     const { repository, findByCategoryId } = createProductRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findByCategoryId.mockRejectedValue(failure);
-    const useCase = new ListProductsByCategoryUseCase(repository);
+    const useCase = new ListProductsByCategoryUseCase({ productRepository: repository });
 
     await expect(useCase.execute('cualquier-id')).rejects.toBe(failure);
   });

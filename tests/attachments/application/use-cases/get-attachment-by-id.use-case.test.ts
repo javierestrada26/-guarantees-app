@@ -38,7 +38,7 @@ describe('GetAttachmentByIdUseCase', () => {
     const { repository, findById } = createAttachmentRepositoryDouble();
     const attachment = existingAttachment();
     findById.mockResolvedValue(attachment);
-    const useCase = new GetAttachmentByIdUseCase(repository);
+    const useCase = new GetAttachmentByIdUseCase({ attachmentRepository: repository });
 
     const found = await useCase.execute('attachment-factura-taladro');
 
@@ -50,7 +50,7 @@ describe('GetAttachmentByIdUseCase', () => {
   test('devuelve null cuando el adjunto no existe', async () => {
     const { repository, findById } = createAttachmentRepositoryDouble();
     findById.mockResolvedValue(null);
-    const useCase = new GetAttachmentByIdUseCase(repository);
+    const useCase = new GetAttachmentByIdUseCase({ attachmentRepository: repository });
 
     await expect(useCase.execute('attachment-inexistente')).resolves.toBeNull();
     expect(findById).toHaveBeenCalledWith('attachment-inexistente');
@@ -60,7 +60,7 @@ describe('GetAttachmentByIdUseCase', () => {
     const { repository, findById } = createAttachmentRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findById.mockRejectedValue(failure);
-    const useCase = new GetAttachmentByIdUseCase(repository);
+    const useCase = new GetAttachmentByIdUseCase({ attachmentRepository: repository });
 
     await expect(useCase.execute('cualquier-id')).rejects.toBe(failure);
   });

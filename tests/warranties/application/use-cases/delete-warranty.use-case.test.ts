@@ -263,13 +263,13 @@ function createScenario(data: ScenarioData): {
     }),
   };
 
-  const useCase = new DeleteWarrantyUseCase(
+  const useCase = new DeleteWarrantyUseCase({
     warrantyRepository,
     reminderRepository,
     claimRepository,
     attachmentRepository,
     transactionManager,
-  );
+  });
 
   return { order, runInTransaction, useCase };
 }

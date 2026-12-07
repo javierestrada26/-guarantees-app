@@ -70,7 +70,10 @@ describe('DeleteStoreUseCase', () => {
     const { repository: productRepository, findByStoreId } =
       createProductRepositoryDouble();
     findById.mockResolvedValue(null);
-    const useCase = new DeleteStoreUseCase(repository, productRepository);
+    const useCase = new DeleteStoreUseCase({
+      storeRepository: repository,
+      productRepository,
+    });
 
     await expect(useCase.execute('store-inexistente')).resolves.toBeUndefined();
 
@@ -87,7 +90,10 @@ describe('DeleteStoreUseCase', () => {
     const store = existingStore();
     findById.mockResolvedValue(store);
     findByStoreId.mockResolvedValue([storeProduct()]);
-    const useCase = new DeleteStoreUseCase(repository, productRepository);
+    const useCase = new DeleteStoreUseCase({
+      storeRepository: repository,
+      productRepository,
+    });
 
     await expect(useCase.execute(store.id)).rejects.toBeInstanceOf(
       ConflictError,
@@ -105,7 +111,10 @@ describe('DeleteStoreUseCase', () => {
     const store = existingStore();
     findById.mockResolvedValue(store);
     findByStoreId.mockResolvedValue([]);
-    const useCase = new DeleteStoreUseCase(repository, productRepository);
+    const useCase = new DeleteStoreUseCase({
+      storeRepository: repository,
+      productRepository,
+    });
 
     await expect(useCase.execute(store.id)).resolves.toBeUndefined();
 
@@ -123,7 +132,10 @@ describe('DeleteStoreUseCase', () => {
     findByStoreId.mockResolvedValue([]);
     const failure = new Error('fallo de escritura del almacenamiento');
     remove.mockRejectedValue(failure);
-    const useCase = new DeleteStoreUseCase(repository, productRepository);
+    const useCase = new DeleteStoreUseCase({
+      storeRepository: repository,
+      productRepository,
+    });
 
     await expect(useCase.execute(store.id)).rejects.toBe(failure);
   });

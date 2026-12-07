@@ -33,7 +33,7 @@ function createSettingsRepositoryDouble(): {
 describe('UpdateSettingsUseCase', () => {
   test('aplica cambios parciales sobre la configuración actual, guarda y devuelve', async () => {
     const { repository, get, save } = createSettingsRepositoryDouble();
-    const useCase = new UpdateSettingsUseCase(repository);
+    const useCase = new UpdateSettingsUseCase({ settingsRepository: repository });
 
     const updated = await useCase.execute({
       theme: 'light',
@@ -56,7 +56,7 @@ describe('UpdateSettingsUseCase', () => {
 
   test('los cambios de notificaciones y umbrales no interactúan con recordatorios', async () => {
     const { repository, get, save } = createSettingsRepositoryDouble();
-    const useCase = new UpdateSettingsUseCase(repository);
+    const useCase = new UpdateSettingsUseCase({ settingsRepository: repository });
 
     const updated = await useCase.execute({
       notificationsEnabled: true,
@@ -80,7 +80,7 @@ describe('UpdateSettingsUseCase', () => {
 
   test('lanza DomainValidationError y no guarda cuando la validación falla', async () => {
     const { repository, save } = createSettingsRepositoryDouble();
-    const useCase = new UpdateSettingsUseCase(repository);
+    const useCase = new UpdateSettingsUseCase({ settingsRepository: repository });
 
     let thrown: unknown;
     try {
@@ -102,7 +102,7 @@ describe('UpdateSettingsUseCase', () => {
     const { repository, get, save } = createSettingsRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     get.mockRejectedValue(failure);
-    const useCase = new UpdateSettingsUseCase(repository);
+    const useCase = new UpdateSettingsUseCase({ settingsRepository: repository });
 
     await expect(useCase.execute({ theme: 'light' })).rejects.toBe(failure);
     expect(save).not.toHaveBeenCalled();
@@ -112,7 +112,7 @@ describe('UpdateSettingsUseCase', () => {
     const { repository, save } = createSettingsRepositoryDouble();
     const failure = new Error('fallo de escritura del almacenamiento');
     save.mockRejectedValue(failure);
-    const useCase = new UpdateSettingsUseCase(repository);
+    const useCase = new UpdateSettingsUseCase({ settingsRepository: repository });
 
     await expect(useCase.execute({ theme: 'light' })).rejects.toBe(failure);
     expect(save).toHaveBeenCalledTimes(1);

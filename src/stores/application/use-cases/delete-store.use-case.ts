@@ -12,14 +12,20 @@ import { ConflictError } from '../../../shared/application/errors/application.er
  * - Ejecuta `delete` únicamente cuando la tienda existe y no está en uso.
  *   Los errores de los puertos se propagan sin envolver.
  */
+/** Dependencias de `DeleteStoreUseCase`. */
+export interface DeleteStoreUseCaseDependencies {
+  readonly storeRepository: StoreRepository;
+  readonly productRepository: ProductRepository;
+}
+
 export class DeleteStoreUseCase {
   private readonly storeRepository: StoreRepository;
   private readonly productRepository: ProductRepository;
 
-  constructor(
-    storeRepository: StoreRepository,
-    productRepository: ProductRepository,
-  ) {
+  constructor({
+    storeRepository,
+    productRepository,
+  }: DeleteStoreUseCaseDependencies) {
     this.storeRepository = storeRepository;
     this.productRepository = productRepository;
   }

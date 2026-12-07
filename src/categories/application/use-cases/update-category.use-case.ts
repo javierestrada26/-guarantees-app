@@ -27,10 +27,15 @@ export interface UpdateCategoryInput {
  * - Devuelve la entidad actualizada (el repositorio persiste con
  *   `save(entity): Promise<void>`, no se relee).
  */
+/** Dependencias de `UpdateCategoryUseCase`. */
+export interface UpdateCategoryUseCaseDependencies {
+  readonly categoryRepository: CategoryRepository;
+}
+
 export class UpdateCategoryUseCase {
   private readonly categoryRepository: CategoryRepository;
 
-  constructor(categoryRepository: CategoryRepository) {
+  constructor({ categoryRepository }: UpdateCategoryUseCaseDependencies) {
     this.categoryRepository = categoryRepository;
   }
 

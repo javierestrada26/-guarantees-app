@@ -24,16 +24,23 @@ import type { TransactionManager } from '../../../shared/application/ports/trans
  * - La cascada elimina metadatos persistidos; los archivos físicos
  *   quedan fuera de alcance (specs futuras).
  */
+/** Dependencias de `DeleteClaimUseCase`. */
+export interface DeleteClaimUseCaseDependencies {
+  readonly claimRepository: ClaimRepository;
+  readonly attachmentRepository: AttachmentRepository;
+  readonly transactionManager: TransactionManager;
+}
+
 export class DeleteClaimUseCase {
   private readonly claimRepository: ClaimRepository;
   private readonly attachmentRepository: AttachmentRepository;
   private readonly transactionManager: TransactionManager;
 
-  constructor(
-    claimRepository: ClaimRepository,
-    attachmentRepository: AttachmentRepository,
-    transactionManager: TransactionManager,
-  ) {
+  constructor({
+    claimRepository,
+    attachmentRepository,
+    transactionManager,
+  }: DeleteClaimUseCaseDependencies) {
     this.claimRepository = claimRepository;
     this.attachmentRepository = attachmentRepository;
     this.transactionManager = transactionManager;

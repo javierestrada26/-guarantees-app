@@ -10,10 +10,15 @@ import type { ReminderRepository } from '../../domain/repositories/reminder.repo
  *   pertenece a una spec futura junto con `NotificationScheduler`.
  * - Los errores del puerto se propagan sin envolver.
  */
+/** Dependencias de `DeleteReminderUseCase`. */
+export interface DeleteReminderUseCaseDependencies {
+  readonly reminderRepository: ReminderRepository;
+}
+
 export class DeleteReminderUseCase {
   private readonly reminderRepository: ReminderRepository;
 
-  constructor(reminderRepository: ReminderRepository) {
+  constructor({ reminderRepository }: DeleteReminderUseCaseDependencies) {
     this.reminderRepository = reminderRepository;
   }
 

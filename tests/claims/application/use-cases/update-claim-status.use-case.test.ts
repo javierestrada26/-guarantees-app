@@ -84,7 +84,7 @@ describe('UpdateClaimStatusUseCase', () => {
   test('pasa la reclamación a in_progress fijando updatedAt con Clock, guarda y devuelve', async () => {
     const { claimRepository, findById, save, today, clock } = createDoubles();
     findById.mockResolvedValue(openClaim());
-    const useCase = new UpdateClaimStatusUseCase(claimRepository, clock);
+    const useCase = new UpdateClaimStatusUseCase({ claimRepository, clock });
 
     const updated = await useCase.execute(input({ status: 'in_progress' }));
 
@@ -103,7 +103,7 @@ describe('UpdateClaimStatusUseCase', () => {
   test('pasa la reclamación a resolved con resolvedAt y resolution del negocio', async () => {
     const { claimRepository, findById, save, clock } = createDoubles();
     findById.mockResolvedValue(openClaim());
-    const useCase = new UpdateClaimStatusUseCase(claimRepository, clock);
+    const useCase = new UpdateClaimStatusUseCase({ claimRepository, clock });
 
     const updated = await useCase.execute(
       input({
@@ -130,7 +130,7 @@ describe('UpdateClaimStatusUseCase', () => {
   test('pasa la reclamación a rejected con resolvedAt exigido al llamador', async () => {
     const { claimRepository, findById, save, clock } = createDoubles();
     findById.mockResolvedValue(openClaim());
-    const useCase = new UpdateClaimStatusUseCase(claimRepository, clock);
+    const useCase = new UpdateClaimStatusUseCase({ claimRepository, clock });
 
     const updated = await useCase.execute(
       input({ status: 'rejected', resolvedAt: '2026-12-05' }),
@@ -152,7 +152,7 @@ describe('UpdateClaimStatusUseCase', () => {
   test('exige resolvedAt al pasar a resolved: DomainValidationError sin guardar', async () => {
     const { claimRepository, findById, save, clock } = createDoubles();
     findById.mockResolvedValue(openClaim());
-    const useCase = new UpdateClaimStatusUseCase(claimRepository, clock);
+    const useCase = new UpdateClaimStatusUseCase({ claimRepository, clock });
 
     let thrown: unknown;
     try {
@@ -169,7 +169,7 @@ describe('UpdateClaimStatusUseCase', () => {
   test('exige resolvedAt al pasar a rejected: DomainValidationError sin guardar', async () => {
     const { claimRepository, findById, save, clock } = createDoubles();
     findById.mockResolvedValue(openClaim());
-    const useCase = new UpdateClaimStatusUseCase(claimRepository, clock);
+    const useCase = new UpdateClaimStatusUseCase({ claimRepository, clock });
 
     let thrown: unknown;
     try {
@@ -186,7 +186,7 @@ describe('UpdateClaimStatusUseCase', () => {
   test('permite reabrir una reclamación resuelta: pasar a open limpia resolvedAt y resolution', async () => {
     const { claimRepository, findById, save, clock } = createDoubles();
     findById.mockResolvedValue(resolvedClaim());
-    const useCase = new UpdateClaimStatusUseCase(claimRepository, clock);
+    const useCase = new UpdateClaimStatusUseCase({ claimRepository, clock });
 
     const updated = await useCase.execute(input({ status: 'open' }));
 
@@ -205,7 +205,7 @@ describe('UpdateClaimStatusUseCase', () => {
   test('pasar a in_progress también limpia el cierre de una reclamación rechazada', async () => {
     const { claimRepository, findById, save, clock } = createDoubles();
     findById.mockResolvedValue(rejectedClaim());
-    const useCase = new UpdateClaimStatusUseCase(claimRepository, clock);
+    const useCase = new UpdateClaimStatusUseCase({ claimRepository, clock });
 
     const updated = await useCase.execute(input({ status: 'in_progress' }));
 
@@ -219,7 +219,7 @@ describe('UpdateClaimStatusUseCase', () => {
   test('lanza NotFoundError y no guarda cuando la reclamación no existe', async () => {
     const { claimRepository, findById, save, clock } = createDoubles();
     findById.mockResolvedValue(null);
-    const useCase = new UpdateClaimStatusUseCase(claimRepository, clock);
+    const useCase = new UpdateClaimStatusUseCase({ claimRepository, clock });
 
     let thrown: unknown;
     try {
@@ -239,7 +239,7 @@ describe('UpdateClaimStatusUseCase', () => {
     findById.mockResolvedValue(openClaim());
     const failure = new Error('fallo de escritura del almacenamiento');
     save.mockRejectedValue(failure);
-    const useCase = new UpdateClaimStatusUseCase(claimRepository, clock);
+    const useCase = new UpdateClaimStatusUseCase({ claimRepository, clock });
 
     await expect(
       useCase.execute(input({ status: 'in_progress' })),

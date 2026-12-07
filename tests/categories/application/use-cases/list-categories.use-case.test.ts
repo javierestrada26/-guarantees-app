@@ -48,7 +48,7 @@ describe('ListCategoriesUseCase', () => {
     const { repository, findAll } = createCategoryRepositoryDouble();
     const categories = [systemCategory(), userCategory()];
     findAll.mockResolvedValue(categories);
-    const useCase = new ListCategoriesUseCase(repository);
+    const useCase = new ListCategoriesUseCase({ categoryRepository: repository });
 
     const result = await useCase.execute();
 
@@ -59,7 +59,7 @@ describe('ListCategoriesUseCase', () => {
   test('devuelve el array vacío cuando no hay categorías', async () => {
     const { repository, findAll } = createCategoryRepositoryDouble();
     findAll.mockResolvedValue([]);
-    const useCase = new ListCategoriesUseCase(repository);
+    const useCase = new ListCategoriesUseCase({ categoryRepository: repository });
 
     await expect(useCase.execute()).resolves.toEqual([]);
   });
@@ -68,7 +68,7 @@ describe('ListCategoriesUseCase', () => {
     const { repository, findAll } = createCategoryRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findAll.mockRejectedValue(failure);
-    const useCase = new ListCategoriesUseCase(repository);
+    const useCase = new ListCategoriesUseCase({ categoryRepository: repository });
 
     await expect(useCase.execute()).rejects.toBe(failure);
   });

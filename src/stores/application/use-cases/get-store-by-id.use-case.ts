@@ -1,6 +1,11 @@
 import type { Store } from '../../domain/entities/store.entity';
 import type { StoreRepository } from '../../domain/repositories/store.repository';
 
+/** Dependencias de `GetStoreByIdUseCase`. */
+export interface GetStoreByIdUseCaseDependencies {
+  readonly storeRepository: StoreRepository;
+}
+
 /**
  * Consulta la tienda con el identificador indicado.
  *
@@ -12,7 +17,7 @@ import type { StoreRepository } from '../../domain/repositories/store.repository
 export class GetStoreByIdUseCase {
   private readonly storeRepository: StoreRepository;
 
-  constructor(storeRepository: StoreRepository) {
+  constructor({ storeRepository }: GetStoreByIdUseCaseDependencies) {
     this.storeRepository = storeRepository;
   }
 

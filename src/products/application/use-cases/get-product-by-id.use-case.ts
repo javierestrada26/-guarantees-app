@@ -1,6 +1,11 @@
 import type { Product } from '../../domain/entities/product.entity';
 import type { ProductRepository } from '../../domain/repositories/product.repository';
 
+/** Dependencias de `GetProductByIdUseCase`. */
+export interface GetProductByIdUseCaseDependencies {
+  readonly productRepository: ProductRepository;
+}
+
 /**
  * Consulta el producto con el identificador indicado.
  *
@@ -12,7 +17,7 @@ import type { ProductRepository } from '../../domain/repositories/product.reposi
 export class GetProductByIdUseCase {
   private readonly productRepository: ProductRepository;
 
-  constructor(productRepository: ProductRepository) {
+  constructor({ productRepository }: GetProductByIdUseCaseDependencies) {
     this.productRepository = productRepository;
   }
 

@@ -137,13 +137,13 @@ describe('OpenClaimUseCase', () => {
     } = createDoubles();
     findWarrantyById.mockResolvedValue(activeWarranty());
     getSettings.mockResolvedValue(settingsWith(30));
-    const useCase = new OpenClaimUseCase(
+    const useCase = new OpenClaimUseCase({
       claimRepository,
       warrantyRepository,
       settingsRepository,
       clock,
       idGenerator,
-    );
+    });
 
     const claim = await useCase.execute(validInput());
 
@@ -190,13 +190,13 @@ describe('OpenClaimUseCase', () => {
       idGenerator,
     } = createDoubles();
     findWarrantyById.mockResolvedValue(null);
-    const useCase = new OpenClaimUseCase(
+    const useCase = new OpenClaimUseCase({
       claimRepository,
       warrantyRepository,
       settingsRepository,
       clock,
       idGenerator,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -227,13 +227,13 @@ describe('OpenClaimUseCase', () => {
     } = createDoubles();
     findWarrantyById.mockResolvedValue(expiredWarranty());
     getSettings.mockResolvedValue(settingsWith(30));
-    const useCase = new OpenClaimUseCase(
+    const useCase = new OpenClaimUseCase({
       claimRepository,
       warrantyRepository,
       settingsRepository,
       clock,
       idGenerator,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -264,13 +264,13 @@ describe('OpenClaimUseCase', () => {
     getSettings.mockResolvedValue(settingsWith(30));
     const failure = new Error('fallo de escritura del almacenamiento');
     save.mockRejectedValue(failure);
-    const useCase = new OpenClaimUseCase(
+    const useCase = new OpenClaimUseCase({
       claimRepository,
       warrantyRepository,
       settingsRepository,
       clock,
       idGenerator,
-    );
+    });
 
     await expect(useCase.execute(validInput())).rejects.toBe(failure);
     expect(save).toHaveBeenCalledTimes(1);

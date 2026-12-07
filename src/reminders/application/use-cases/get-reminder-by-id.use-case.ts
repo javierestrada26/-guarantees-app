@@ -1,6 +1,11 @@
 import type { Reminder } from '../../domain/entities/reminder.entity';
 import type { ReminderRepository } from '../../domain/repositories/reminder.repository';
 
+/** Dependencias de `GetReminderByIdUseCase`. */
+export interface GetReminderByIdUseCaseDependencies {
+  readonly reminderRepository: ReminderRepository;
+}
+
 /**
  * Consulta el recordatorio con el identificador indicado.
  *
@@ -12,7 +17,7 @@ import type { ReminderRepository } from '../../domain/repositories/reminder.repo
 export class GetReminderByIdUseCase {
   private readonly reminderRepository: ReminderRepository;
 
-  constructor(reminderRepository: ReminderRepository) {
+  constructor({ reminderRepository }: GetReminderByIdUseCaseDependencies) {
     this.reminderRepository = reminderRepository;
   }
 

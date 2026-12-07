@@ -40,6 +40,15 @@ export interface UpdateProductInput {
  * - Devuelve la entidad actualizada (el repositorio persiste con
  *   `save(entity): Promise<void>`, no se relee).
  */
+/** Dependencias de `UpdateProductUseCase`. */
+export interface UpdateProductUseCaseDependencies {
+  readonly productRepository: ProductRepository;
+  readonly categoryRepository: CategoryRepository;
+  readonly storeRepository: StoreRepository;
+  readonly warrantyRepository: WarrantyRepository;
+  readonly clock: Clock;
+}
+
 export class UpdateProductUseCase {
   private readonly productRepository: ProductRepository;
   private readonly categoryRepository: CategoryRepository;
@@ -47,13 +56,13 @@ export class UpdateProductUseCase {
   private readonly warrantyRepository: WarrantyRepository;
   private readonly clock: Clock;
 
-  constructor(
-    productRepository: ProductRepository,
-    categoryRepository: CategoryRepository,
-    storeRepository: StoreRepository,
-    warrantyRepository: WarrantyRepository,
-    clock: Clock,
-  ) {
+  constructor({
+    productRepository,
+    categoryRepository,
+    storeRepository,
+    warrantyRepository,
+    clock,
+  }: UpdateProductUseCaseDependencies) {
     this.productRepository = productRepository;
     this.categoryRepository = categoryRepository;
     this.storeRepository = storeRepository;

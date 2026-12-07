@@ -1,6 +1,11 @@
 import type { Claim } from '../../domain/entities/claim.entity';
 import type { ClaimRepository } from '../../domain/repositories/claim.repository';
 
+/** Dependencias de `GetClaimByIdUseCase`. */
+export interface GetClaimByIdUseCaseDependencies {
+  readonly claimRepository: ClaimRepository;
+}
+
 /**
  * Consulta la reclamación con el identificador indicado.
  *
@@ -12,7 +17,7 @@ import type { ClaimRepository } from '../../domain/repositories/claim.repository
 export class GetClaimByIdUseCase {
   private readonly claimRepository: ClaimRepository;
 
-  constructor(claimRepository: ClaimRepository) {
+  constructor({ claimRepository }: GetClaimByIdUseCaseDependencies) {
     this.claimRepository = claimRepository;
   }
 

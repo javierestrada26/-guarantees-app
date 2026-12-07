@@ -68,7 +68,7 @@ describe('ListAttachmentsUseCase', () => {
     const { repository, findAll } = createAttachmentRepositoryDouble();
     const attachments = [productReceipt(), warrantyCard(), claimPhoto()];
     findAll.mockResolvedValue(attachments);
-    const useCase = new ListAttachmentsUseCase(repository);
+    const useCase = new ListAttachmentsUseCase({ attachmentRepository: repository });
 
     const result = await useCase.execute();
 
@@ -79,7 +79,7 @@ describe('ListAttachmentsUseCase', () => {
   test('devuelve el array vacío cuando no hay adjuntos', async () => {
     const { repository, findAll } = createAttachmentRepositoryDouble();
     findAll.mockResolvedValue([]);
-    const useCase = new ListAttachmentsUseCase(repository);
+    const useCase = new ListAttachmentsUseCase({ attachmentRepository: repository });
 
     await expect(useCase.execute()).resolves.toEqual([]);
     expect(findAll).toHaveBeenCalledTimes(1);
@@ -89,7 +89,7 @@ describe('ListAttachmentsUseCase', () => {
     const { repository, findAll } = createAttachmentRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findAll.mockRejectedValue(failure);
-    const useCase = new ListAttachmentsUseCase(repository);
+    const useCase = new ListAttachmentsUseCase({ attachmentRepository: repository });
 
     await expect(useCase.execute()).rejects.toBe(failure);
   });

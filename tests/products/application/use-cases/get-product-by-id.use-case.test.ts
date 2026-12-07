@@ -38,7 +38,7 @@ describe('GetProductByIdUseCase', () => {
     const { repository, findById } = createProductRepositoryDouble();
     const product = existingProduct();
     findById.mockResolvedValue(product);
-    const useCase = new GetProductByIdUseCase(repository);
+    const useCase = new GetProductByIdUseCase({ productRepository: repository });
 
     const found = await useCase.execute('product-taladro');
 
@@ -50,7 +50,7 @@ describe('GetProductByIdUseCase', () => {
   test('devuelve null cuando el producto no existe', async () => {
     const { repository, findById } = createProductRepositoryDouble();
     findById.mockResolvedValue(null);
-    const useCase = new GetProductByIdUseCase(repository);
+    const useCase = new GetProductByIdUseCase({ productRepository: repository });
 
     await expect(useCase.execute('product-inexistente')).resolves.toBeNull();
     expect(findById).toHaveBeenCalledWith('product-inexistente');
@@ -60,7 +60,7 @@ describe('GetProductByIdUseCase', () => {
     const { repository, findById } = createProductRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findById.mockRejectedValue(failure);
-    const useCase = new GetProductByIdUseCase(repository);
+    const useCase = new GetProductByIdUseCase({ productRepository: repository });
 
     await expect(useCase.execute('cualquier-id')).rejects.toBe(failure);
   });

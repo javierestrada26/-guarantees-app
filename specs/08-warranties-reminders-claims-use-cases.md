@@ -1,6 +1,6 @@
 # SPEC 08 — Casos de uso de garantías, recordatorios y reclamaciones
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 07
 > **Date:** 2026-12-06
 > **Objective:** Implementar y probar los 19 casos de uso de garantías, recordatorios y reclamaciones, incluyendo planificación transaccional de recordatorios, transiciones de estado y borrado en cascada de garantías y reclamaciones.
@@ -303,58 +303,58 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] Existen los 19 casos de uso en `src/<feature>/application/use-cases/` con los nombres exactos definidos.
-- [ ] Cada caso de uso es una clase con dependencias inyectadas por constructor y expone `execute`.
-- [ ] Los tipos de entrada y salida están junto a su caso de uso; no existen DTO ni archivos de dependencias adicionales.
-- [ ] Ningún caso de uso instancia un repositorio ni importa clases de `infrastructure/`, React o Expo.
-- [ ] Crear y actualizar devuelven la entidad guardada; eliminar devuelve `void`.
-- [ ] `getById` devuelve entidad o `null` y las listas devuelven arrays de solo lectura.
-- [ ] `CreateWarrantyUseCase` fija `isArchived = false` y genera `id`, `createdAt` y `updatedAt` mediante puertos.
-- [ ] `CreateWarrantyUseCase` utiliza la misma fecha para `createdAt` y `updatedAt`.
-- [ ] Crear una garantía con un producto ausente produce `NotFoundError` y no ejecuta `save`.
-- [ ] `UpdateWarrantyUseCase` lanza `NotFoundError` cuando la garantía o el producto no existen.
-- [ ] `UpdateWarrantyUseCase` conserva `id`, `productId` y `createdAt`, y fija `updatedAt` con `Clock`.
-- [ ] Un cambio real de `startDate` o `durationMonths` con recordatorios existentes produce `ConflictError` y no ejecuta `save`.
-- [ ] Un cambio real de `startDate` o `durationMonths` sin recordatorios termina correctamente.
-- [ ] Un cambio que solo afecta a `isArchived` no consulta ni modifica recordatorios.
-- [ ] `DeleteWarrantyUseCase` ejecuta toda su lectura y escritura dentro de `runInTransaction`.
-- [ ] La cascada elimina adjuntos de garantía, recordatorios, reclamaciones y adjuntos de cada reclamación antes de eliminar la garantía.
-- [ ] El borrado de una garantía inexistente no ejecuta consultas ni borrados adicionales.
-- [ ] Un error durante la cascada de garantía se propaga sin fallback ni borrados posteriores al punto de fallo.
-- [ ] `ScheduleWarrantyRemindersUseCase` lanza `NotFoundError` cuando la garantía no existe.
-- [ ] Con `notificationsEnabled = false`, `ScheduleWarrantyRemindersUseCase` devuelve `[]` sin crear ni guardar recordatorios.
-- [ ] La planificación omite offsets que ya existen en cualquier estado de recordatorio.
-- [ ] La planificación conserva el orden y los duplicados de `Settings.reminderOffsetsDays` dentro de una misma ejecución.
-- [ ] La planificación omite offsets cuyo `fireAt` sea anterior o igual a hoy.
-- [ ] La planificación devuelve exclusivamente los recordatorios creados en esa ejecución.
-- [ ] La planificación deja `notificationId` sin asignar.
-- [ ] La planificación ejecuta consultas y escrituras dentro de `runInTransaction`.
-- [ ] Un plan vacío no genera identificadores ni ejecuta `save`.
-- [ ] `CancelReminderUseCase` y `MarkReminderAsSentUseCase` lanzan `NotFoundError` cuando el recordatorio no existe.
-- [ ] Cancelar y marcar como enviado funcionan desde cualquier estado actual del recordatorio.
-- [ ] `DeleteReminderUseCase` es idempotente y no cancela notificaciones externas.
-- [ ] `OpenClaimUseCase` lanza `NotFoundError` cuando la garantía no existe.
-- [ ] `OpenClaimUseCase` utiliza `Settings.expiringThresholdDays` al validar la garantía.
-- [ ] `OpenClaimUseCase` utiliza la misma fecha para `openedAt` y `updatedAt`.
-- [ ] Abrir una reclamación sobre una garantía expirada propaga el `DomainValidationError` y no ejecuta `save`.
-- [ ] `UpdateClaimStatusUseCase` lanza `NotFoundError` cuando la reclamación no existe.
-- [ ] `UpdateClaimStatusUseCase` exige `resolvedAt` al pasar a `resolved` o `rejected`.
-- [ ] `UpdateClaimStatusUseCase` fija `updatedAt` con `Clock`.
-- [ ] Pasar a `open` o `in_progress` limpia `resolvedAt` y `resolution`.
-- [ ] `UpdateClaimStatusUseCase` permite reabrir reclamaciones finales.
-- [ ] `DeleteClaimUseCase` ejecuta toda su lectura y escritura dentro de `runInTransaction`.
-- [ ] El borrado de una reclamación elimina primero sus adjuntos y después la reclamación.
-- [ ] El borrado de una reclamación inexistente no ejecuta consultas ni borrados adicionales.
-- [ ] Las consultas por producto o garantía no añaden validación de padre, ordenamiento ni paginación.
-- [ ] Los errores de dominio y de puertos llegan al llamador sin wrappers.
-- [ ] Ningún borrado invoca operaciones sobre archivos físicos o notificaciones.
-- [ ] Existen las 19 suites nuevas bajo `tests/`, con rutas reflejadas desde `src/`.
-- [ ] Las pruebas unitarias no instancian repositorios SQLite ni ejecutan SQLite real.
-- [ ] Las pruebas comprueban que las operaciones inválidas no ejecutan escrituras.
-- [ ] `npm test` ejecuta las 62 suites resultantes (43 existentes y 19 nuevas) con código `0`.
-- [ ] `npx.cmd tsc --noEmit` no añade errores nuevos respecto al error preexistente documentado.
-- [ ] No se modifican entidades, value objects, contratos de repositorio, mappers, repositorios, migraciones ni pantallas.
-- [ ] No se añaden `index.ts`, `deleteBy*`, DTO separados, composition root ni configuración nueva.
+- [x] Existen los 19 casos de uso en `src/<feature>/application/use-cases/` con los nombres exactos definidos.
+- [x] Cada caso de uso es una clase con dependencias inyectadas por constructor y expone `execute`.
+- [x] Los tipos de entrada y salida están junto a su caso de uso; no existen DTO ni archivos de dependencias adicionales.
+- [x] Ningún caso de uso instancia un repositorio ni importa clases de `infrastructure/`, React o Expo.
+- [x] Crear y actualizar devuelven la entidad guardada; eliminar devuelve `void`.
+- [x] `getById` devuelve entidad o `null` y las listas devuelven arrays de solo lectura.
+- [x] `CreateWarrantyUseCase` fija `isArchived = false` y genera `id`, `createdAt` y `updatedAt` mediante puertos.
+- [x] `CreateWarrantyUseCase` utiliza la misma fecha para `createdAt` y `updatedAt`.
+- [x] Crear una garantía con un producto ausente produce `NotFoundError` y no ejecuta `save`.
+- [x] `UpdateWarrantyUseCase` lanza `NotFoundError` cuando la garantía o el producto no existen.
+- [x] `UpdateWarrantyUseCase` conserva `id`, `productId` y `createdAt`, y fija `updatedAt` con `Clock`.
+- [x] Un cambio real de `startDate` o `durationMonths` con recordatorios existentes produce `ConflictError` y no ejecuta `save`.
+- [x] Un cambio real de `startDate` o `durationMonths` sin recordatorios termina correctamente.
+- [x] Un cambio que solo afecta a `isArchived` no consulta ni modifica recordatorios.
+- [x] `DeleteWarrantyUseCase` ejecuta toda su lectura y escritura dentro de `runInTransaction`.
+- [x] La cascada elimina adjuntos de garantía, recordatorios, reclamaciones y adjuntos de cada reclamación antes de eliminar la garantía.
+- [x] El borrado de una garantía inexistente no ejecuta consultas ni borrados adicionales.
+- [x] Un error durante la cascada de garantía se propaga sin fallback ni borrados posteriores al punto de fallo.
+- [x] `ScheduleWarrantyRemindersUseCase` lanza `NotFoundError` cuando la garantía no existe.
+- [x] Con `notificationsEnabled = false`, `ScheduleWarrantyRemindersUseCase` devuelve `[]` sin crear ni guardar recordatorios.
+- [x] La planificación omite offsets que ya existen en cualquier estado de recordatorio.
+- [x] La planificación conserva el orden y los duplicados de `Settings.reminderOffsetsDays` dentro de una misma ejecución.
+- [x] La planificación omite offsets cuyo `fireAt` sea anterior o igual a hoy.
+- [x] La planificación devuelve exclusivamente los recordatorios creados en esa ejecución.
+- [x] La planificación deja `notificationId` sin asignar.
+- [x] La planificación ejecuta consultas y escrituras dentro de `runInTransaction`.
+- [x] Un plan vacío no genera identificadores ni ejecuta `save`.
+- [x] `CancelReminderUseCase` y `MarkReminderAsSentUseCase` lanzan `NotFoundError` cuando el recordatorio no existe.
+- [x] Cancelar y marcar como enviado funcionan desde cualquier estado actual del recordatorio.
+- [x] `DeleteReminderUseCase` es idempotente y no cancela notificaciones externas.
+- [x] `OpenClaimUseCase` lanza `NotFoundError` cuando la garantía no existe.
+- [x] `OpenClaimUseCase` utiliza `Settings.expiringThresholdDays` al validar la garantía.
+- [x] `OpenClaimUseCase` utiliza la misma fecha para `openedAt` y `updatedAt`.
+- [x] Abrir una reclamación sobre una garantía expirada propaga el `DomainValidationError` y no ejecuta `save`.
+- [x] `UpdateClaimStatusUseCase` lanza `NotFoundError` cuando la reclamación no existe.
+- [x] `UpdateClaimStatusUseCase` exige `resolvedAt` al pasar a `resolved` o `rejected`.
+- [x] `UpdateClaimStatusUseCase` fija `updatedAt` con `Clock`.
+- [x] Pasar a `open` o `in_progress` limpia `resolvedAt` y `resolution`.
+- [x] `UpdateClaimStatusUseCase` permite reabrir reclamaciones finales.
+- [x] `DeleteClaimUseCase` ejecuta toda su lectura y escritura dentro de `runInTransaction`.
+- [x] El borrado de una reclamación elimina primero sus adjuntos y después la reclamación.
+- [x] El borrado de una reclamación inexistente no ejecuta consultas ni borrados adicionales.
+- [x] Las consultas por producto o garantía no añaden validación de padre, ordenamiento ni paginación.
+- [x] Los errores de dominio y de puertos llegan al llamador sin wrappers.
+- [x] Ningún borrado invoca operaciones sobre archivos físicos o notificaciones.
+- [x] Existen las 19 suites nuevas bajo `tests/`, con rutas reflejadas desde `src/`.
+- [x] Las pruebas unitarias no instancian repositorios SQLite ni ejecutan SQLite real.
+- [x] Las pruebas comprueban que las operaciones inválidas no ejecutan escrituras.
+- [x] `npm test` ejecuta las 62 suites resultantes (43 existentes y 19 nuevas) con código `0`.
+- [x] `npx.cmd tsc --noEmit` no añade errores nuevos respecto al error preexistente documentado.
+- [x] No se modifican entidades, value objects, contratos de repositorio, mappers, repositorios, migraciones ni pantallas.
+- [x] No se añaden `index.ts`, `deleteBy*`, DTO separados, composition root ni configuración nueva.
 
 ---
 

@@ -1,15 +1,17 @@
-import { DemoDatabase } from '../../../../src/shared/infrastructure/demo/demo-database';
-import { InMemoryTransactionManager } from '../../../../src/shared/infrastructure/demo/in-memory-transaction-manager';
-import { FixedClock } from '../../../../src/shared/infrastructure/demo/fixed-clock';
-import { SequentialIdGenerator } from '../../../../src/shared/infrastructure/demo/sequential-id-generator';
-import { InMemoryProductRepository } from '../../../../src/products/infrastructure/repositories/in-memory.product-repository';
-import { InMemoryCategoryRepository } from '../../../../src/categories/infrastructure/repositories/in-memory.category-repository';
-import { InMemoryStoreRepository } from '../../../../src/stores/infrastructure/repositories/in-memory.store-repository';
-import { InMemoryWarrantyRepository } from '../../../../src/warranties/infrastructure/repositories/in-memory.warranty-repository';
-import { InMemoryReminderRepository } from '../../../../src/reminders/infrastructure/repositories/in-memory.reminder-repository';
-import { InMemoryClaimRepository } from '../../../../src/claims/infrastructure/repositories/in-memory.claim-repository';
-import { InMemoryAttachmentRepository } from '../../../../src/attachments/infrastructure/repositories/in-memory.attachment-repository';
-import { InMemorySettingsRepository } from '../../../../src/settings/infrastructure/repositories/in-memory.settings-repository';
+import {
+  FakeAttachmentRepository,
+  FakeCategoryRepository,
+  FakeClaimRepository,
+  FakeDatabase,
+  FakeProductRepository,
+  FakeReminderRepository,
+  FakeSettingsRepository,
+  FakeStoreRepository,
+  FakeTransactionManager,
+  FakeWarrantyRepository,
+  SequentialIdGenerator,
+  fixedClock,
+} from '../../../helpers/fake-persistence';
 import {
   createCategory,
   type Category,
@@ -111,7 +113,7 @@ interface FixtureOptions {
 }
 
 async function createFixture(options: FixtureOptions = {}) {
-  const database = new DemoDatabase();
+  const database = new FakeDatabase();
   const categories = database.collection<Category>('categories');
   for (const category of systemCategories()) {
     if (options.skipCategoryIds?.includes(category.id)) {
@@ -121,17 +123,17 @@ async function createFixture(options: FixtureOptions = {}) {
   }
   categories.set(userCategory().id, userCategory());
 
-  const settingsRepository = new InMemorySettingsRepository(database);
+  const settingsRepository = new FakeSettingsRepository(database);
   await settingsRepository.save(userSettings());
 
-  const transactionManager = new InMemoryTransactionManager(database);
-  const productRepository = new InMemoryProductRepository(database);
-  const categoryRepository = new InMemoryCategoryRepository(database);
-  const storeRepository = new InMemoryStoreRepository(database);
-  const warrantyRepository = new InMemoryWarrantyRepository(database);
-  const reminderRepository = new InMemoryReminderRepository(database);
-  const claimRepository = new InMemoryClaimRepository(database);
-  const attachmentRepository = new InMemoryAttachmentRepository(database);
+  const transactionManager = new FakeTransactionManager(database);
+  const productRepository = new FakeProductRepository(database);
+  const categoryRepository = new FakeCategoryRepository(database);
+  const storeRepository = new FakeStoreRepository(database);
+  const warrantyRepository = new FakeWarrantyRepository(database);
+  const reminderRepository = new FakeReminderRepository(database);
+  const claimRepository = new FakeClaimRepository(database);
+  const attachmentRepository = new FakeAttachmentRepository(database);
 
   const deleteProduct = new DeleteProductUseCase({
     productRepository,
@@ -153,7 +155,7 @@ async function createFixture(options: FixtureOptions = {}) {
     attachmentRepository,
     deleteProduct,
     transactionManager,
-    clock: new FixedClock(TODAY),
+    clock: fixedClock(TODAY),
     idGenerator: new SequentialIdGenerator('reset'),
   });
 

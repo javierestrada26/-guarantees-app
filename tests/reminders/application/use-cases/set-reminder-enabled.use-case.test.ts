@@ -1,8 +1,10 @@
-import { DemoDatabase } from '../../../../src/shared/infrastructure/demo/demo-database';
-import { seedDemoDatabase } from '../../../../src/shared/infrastructure/demo/demo-seed';
-import { FixedClock, DEMO_TODAY } from '../../../../src/shared/infrastructure/demo/fixed-clock';
-import { InMemoryReminderRepository } from '../../../../src/reminders/infrastructure/repositories/in-memory.reminder-repository';
-import { InMemoryWarrantyRepository } from '../../../../src/warranties/infrastructure/repositories/in-memory.warranty-repository';
+import {
+  FakeDatabase,
+  FakeReminderRepository,
+  FakeWarrantyRepository,
+  fixedClock,
+} from '../../../helpers/fake-persistence';
+import { DEMO_TODAY, seedDemoScenario } from '../../../helpers/demo-scenario';
 import { NotFoundError } from '../../../../src/shared/application/errors/application.errors';
 import { ConflictError } from '../../../../src/shared/application/errors/application.errors';
 import { CancelReminderUseCase } from '../../../../src/reminders/application/use-cases/cancel-reminder.use-case';
@@ -12,18 +14,18 @@ import {
 } from '../../../../src/reminders/application/use-cases/set-reminder-enabled.use-case';
 
 async function createFixture() {
-  const database = new DemoDatabase();
-  seedDemoDatabase(database);
+  const database = new FakeDatabase();
+  seedDemoScenario(database);
 
-  const reminderRepository = new InMemoryReminderRepository(database);
+  const reminderRepository = new FakeReminderRepository(database);
   const realCancel = new CancelReminderUseCase({ reminderRepository });
   const cancelSpy = jest.fn(async (id: string) => realCancel.execute(id));
 
   const useCase = new SetReminderEnabledUseCase({
     reminderRepository,
-    warrantyRepository: new InMemoryWarrantyRepository(database),
+    warrantyRepository: new FakeWarrantyRepository(database),
     cancelReminder: { execute: (id: string) => cancelSpy(id) },
-    clock: new FixedClock(DEMO_TODAY),
+    clock: fixedClock(DEMO_TODAY),
   });
 
   return { database, reminderRepository, cancelSpy, useCase };

@@ -1,12 +1,14 @@
-import { DemoDatabase } from '../../../../src/shared/infrastructure/demo/demo-database';
-import { seedDemoDatabase } from '../../../../src/shared/infrastructure/demo/demo-seed';
-import { FixedClock, DEMO_TODAY } from '../../../../src/shared/infrastructure/demo/fixed-clock';
-import { InMemoryProductRepository } from '../../../../src/products/infrastructure/repositories/in-memory.product-repository';
-import { InMemoryCategoryRepository } from '../../../../src/categories/infrastructure/repositories/in-memory.category-repository';
-import { InMemoryStoreRepository } from '../../../../src/stores/infrastructure/repositories/in-memory.store-repository';
-import { InMemoryWarrantyRepository } from '../../../../src/warranties/infrastructure/repositories/in-memory.warranty-repository';
-import { InMemorySettingsRepository } from '../../../../src/settings/infrastructure/repositories/in-memory.settings-repository';
-import { InMemoryReminderRepository } from '../../../../src/reminders/infrastructure/repositories/in-memory.reminder-repository';
+import {
+  FakeCategoryRepository,
+  FakeDatabase,
+  FakeProductRepository,
+  FakeReminderRepository,
+  FakeSettingsRepository,
+  FakeStoreRepository,
+  FakeWarrantyRepository,
+  fixedClock,
+} from '../../../helpers/fake-persistence';
+import { DEMO_TODAY, seedDemoScenario } from '../../../helpers/demo-scenario';
 import { cancelReminder, type Reminder } from '../../../../src/reminders/domain/entities/reminder.entity';
 import { createSettings } from '../../../../src/settings/domain/entities/settings.entity';
 import { createProduct } from '../../../../src/products/domain/entities/product.entity';
@@ -15,24 +17,24 @@ import { createMoney } from '../../../../src/shared/domain/value-objects/money.v
 import { ListPurchaseItemsUseCase } from '../../../../src/products/application/use-cases/list-purchase-items.use-case';
 import { GetWarrantyDashboardUseCase } from '../../../../src/warranties/application/use-cases/get-warranty-dashboard.use-case';
 
-async function createFixture(database = new DemoDatabase()) {
-  seedDemoDatabase(database);
+async function createFixture(database = new FakeDatabase()) {
+  seedDemoScenario(database);
 
-  const settingsRepository = new InMemorySettingsRepository(database);
-  const reminderRepository = new InMemoryReminderRepository(database);
+  const settingsRepository = new FakeSettingsRepository(database);
+  const reminderRepository = new FakeReminderRepository(database);
   const listPurchaseItems = new ListPurchaseItemsUseCase({
-    productRepository: new InMemoryProductRepository(database),
-    categoryRepository: new InMemoryCategoryRepository(database),
-    storeRepository: new InMemoryStoreRepository(database),
-    warrantyRepository: new InMemoryWarrantyRepository(database),
+    productRepository: new FakeProductRepository(database),
+    categoryRepository: new FakeCategoryRepository(database),
+    storeRepository: new FakeStoreRepository(database),
+    warrantyRepository: new FakeWarrantyRepository(database),
     settingsRepository,
-    clock: new FixedClock(DEMO_TODAY),
+    clock: fixedClock(DEMO_TODAY),
   });
   const useCase = new GetWarrantyDashboardUseCase({
     listPurchaseItems,
     reminderRepository,
     settingsRepository,
-    clock: new FixedClock(DEMO_TODAY),
+    clock: fixedClock(DEMO_TODAY),
   });
 
   return { database, settingsRepository, reminderRepository, useCase };
@@ -73,7 +75,7 @@ describe('GetWarrantyDashboardUseCase', () => {
   });
 
   test('expiringThisMonth cuenta solo los vencimientos del mes aún no pasados', async () => {
-    const database = new DemoDatabase();
+    const database = new FakeDatabase();
     const { useCase } = await createFixture(database);
 
     // Compra que venció el 2026-11-01: mismo mes que DEMO_TODAY, pero pasada.
@@ -111,8 +113,8 @@ describe('GetWarrantyDashboardUseCase', () => {
   });
 
   test('con la base vacía devuelve ceros y moneda configurada', async () => {
-    const database = new DemoDatabase();
-    await new InMemorySettingsRepository(database).save(
+    const database = new FakeDatabase();
+    await new FakeSettingsRepository(database).save(
       createSettings({
         currency: 'CLP',
         locale: 'es-CL',
@@ -123,20 +125,20 @@ describe('GetWarrantyDashboardUseCase', () => {
         defaultWarrantyMonths: 12,
       }),
     );
-    const settingsRepository = new InMemorySettingsRepository(database);
+    const settingsRepository = new FakeSettingsRepository(database);
     const listPurchaseItems = new ListPurchaseItemsUseCase({
-      productRepository: new InMemoryProductRepository(database),
-      categoryRepository: new InMemoryCategoryRepository(database),
-      storeRepository: new InMemoryStoreRepository(database),
-      warrantyRepository: new InMemoryWarrantyRepository(database),
+      productRepository: new FakeProductRepository(database),
+      categoryRepository: new FakeCategoryRepository(database),
+      storeRepository: new FakeStoreRepository(database),
+      warrantyRepository: new FakeWarrantyRepository(database),
       settingsRepository,
-      clock: new FixedClock(DEMO_TODAY),
+      clock: fixedClock(DEMO_TODAY),
     });
     const useCase = new GetWarrantyDashboardUseCase({
       listPurchaseItems,
-      reminderRepository: new InMemoryReminderRepository(database),
+      reminderRepository: new FakeReminderRepository(database),
       settingsRepository,
-      clock: new FixedClock(DEMO_TODAY),
+      clock: fixedClock(DEMO_TODAY),
     });
 
     const summary = await useCase.execute();

@@ -1,4 +1,0 @@
-- 'button "! [SQL-DEBUG] FALLA: \"\\nCREATE TABLE claim" [ref=f87e5] [cursor=pointer]':
-  - generic [ref=f87e6]: "!"
-  - generic [ref=f87e8]: "[SQL-DEBUG] FALLA: \"\\nCREATE TABLE claim"
-  - button [ref=f87e9]

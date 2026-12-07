@@ -125,13 +125,13 @@ describe('CreateProductUseCase', () => {
     } = createDoubles();
     findCategoryById.mockResolvedValue(existingCategory());
     findStoreById.mockResolvedValue(existingStore());
-    const useCase = new CreateProductUseCase(
+    const useCase = new CreateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       clock,
       idGenerator,
-    );
+    });
 
     const created = await useCase.execute(validInput());
 
@@ -165,13 +165,13 @@ describe('CreateProductUseCase', () => {
       idGenerator,
     } = createDoubles();
     findCategoryById.mockResolvedValue(existingCategory());
-    const useCase = new CreateProductUseCase(
+    const useCase = new CreateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       clock,
       idGenerator,
-    );
+    });
     const input: CreateProductInput = {
       name: 'Mochila técnica',
       categoryId: 'category-user-herramientas',
@@ -197,13 +197,13 @@ describe('CreateProductUseCase', () => {
       idGenerator,
     } = createDoubles();
     findCategoryById.mockResolvedValue(null);
-    const useCase = new CreateProductUseCase(
+    const useCase = new CreateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       clock,
       idGenerator,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -232,13 +232,13 @@ describe('CreateProductUseCase', () => {
     } = createDoubles();
     findCategoryById.mockResolvedValue(existingCategory());
     findStoreById.mockResolvedValue(null);
-    const useCase = new CreateProductUseCase(
+    const useCase = new CreateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       clock,
       idGenerator,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -265,13 +265,13 @@ describe('CreateProductUseCase', () => {
       clock,
       idGenerator,
     } = createDoubles();
-    const useCase = new CreateProductUseCase(
+    const useCase = new CreateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       clock,
       idGenerator,
-    );
+    });
     const invalidInput: CreateProductInput = {
       ...validInput(),
       purchaseDate: '2026-02-30',
@@ -306,13 +306,13 @@ describe('CreateProductUseCase', () => {
     findStoreById.mockResolvedValue(existingStore());
     const failure = new Error('fallo de escritura del almacenamiento');
     save.mockRejectedValue(failure);
-    const useCase = new CreateProductUseCase(
+    const useCase = new CreateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       clock,
       idGenerator,
-    );
+    });
 
     await expect(useCase.execute(validInput())).rejects.toBe(failure);
     expect(save).toHaveBeenCalledTimes(1);

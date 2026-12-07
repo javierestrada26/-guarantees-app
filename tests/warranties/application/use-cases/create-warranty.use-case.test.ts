@@ -106,12 +106,12 @@ describe('CreateWarrantyUseCase', () => {
       idGenerator,
     } = createDoubles();
     findProductById.mockResolvedValue(existingProduct());
-    const useCase = new CreateWarrantyUseCase(
+    const useCase = new CreateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       clock,
       idGenerator,
-    );
+    });
 
     const created = await useCase.execute(validInput());
 
@@ -148,12 +148,12 @@ describe('CreateWarrantyUseCase', () => {
       idGenerator,
     } = createDoubles();
     findProductById.mockResolvedValue(existingProduct());
-    const useCase = new CreateWarrantyUseCase(
+    const useCase = new CreateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       clock,
       idGenerator,
-    );
+    });
 
     const created = await useCase.execute(validInput());
 
@@ -175,12 +175,12 @@ describe('CreateWarrantyUseCase', () => {
       idGenerator,
     } = createDoubles();
     findProductById.mockResolvedValue(null);
-    const useCase = new CreateWarrantyUseCase(
+    const useCase = new CreateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       clock,
       idGenerator,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -207,12 +207,12 @@ describe('CreateWarrantyUseCase', () => {
       idGenerator,
     } = createDoubles();
     findProductById.mockResolvedValue(existingProduct());
-    const useCase = new CreateWarrantyUseCase(
+    const useCase = new CreateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       clock,
       idGenerator,
-    );
+    });
     const invalidInput: CreateWarrantyInput = {
       ...validInput(),
       // Anterior a la fecha de compra del producto (2026-11-15).
@@ -243,12 +243,12 @@ describe('CreateWarrantyUseCase', () => {
     findProductById.mockResolvedValue(existingProduct());
     const failure = new Error('fallo de escritura del almacenamiento');
     save.mockRejectedValue(failure);
-    const useCase = new CreateWarrantyUseCase(
+    const useCase = new CreateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       clock,
       idGenerator,
-    );
+    });
 
     await expect(useCase.execute(validInput())).rejects.toBe(failure);
     expect(save).toHaveBeenCalledTimes(1);

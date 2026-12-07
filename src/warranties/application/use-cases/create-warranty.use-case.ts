@@ -32,18 +32,26 @@ export type CreateWarrantyInput = Omit<
  * - Devuelve la entidad construida (el repositorio persiste con
  *   `save(entity): Promise<void>`, no se relee).
  */
+/** Dependencias de `CreateWarrantyUseCase`. */
+export interface CreateWarrantyUseCaseDependencies {
+  readonly warrantyRepository: WarrantyRepository;
+  readonly productRepository: ProductRepository;
+  readonly clock: Clock;
+  readonly idGenerator: IdGenerator;
+}
+
 export class CreateWarrantyUseCase {
   private readonly warrantyRepository: WarrantyRepository;
   private readonly productRepository: ProductRepository;
   private readonly clock: Clock;
   private readonly idGenerator: IdGenerator;
 
-  constructor(
-    warrantyRepository: WarrantyRepository,
-    productRepository: ProductRepository,
-    clock: Clock,
-    idGenerator: IdGenerator,
-  ) {
+  constructor({
+    warrantyRepository,
+    productRepository,
+    clock,
+    idGenerator,
+  }: CreateWarrantyUseCaseDependencies) {
     this.warrantyRepository = warrantyRepository;
     this.productRepository = productRepository;
     this.clock = clock;

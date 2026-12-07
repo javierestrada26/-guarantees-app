@@ -335,14 +335,14 @@ function createScenario(data: ScenarioData): {
     }),
   };
 
-  const useCase = new DeleteProductUseCase(
+  const useCase = new DeleteProductUseCase({
     productRepository,
     warrantyRepository,
     reminderRepository,
     claimRepository,
     attachmentRepository,
     transactionManager,
-  );
+  });
 
   return { order, runInTransaction, useCase };
 }

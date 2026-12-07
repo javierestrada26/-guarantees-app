@@ -34,6 +34,12 @@ npx tsc --noEmit        # typecheck — the only configured verification gate
 - Runs in Expo Go with current dependencies, but Expo Go only bundles its own native modules — after adding a library with native code you need a dev build (`npx expo run:ios|android`). EAS is **not** configured yet (no `eas.json`).
 - Prefer first-party Expo modules (`expo-*`) over third-party libraries.
 
+## Playwright MCP
+
+The `playwright` MCP server (`@playwright/mcp`) is configured **locally** in `opencode.json` over stdio. It runs via `npx.cmd` (plain `npx` is blocked by PowerShell's execution policy) and uses the system-installed Chrome (default channel), so no browser download is needed.
+
+**Everything created with Playwright must live inside `playwright/` at the repo root** — screenshots, downloads, traces, videos, PDFs, scripts, and configs. The server passes `--output-dir playwright`, which only covers auto-named files; when a tool takes an explicit file name, prefix it with `playwright/` (e.g. `playwright/home.png`). See `playwright/README.md`.
+
 ## Spec-driven workflow
 
 `.agents/skills/` (tracked by `skills-lock.json`) installs the `spec` and `spec-impl` skills for spec-driven development.

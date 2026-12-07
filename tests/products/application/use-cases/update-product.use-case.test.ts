@@ -160,13 +160,13 @@ describe('UpdateProductUseCase', () => {
     findById.mockResolvedValue(existingProduct());
     findCategoryById.mockResolvedValue(existingCategory());
     findStoreById.mockResolvedValue(existingStore());
-    const useCase = new UpdateProductUseCase(
+    const useCase = new UpdateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       warrantyRepository,
       clock,
-    );
+    });
 
     const updated = await useCase.execute({
       id: 'product-taladro',
@@ -205,13 +205,13 @@ describe('UpdateProductUseCase', () => {
     findById.mockResolvedValue(existingProduct());
     findCategoryById.mockResolvedValue(existingCategory());
     findStoreById.mockResolvedValue(otherStore());
-    const useCase = new UpdateProductUseCase(
+    const useCase = new UpdateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       warrantyRepository,
       clock,
-    );
+    });
 
     const updated = await useCase.execute({
       id: 'product-taladro',
@@ -237,13 +237,13 @@ describe('UpdateProductUseCase', () => {
     } = createDoubles();
     findById.mockResolvedValue(existingProduct());
     findCategoryById.mockResolvedValue(null);
-    const useCase = new UpdateProductUseCase(
+    const useCase = new UpdateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       warrantyRepository,
       clock,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -276,13 +276,13 @@ describe('UpdateProductUseCase', () => {
     findById.mockResolvedValue(existingProduct());
     findCategoryById.mockResolvedValue(existingCategory());
     findStoreById.mockResolvedValue(null);
-    const useCase = new UpdateProductUseCase(
+    const useCase = new UpdateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       warrantyRepository,
       clock,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -317,13 +317,13 @@ describe('UpdateProductUseCase', () => {
     findCategoryById.mockResolvedValue(existingCategory());
     findStoreById.mockResolvedValue(existingStore());
     findByProductId.mockResolvedValue([productWarranty()]);
-    const useCase = new UpdateProductUseCase(
+    const useCase = new UpdateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       warrantyRepository,
       clock,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -358,13 +358,13 @@ describe('UpdateProductUseCase', () => {
     findCategoryById.mockResolvedValue(existingCategory());
     findStoreById.mockResolvedValue(existingStore());
     findByProductId.mockResolvedValue([productWarranty()]);
-    const useCase = new UpdateProductUseCase(
+    const useCase = new UpdateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       warrantyRepository,
       clock,
-    );
+    });
 
     const updated = await useCase.execute({
       id: 'product-taladro',
@@ -389,13 +389,13 @@ describe('UpdateProductUseCase', () => {
       clock,
     } = createDoubles();
     findById.mockResolvedValue(null);
-    const useCase = new UpdateProductUseCase(
+    const useCase = new UpdateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       warrantyRepository,
       clock,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -423,13 +423,13 @@ describe('UpdateProductUseCase', () => {
       clock,
     } = createDoubles();
     findById.mockResolvedValue(existingProduct());
-    const useCase = new UpdateProductUseCase(
+    const useCase = new UpdateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       warrantyRepository,
       clock,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -464,13 +464,13 @@ describe('UpdateProductUseCase', () => {
     findStoreById.mockResolvedValue(existingStore());
     const failure = new Error('fallo de escritura del almacenamiento');
     save.mockRejectedValue(failure);
-    const useCase = new UpdateProductUseCase(
+    const useCase = new UpdateProductUseCase({
       productRepository,
       categoryRepository,
       storeRepository,
       warrantyRepository,
       clock,
-    );
+    });
 
     await expect(
       useCase.execute({ id: 'product-taladro', changes: { name: 'Otro' } }),

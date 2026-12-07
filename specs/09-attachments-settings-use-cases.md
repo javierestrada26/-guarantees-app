@@ -1,6 +1,6 @@
 # SPEC 09 — Casos de uso de adjuntos y configuración
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 08
 > **Date:** 2026-12-07
 > **Objective:** Implementar y probar los ocho casos de uso de adjuntos y configuración, incluyendo validación de dueños polimórficos y actualización del singleton sin efectos laterales.
@@ -213,33 +213,33 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] Existen los ocho casos de uso en `src/<feature>/application/use-cases/` con los nombres exactos definidos.
-- [ ] Cada caso de uso es una clase con dependencias inyectadas por constructor y expone `execute`.
-- [ ] Los tipos de entrada y salida están junto a su caso de uso; no existen DTO ni archivos de dependencias adicionales.
-- [ ] Ningún caso de uso instancia un repositorio ni importa clases de `infrastructure/`, React o Expo.
-- [ ] `CreateAttachmentUseCase` genera `id` y `createdAt` mediante puertos y utiliza una única fecha.
-- [ ] `CreateAttachmentUseCase` construye el adjunto con `createAttachment`.
-- [ ] Crear y actualizar adjuntos validan la existencia del dueño resultante.
-- [ ] Un dueño ausente produce `NotFoundError` con la entidad correspondiente y no ejecuta `save`.
-- [ ] Actualizar un adjunto inexistente produce `NotFoundError` y no ejecuta `save`.
-- [ ] La actualización conserva `id` y `createdAt`.
-- [ ] La actualización permite cambiar metadatos, tipo y dueño del adjunto.
-- [ ] Los campos omitidos o con valor `undefined` conservan sus valores anteriores.
-- [ ] `DeleteAttachmentUseCase` ejecuta directamente `delete(id)` sin consulta previa y es idempotente.
-- [ ] Ningún caso de uso actúa sobre archivos físicos ni sobre notificaciones.
-- [ ] `GetAttachmentByIdUseCase` devuelve entidad o `null`.
-- [ ] Las consultas múltiples no añaden validación de padre, ordenamiento ni paginación.
-- [ ] `GetSettingsUseCase` devuelve directamente el resultado de `SettingsRepository.get()`.
-- [ ] `UpdateSettingsUseCase` aplica los cambios con `updateSettings`, guarda y devuelve el resultado.
-- [ ] Una configuración inválida no se guarda.
-- [ ] Actualizar configuración no consulta ni modifica recordatorios.
-- [ ] Los errores de dominio y de puertos llegan al llamador sin wrappers.
-- [ ] Existen las ocho suites nuevas bajo `tests/`, con rutas reflejadas desde `src/`.
-- [ ] Las pruebas unitarias no instancian repositorios SQLite ni ejecutan SQLite real.
-- [ ] Las pruebas comprueban que las operaciones inválidas no ejecutan escrituras.
-- [ ] `npm test` ejecuta las 70 suites resultantes (62 existentes y 8 nuevas) con código `0`.
-- [ ] `npx.cmd tsc --noEmit` no añade errores nuevos respecto al error preexistente documentado.
-- [ ] No se modifica ningún archivo fuera de los ocho casos de uso y sus ocho suites.
+- [x] Existen los ocho casos de uso en `src/<feature>/application/use-cases/` con los nombres exactos definidos.
+- [x] Cada caso de uso es una clase con dependencias inyectadas por constructor y expone `execute`.
+- [x] Los tipos de entrada y salida están junto a su caso de uso; no existen DTO ni archivos de dependencias adicionales.
+- [x] Ningún caso de uso instancia un repositorio ni importa clases de `infrastructure/`, React o Expo.
+- [x] `CreateAttachmentUseCase` genera `id` y `createdAt` mediante puertos y utiliza una única fecha.
+- [x] `CreateAttachmentUseCase` construye el adjunto con `createAttachment`.
+- [x] Crear y actualizar adjuntos validan la existencia del dueño resultante.
+- [x] Un dueño ausente produce `NotFoundError` con la entidad correspondiente y no ejecuta `save`.
+- [x] Actualizar un adjunto inexistente produce `NotFoundError` y no ejecuta `save`.
+- [x] La actualización conserva `id` y `createdAt`.
+- [x] La actualización permite cambiar metadatos, tipo y dueño del adjunto.
+- [x] Los campos omitidos o con valor `undefined` conservan sus valores anteriores.
+- [x] `DeleteAttachmentUseCase` ejecuta directamente `delete(id)` sin consulta previa y es idempotente.
+- [x] Ningún caso de uso actúa sobre archivos físicos ni sobre notificaciones.
+- [x] `GetAttachmentByIdUseCase` devuelve entidad o `null`.
+- [x] Las consultas múltiples no añaden validación de padre, ordenamiento ni paginación.
+- [x] `GetSettingsUseCase` devuelve directamente el resultado de `SettingsRepository.get()`.
+- [x] `UpdateSettingsUseCase` aplica los cambios con `updateSettings`, guarda y devuelve el resultado.
+- [x] Una configuración inválida no se guarda.
+- [x] Actualizar configuración no consulta ni modifica recordatorios.
+- [x] Los errores de dominio y de puertos llegan al llamador sin wrappers.
+- [x] Existen las ocho suites nuevas bajo `tests/`, con rutas reflejadas desde `src/`.
+- [x] Las pruebas unitarias no instancian repositorios SQLite ni ejecutan SQLite real.
+- [x] Las pruebas comprueban que las operaciones inválidas no ejecutan escrituras.
+- [x] `npm test` ejecuta las 70 suites resultantes (62 existentes y 8 nuevas) con código `0`.
+- [x] `npx.cmd tsc --noEmit` no añade errores nuevos respecto al error preexistente documentado.
+- [x] No se modifica ningún archivo fuera de los ocho casos de uso y sus ocho suites.
 
 ---
 

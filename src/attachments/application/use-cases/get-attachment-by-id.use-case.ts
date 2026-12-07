@@ -1,6 +1,11 @@
 import type { Attachment } from '../../domain/entities/attachment.entity';
 import type { AttachmentRepository } from '../../domain/repositories/attachment.repository';
 
+/** Dependencias de `GetAttachmentByIdUseCase`. */
+export interface GetAttachmentByIdUseCaseDependencies {
+  readonly attachmentRepository: AttachmentRepository;
+}
+
 /**
  * Consulta el adjunto con el identificador indicado.
  *
@@ -12,7 +17,7 @@ import type { AttachmentRepository } from '../../domain/repositories/attachment.
 export class GetAttachmentByIdUseCase {
   private readonly attachmentRepository: AttachmentRepository;
 
-  constructor(attachmentRepository: AttachmentRepository) {
+  constructor({ attachmentRepository }: GetAttachmentByIdUseCaseDependencies) {
     this.attachmentRepository = attachmentRepository;
   }
 

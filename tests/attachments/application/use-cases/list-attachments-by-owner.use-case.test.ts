@@ -38,7 +38,7 @@ describe('ListAttachmentsByOwnerUseCase', () => {
     const { repository, findByOwner } = createAttachmentRepositoryDouble();
     const attachments = [warrantyAttachment()];
     findByOwner.mockResolvedValue(attachments);
-    const useCase = new ListAttachmentsByOwnerUseCase(repository);
+    const useCase = new ListAttachmentsByOwnerUseCase({ attachmentRepository: repository });
 
     const result = await useCase.execute('warranty', 'warranty-refri');
 
@@ -50,7 +50,7 @@ describe('ListAttachmentsByOwnerUseCase', () => {
   test('devuelve el array vacío sin comprobar si el dueño existe', async () => {
     const { repository, findByOwner } = createAttachmentRepositoryDouble();
     findByOwner.mockResolvedValue([]);
-    const useCase = new ListAttachmentsByOwnerUseCase(repository);
+    const useCase = new ListAttachmentsByOwnerUseCase({ attachmentRepository: repository });
 
     await expect(
       useCase.execute('claim', 'claim-inexistente'),
@@ -62,7 +62,7 @@ describe('ListAttachmentsByOwnerUseCase', () => {
     const { repository, findByOwner } = createAttachmentRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findByOwner.mockRejectedValue(failure);
-    const useCase = new ListAttachmentsByOwnerUseCase(repository);
+    const useCase = new ListAttachmentsByOwnerUseCase({ attachmentRepository: repository });
 
     await expect(useCase.execute('product', 'cualquier-id')).rejects.toBe(
       failure,

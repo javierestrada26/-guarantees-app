@@ -23,7 +23,7 @@ describe('DeleteAttachmentUseCase', () => {
   test('ejecuta delete directamente con el identificador, sin consulta previa de existencia', async () => {
     const { repository, findById, delete: remove } =
       createAttachmentRepositoryDouble();
-    const useCase = new DeleteAttachmentUseCase(repository);
+    const useCase = new DeleteAttachmentUseCase({ attachmentRepository: repository });
 
     await expect(
       useCase.execute('attachment-factura-taladro'),
@@ -37,7 +37,7 @@ describe('DeleteAttachmentUseCase', () => {
   test('es idempotente: termina sin error con un identificador que no existe', async () => {
     const { repository, delete: remove } =
       createAttachmentRepositoryDouble();
-    const useCase = new DeleteAttachmentUseCase(repository);
+    const useCase = new DeleteAttachmentUseCase({ attachmentRepository: repository });
 
     await expect(useCase.execute('attachment-inexistente')).resolves.toBeUndefined();
 
@@ -50,7 +50,7 @@ describe('DeleteAttachmentUseCase', () => {
       createAttachmentRepositoryDouble();
     const failure = new Error('fallo de escritura del almacenamiento');
     remove.mockRejectedValue(failure);
-    const useCase = new DeleteAttachmentUseCase(repository);
+    const useCase = new DeleteAttachmentUseCase({ attachmentRepository: repository });
 
     await expect(useCase.execute('cualquier-id')).rejects.toBe(failure);
   });

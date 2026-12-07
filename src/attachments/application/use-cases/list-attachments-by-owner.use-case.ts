@@ -4,6 +4,11 @@ import type {
 } from '../../domain/entities/attachment.entity';
 import type { AttachmentRepository } from '../../domain/repositories/attachment.repository';
 
+/** Dependencias de `ListAttachmentsByOwnerUseCase`. */
+export interface ListAttachmentsByOwnerUseCaseDependencies {
+  readonly attachmentRepository: AttachmentRepository;
+}
+
 /**
  * Lista los adjuntos del dueño indicado.
  *
@@ -14,7 +19,9 @@ import type { AttachmentRepository } from '../../domain/repositories/attachment.
 export class ListAttachmentsByOwnerUseCase {
   private readonly attachmentRepository: AttachmentRepository;
 
-  constructor(attachmentRepository: AttachmentRepository) {
+  constructor({
+    attachmentRepository,
+  }: ListAttachmentsByOwnerUseCaseDependencies) {
     this.attachmentRepository = attachmentRepository;
   }
 

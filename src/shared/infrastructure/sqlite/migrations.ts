@@ -193,7 +193,8 @@ CREATE TABLE claims (
     (status IN ('open', 'in_progress')
       AND resolved_at IS NULL
       AND resolution IS NULL)
-  );
+  )
+);
 `;
 
 const CREATE_WARRANTIES_PRODUCT_ID_INDEX = `

@@ -1,42 +1,36 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
 
-// Infraestructura demo (adaptadores en memoria, SPEC 11).
-import { DemoDatabase } from '@/shared/infrastructure/demo/demo-database';
-import { seedDemoDatabase } from '@/shared/infrastructure/demo/demo-seed';
-import { FixedClock } from '@/shared/infrastructure/demo/fixed-clock';
-import { SequentialIdGenerator } from '@/shared/infrastructure/demo/sequential-id-generator';
-import { InMemoryTransactionManager } from '@/shared/infrastructure/demo/in-memory-transaction-manager';
-import { InMemoryCategoryRepository } from '@/categories/infrastructure/repositories/in-memory.category-repository';
-import { InMemoryStoreRepository } from '@/stores/infrastructure/repositories/in-memory.store-repository';
-import { InMemoryProductRepository } from '@/products/infrastructure/repositories/in-memory.product-repository';
-import { InMemoryWarrantyRepository } from '@/warranties/infrastructure/repositories/in-memory.warranty-repository';
-import { InMemoryReminderRepository } from '@/reminders/infrastructure/repositories/in-memory.reminder-repository';
-import { InMemoryClaimRepository } from '@/claims/infrastructure/repositories/in-memory.claim-repository';
-import { InMemoryAttachmentRepository } from '@/attachments/infrastructure/repositories/in-memory.attachment-repository';
-import { InMemorySettingsRepository } from '@/settings/infrastructure/repositories/in-memory.settings-repository';
-
-// Casos de uso: los existentes que la app reutiliza y los seis nuevos.
-import { ListCategoriesUseCase } from '@/categories/application/use-cases/list-categories.use-case';
-import { ListStoresUseCase } from '@/stores/application/use-cases/list-stores.use-case';
-import { GetSettingsUseCase } from '@/settings/application/use-cases/get-settings.use-case';
-import { UpdateSettingsUseCase } from '@/settings/application/use-cases/update-settings.use-case';
-import { CreateAttachmentUseCase } from '@/attachments/application/use-cases/create-attachment.use-case';
-import { DeleteProductUseCase } from '@/products/application/use-cases/delete-product.use-case';
-import { ListPurchaseItemsUseCase } from '@/products/application/use-cases/list-purchase-items.use-case';
-import { GetPurchaseDetailsUseCase } from '@/products/application/use-cases/get-purchase-details.use-case';
-import { RegisterPurchaseUseCase } from '@/products/application/use-cases/register-purchase.use-case';
-import { GetWarrantyDashboardUseCase } from '@/warranties/application/use-cases/get-warranty-dashboard.use-case';
-import { ExtendProductWarrantyUseCase } from '@/warranties/application/use-cases/extend-product-warranty.use-case';
-import { SetReminderEnabledUseCase } from '@/reminders/application/use-cases/set-reminder-enabled.use-case';
-import { ScheduleWarrantyRemindersUseCase } from '@/reminders/application/use-cases/schedule-warranty-reminders.use-case';
-import { CancelReminderUseCase } from '@/reminders/application/use-cases/cancel-reminder.use-case';
+import {
+  createAppDependencies,
+  type AppDependencies as ComposedAppDependencies,
+} from '@/shared/infrastructure/composition/app-dependencies';
+import type { ListCategoriesUseCase } from '@/categories/application/use-cases/list-categories.use-case';
+import type { ListStoresUseCase } from '@/stores/application/use-cases/list-stores.use-case';
+import type { GetSettingsUseCase } from '@/settings/application/use-cases/get-settings.use-case';
+import type { UpdateSettingsUseCase } from '@/settings/application/use-cases/update-settings.use-case';
+import type { CreateAttachmentUseCase } from '@/attachments/application/use-cases/create-attachment.use-case';
+import type { DeleteProductUseCase } from '@/products/application/use-cases/delete-product.use-case';
+import type { ListPurchaseItemsUseCase } from '@/products/application/use-cases/list-purchase-items.use-case';
+import type { GetPurchaseDetailsUseCase } from '@/products/application/use-cases/get-purchase-details.use-case';
+import type { RegisterPurchaseUseCase } from '@/products/application/use-cases/register-purchase.use-case';
+import type { GetWarrantyDashboardUseCase } from '@/warranties/application/use-cases/get-warranty-dashboard.use-case';
+import type { ExtendProductWarrantyUseCase } from '@/warranties/application/use-cases/extend-product-warranty.use-case';
+import type { SetReminderEnabledUseCase } from '@/reminders/application/use-cases/set-reminder-enabled.use-case';
+import type { ResetToDemoDataUseCase } from '@/products/application/use-cases/reset-to-demo-data.use-case';
 import type { Clock } from '@/shared/domain/services/clock';
 
 /**
- * Casos de uso disponibles para los hooks de presentación (SPEC 11).
+ * Casos de uso disponibles para los hooks de presentación (SPEC 12).
  *
  * Solo casos de uso: los componentes nunca ven repositorios ni
- * adaptadores de infraestructura.
+ * adaptadores de infraestructura. La restauración de datos de ejemplo
+ * es ahora un caso de uso real sobre SQLite, no una función del seed.
  */
 export interface AppDependencies {
   readonly listCategories: ListCategoriesUseCase;
@@ -51,127 +45,37 @@ export interface AppDependencies {
   readonly getWarrantyDashboard: GetWarrantyDashboardUseCase;
   readonly extendProductWarranty: ExtendProductWarrantyUseCase;
   readonly setReminderEnabled: SetReminderEnabledUseCase;
-  /** Reloj inyectado (la demo fija 2026-11-19): fuente de «hoy» para etiquetas. */
+  /** Restaura los datos de ejemplo sobre la base real (SPEC 12). */
+  readonly resetToDemoData: ResetToDemoDataUseCase;
+  /** Reloj inyectado (SPEC 12: fecha del dispositivo): fuente de «hoy». */
   readonly clock: Clock;
-  /**
-   * Restaura los datos de ejemplo (SPEC 11): re-siembra la base demo.
-   * Capacidad inyectada desde el borde; los componentes siguen sin ver
-   * repositorios ni adaptadores.
-   */
-  readonly resetDemoData: () => void;
 }
 
-/**
- * Composition root de la demo (SPEC 11): construye la base en memoria,
- * la siembra y conecta los casos de uso con sus adaptadores.
- *
- * El seed se ejecuta en cada arranque (SPEC 11: los datos demo se
- * restablecen siempre), así que las mutaciones de una sesión no
- * sobreviven a un reinicio.
- */
-export function createDemoDependencies(): AppDependencies {
-  const database = new DemoDatabase();
-  seedDemoDatabase(database);
-
-  const transactionManager = new InMemoryTransactionManager(database);
-  const clock = new FixedClock();
-  const idGenerator = new SequentialIdGenerator();
-
-  const categoryRepository = new InMemoryCategoryRepository(database);
-  const storeRepository = new InMemoryStoreRepository(database);
-  const productRepository = new InMemoryProductRepository(database);
-  const warrantyRepository = new InMemoryWarrantyRepository(database);
-  const reminderRepository = new InMemoryReminderRepository(database);
-  const claimRepository = new InMemoryClaimRepository(database);
-  const attachmentRepository = new InMemoryAttachmentRepository(database);
-  const settingsRepository = new InMemorySettingsRepository(database);
-
-  const scheduleWarrantyReminders = new ScheduleWarrantyRemindersUseCase({
-    warrantyRepository,
-    reminderRepository,
-    settingsRepository,
-    clock,
-    idGenerator,
-    transactionManager,
-  });
-
-  const listPurchaseItems = new ListPurchaseItemsUseCase({
-    productRepository,
-    categoryRepository,
-    storeRepository,
-    warrantyRepository,
-    settingsRepository,
-    clock,
-  });
-
+/** Proyecta la composición de infraestructura a la forma plana de la UI. */
+function toPresentationDependencies(
+  composed: ComposedAppDependencies,
+): AppDependencies {
   return {
-    listCategories: new ListCategoriesUseCase({ categoryRepository }),
-    listStores: new ListStoresUseCase({ storeRepository }),
-    getSettings: new GetSettingsUseCase({ settingsRepository }),
-    updateSettings: new UpdateSettingsUseCase({ settingsRepository }),
-    createAttachment: new CreateAttachmentUseCase({
-      attachmentRepository,
-      productRepository,
-      warrantyRepository,
-      claimRepository,
-      clock,
-      idGenerator,
-    }),
-    deleteProduct: new DeleteProductUseCase({
-      productRepository,
-      warrantyRepository,
-      reminderRepository,
-      claimRepository,
-      attachmentRepository,
-      transactionManager,
-    }),
-    listPurchaseItems,
-    getPurchaseDetails: new GetPurchaseDetailsUseCase({
-      productRepository,
-      categoryRepository,
-      storeRepository,
-      warrantyRepository,
-      reminderRepository,
-      attachmentRepository,
-      settingsRepository,
-      clock,
-    }),
-    registerPurchase: new RegisterPurchaseUseCase({
-      productRepository,
-      categoryRepository,
-      storeRepository,
-      warrantyRepository,
-      attachmentRepository,
-      scheduleWarrantyReminders,
-      clock,
-      idGenerator,
-      transactionManager,
-    }),
-    getWarrantyDashboard: new GetWarrantyDashboardUseCase({
-      listPurchaseItems,
-      reminderRepository,
-      settingsRepository,
-      clock,
-    }),
-    extendProductWarranty: new ExtendProductWarrantyUseCase({
-      productRepository,
-      warrantyRepository,
-      storeRepository,
-      clock,
-      idGenerator,
-      transactionManager,
-    }),
-    setReminderEnabled: new SetReminderEnabledUseCase({
-      reminderRepository,
-      warrantyRepository,
-      cancelReminder: new CancelReminderUseCase({ reminderRepository }),
-      clock,
-    }),
-    clock,
-    resetDemoData: () => {
-      seedDemoDatabase(database);
-    },
+    listCategories: composed.useCases.listCategories,
+    listStores: composed.useCases.listStores,
+    getSettings: composed.useCases.getSettings,
+    updateSettings: composed.useCases.updateSettings,
+    createAttachment: composed.useCases.createAttachment,
+    deleteProduct: composed.useCases.deleteProduct,
+    listPurchaseItems: composed.useCases.listPurchaseItems,
+    getPurchaseDetails: composed.useCases.getPurchaseDetails,
+    registerPurchase: composed.useCases.registerPurchase,
+    getWarrantyDashboard: composed.useCases.getWarrantyDashboard,
+    extendProductWarranty: composed.useCases.extendProductWarranty,
+    setReminderEnabled: composed.useCases.setReminderEnabled,
+    resetToDemoData: composed.useCases.resetToDemoData,
+    clock: composed.clock,
   };
+}
+
+/** Registra un fallo del borde sin bloquear el flujo (riesgo documentado). */
+function logEdgeFailure(context: string, error: unknown): void {
+  console.error(`[dependencies] ${context}:`, error);
 }
 
 const DependenciesContext = createContext<AppDependencies | null>(null);
@@ -188,11 +92,79 @@ export function DependenciesProvider({
   );
 }
 
+/**
+ * Provider asíncrono (SPEC 12): compone la aplicación real en el montaje
+ * —abre la base una sola vez— y expone los casos de uso cuando está
+ * lista; cierra la conexión al desmontar.
+ *
+ * - Mientras compone no renderiza nada: el splash sigue visible y el
+ *   borde lo sabe a través de `onReady`.
+ * - Si el componente se desmonta antes de terminar la composición, la
+ *   conexión recién abierta se cierra de inmediato.
+ * - Un fallo al cerrar se registra sin bloquear el desmontaje.
+ */
+export function AppDependenciesProvider({
+  onReady,
+  children,
+}: {
+  /** Se invoca una única vez, cuando la composición está lista. */
+  readonly onReady: () => void;
+  readonly children: ReactNode;
+}) {
+  const [dependencies, setDependencies] = useState<AppDependencies | null>(
+    null,
+  );
+
+  useEffect(() => {
+    let active = true;
+    let closeDatabase: (() => Promise<void>) | undefined;
+
+    void (async () => {
+      try {
+        const composed = await createAppDependencies();
+        if (!active) {
+          // Desmontó mientras componía: la conexión no se llega a usar.
+          await composed.close().catch((error: unknown) => {
+            logEdgeFailure('cierre tras desmontaje prematuro', error);
+          });
+          return;
+        }
+        closeDatabase = composed.close;
+        setDependencies(toPresentationDependencies(composed));
+        onReady();
+      } catch (error) {
+        // Sin base no hay app utilizable: el error llega al borde y la
+        // composición nunca queda «lista» (el splash permanece).
+        logEdgeFailure('composición de la aplicación', error);
+      }
+    })();
+
+    return () => {
+      active = false;
+      closeDatabase?.().catch((error: unknown) => {
+        logEdgeFailure('cierre de la base al desmontar', error);
+      });
+    };
+    // El ciclo de vida se ejecuta una única vez por montaje.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (dependencies === null) {
+    return null;
+  }
+
+  return (
+    <DependenciesContext.Provider value={dependencies}>
+      {children}
+    </DependenciesContext.Provider>
+  );
+}
+
 /** Casos de uso inyectados; solo para hooks de presentación. */
 export function useDependencies(): AppDependencies {
   const dependencies = useContext(DependenciesContext);
   if (dependencies === null) {
-    throw new Error('useDependencies requiere un <DependenciesProvider> ancestro.');
+    throw new Error('useDependencies requiere un <AppDependenciesProvider> ancestro.');
   }
   return dependencies;
 }

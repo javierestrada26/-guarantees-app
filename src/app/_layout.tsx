@@ -15,7 +15,7 @@ import {
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router/js-stack';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { AppToast } from '@/shared/presentation/components/app-toast';
 import { AppProviders } from '@/shared/presentation/providers/app-providers';
@@ -36,28 +36,34 @@ const FONT_MAP = {
 } as const;
 
 /**
- * Layout raíz (SPEC 11): retiene el splash hasta que las fuentes están
- * listas, monta los proveedores y aloja todas las rutas en un `Stack` sin
+ * Layout raíz (SPEC 12): retiene el splash hasta que las fuentes Y la
+ * composición de la aplicación (base SQLite incluida) están listas,
+ * monta los proveedores y aloja todas las rutas en un `Stack` sin
  * cabeceras. Las pantallas con pestañas viven en el grupo `(tabs)/`; el
  * Detalle y Nueva compra se apilan encima como pantallas completas.
  */
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(FONT_MAP);
+  const [dependenciesReady, setDependenciesReady] = useState(false);
   const toast = useAppUiStore((state) => state.toast);
 
+  const appReady = (fontsLoaded || fontError) && dependenciesReady;
+
   useEffect(() => {
-    if (fontsLoaded || fontError) {
+    if (appReady) {
       SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, fontError]);
+  }, [appReady]);
 
-  // Mantener el splash (y no renderizar la UI) hasta que las fuentes estén listas.
+  // Mantener el splash (y no renderizar la UI) hasta que las fuentes
+  // estén listas; la composición continúa en paralelo dentro de los
+  // proveedores, que no renderizan nada hasta terminar.
   if (!fontsLoaded && !fontError) {
     return null;
   }
 
   return (
-    <AppProviders>
+    <AppProviders onDependenciesReady={() => setDependenciesReady(true)}>
       <Stack screenOptions={{ headerShown: false }}>
         {/* Pantallas del sistema de archivos. */}
       </Stack>

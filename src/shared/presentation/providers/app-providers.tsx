@@ -3,13 +3,7 @@ import { useState, type ReactNode } from 'react';
 
 import { useSettings } from '@/settings/presentation/hooks/use-settings';
 import { AppThemeProvider } from '@/shared/presentation/providers/app-theme-provider';
-import { createDemoDependencies, DependenciesProvider } from '@/shared/presentation/providers/dependencies';
-
-/**
- * Datos y casos de uso de la demo. Se construyen una vez por arranque de
- * la app (el seed restablece los datos en cada construcción, SPEC 11).
- */
-const dependencies = createDemoDependencies();
+import { AppDependenciesProvider } from '@/shared/presentation/providers/dependencies';
 
 /**
  * Tema resuelto desde `Settings.theme` (SPEC 11): `light`/`dark`
@@ -25,26 +19,35 @@ function AppThemeFromSettings({ children }: { readonly children: ReactNode }) {
 }
 
 /**
- * Proveedores globales de la app (SPEC 11):
+ * Proveedores globales de la app (SPEC 12):
  *
  * - `QueryClientProvider` con `networkMode: 'always'`: los orígenes locales
- *   (casos de uso con adaptadores en memoria) nunca deben pausarse por el
- *   estado de red del dispositivo.
- * - `DependenciesProvider`: casos de uso inyectados desde el borde.
+ *   (casos de uso sobre SQLite) nunca deben pausarse por el estado de red
+ *   del dispositivo.
+ * - `AppDependenciesProvider`: compone la aplicación real en el montaje
+ *   (abre la base una sola vez, cierra al desmontar) y expone los casos
+ *   de uso cuando está lista; avisa al borde con `onDependenciesReady`
+ *   para que el splash se mantenga hasta entonces.
  * - Tema desde ajustes sobre los tokens claros/oscuros.
  *
  * El `QueryClient` se crea en estado (patrón SSR de React Query) para no
  * compartir caché entre renderizados del servidor.
  */
-export function AppProviders({ children }: { readonly children: ReactNode }) {
+export function AppProviders({
+  onDependenciesReady,
+  children,
+}: {
+  readonly onDependenciesReady: () => void;
+  readonly children: ReactNode;
+}) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
         defaultOptions: {
           queries: {
             networkMode: 'always',
-            // Datos demo instantáneos: sin refetch por foco y sin avalanche
-            // de refetches tras la hidratación web.
+            // Datos locales: sin refetch por foco; la invalidación por
+            // mutaciones es la fuente de refresco.
             refetchOnWindowFocus: false,
             staleTime: 30_000,
           },
@@ -57,9 +60,9 @@ export function AppProviders({ children }: { readonly children: ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <DependenciesProvider value={dependencies}>
+      <AppDependenciesProvider onReady={onDependenciesReady}>
         <AppThemeFromSettings>{children}</AppThemeFromSettings>
-      </DependenciesProvider>
+      </AppDependenciesProvider>
     </QueryClientProvider>
   );
 }

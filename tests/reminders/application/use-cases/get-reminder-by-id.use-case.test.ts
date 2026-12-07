@@ -35,7 +35,7 @@ describe('GetReminderByIdUseCase', () => {
     const { repository, findById } = createReminderRepositoryDouble();
     const reminder = existingReminder();
     findById.mockResolvedValue(reminder);
-    const useCase = new GetReminderByIdUseCase(repository);
+    const useCase = new GetReminderByIdUseCase({ reminderRepository: repository });
 
     const found = await useCase.execute('reminder-offset-30');
 
@@ -47,7 +47,7 @@ describe('GetReminderByIdUseCase', () => {
   test('devuelve null cuando el recordatorio no existe', async () => {
     const { repository, findById } = createReminderRepositoryDouble();
     findById.mockResolvedValue(null);
-    const useCase = new GetReminderByIdUseCase(repository);
+    const useCase = new GetReminderByIdUseCase({ reminderRepository: repository });
 
     await expect(useCase.execute('reminder-inexistente')).resolves.toBeNull();
     expect(findById).toHaveBeenCalledWith('reminder-inexistente');
@@ -57,7 +57,7 @@ describe('GetReminderByIdUseCase', () => {
     const { repository, findById } = createReminderRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findById.mockRejectedValue(failure);
-    const useCase = new GetReminderByIdUseCase(repository);
+    const useCase = new GetReminderByIdUseCase({ reminderRepository: repository });
 
     await expect(useCase.execute('cualquier-id')).rejects.toBe(failure);
   });

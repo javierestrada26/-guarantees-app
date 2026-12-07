@@ -1,6 +1,11 @@
 import type { Reminder } from '../../domain/entities/reminder.entity';
 import type { ReminderRepository } from '../../domain/repositories/reminder.repository';
 
+/** Dependencias de `ListRemindersUseCase`. */
+export interface ListRemindersUseCaseDependencies {
+  readonly reminderRepository: ReminderRepository;
+}
+
 /**
  * Lista todos los recordatorios.
  *
@@ -10,7 +15,7 @@ import type { ReminderRepository } from '../../domain/repositories/reminder.repo
 export class ListRemindersUseCase {
   private readonly reminderRepository: ReminderRepository;
 
-  constructor(reminderRepository: ReminderRepository) {
+  constructor({ reminderRepository }: ListRemindersUseCaseDependencies) {
     this.reminderRepository = reminderRepository;
   }
 

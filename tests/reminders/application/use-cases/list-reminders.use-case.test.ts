@@ -64,7 +64,7 @@ describe('ListRemindersUseCase', () => {
       cancelledReminder(),
     ];
     findAll.mockResolvedValue(reminders);
-    const useCase = new ListRemindersUseCase(repository);
+    const useCase = new ListRemindersUseCase({ reminderRepository: repository });
 
     const result = await useCase.execute();
 
@@ -75,7 +75,7 @@ describe('ListRemindersUseCase', () => {
   test('devuelve el array vacío cuando no hay recordatorios', async () => {
     const { repository, findAll } = createReminderRepositoryDouble();
     findAll.mockResolvedValue([]);
-    const useCase = new ListRemindersUseCase(repository);
+    const useCase = new ListRemindersUseCase({ reminderRepository: repository });
 
     await expect(useCase.execute()).resolves.toEqual([]);
     expect(findAll).toHaveBeenCalledTimes(1);
@@ -85,7 +85,7 @@ describe('ListRemindersUseCase', () => {
     const { repository, findAll } = createReminderRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findAll.mockRejectedValue(failure);
-    const useCase = new ListRemindersUseCase(repository);
+    const useCase = new ListRemindersUseCase({ reminderRepository: repository });
 
     await expect(useCase.execute()).rejects.toBe(failure);
   });

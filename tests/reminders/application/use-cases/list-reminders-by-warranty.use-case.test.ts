@@ -35,7 +35,7 @@ describe('ListRemindersByWarrantyUseCase', () => {
     const { repository, findByWarrantyId } = createReminderRepositoryDouble();
     const reminders = [warrantyReminder()];
     findByWarrantyId.mockResolvedValue(reminders);
-    const useCase = new ListRemindersByWarrantyUseCase(repository);
+    const useCase = new ListRemindersByWarrantyUseCase({ reminderRepository: repository });
 
     const result = await useCase.execute('warranty-fabricante-taladro');
 
@@ -47,7 +47,7 @@ describe('ListRemindersByWarrantyUseCase', () => {
   test('devuelve el array vacío sin comprobar si la garantía existe', async () => {
     const { repository, findByWarrantyId } = createReminderRepositoryDouble();
     findByWarrantyId.mockResolvedValue([]);
-    const useCase = new ListRemindersByWarrantyUseCase(repository);
+    const useCase = new ListRemindersByWarrantyUseCase({ reminderRepository: repository });
 
     await expect(
       useCase.execute('warranty-inexistente'),
@@ -59,7 +59,7 @@ describe('ListRemindersByWarrantyUseCase', () => {
     const { repository, findByWarrantyId } = createReminderRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findByWarrantyId.mockRejectedValue(failure);
-    const useCase = new ListRemindersByWarrantyUseCase(repository);
+    const useCase = new ListRemindersByWarrantyUseCase({ reminderRepository: repository });
 
     await expect(useCase.execute('cualquier-id')).rejects.toBe(failure);
   });

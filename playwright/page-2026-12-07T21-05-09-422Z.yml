@@ -1,0 +1,52 @@
+- generic [ref=f29e4]:
+  - generic [ref=f29e39]:
+    - generic [ref=f29e178]: Compras
+    - textbox "Buscar producto o tienda" [ref=f29e183]: lavadora
+    - generic [ref=f29e184]:
+      - button "Todas" [ref=f29e185] [cursor=pointer]
+      - button "Vigente" [ref=f29e187] [cursor=pointer]
+      - button "Por vencer" [ref=f29e189] [cursor=pointer]
+      - button "Vencida" [ref=f29e191] [cursor=pointer]
+    - generic [ref=f29e193]:
+      - generic [ref=f29e194]: Categoría
+      - generic [ref=f29e196]:
+        - button "Todas" [ref=f29e197] [cursor=pointer]
+        - button "Tecnología" [ref=f29e199] [cursor=pointer]
+        - button "Electrodomésticos" [ref=f29e201] [cursor=pointer]
+        - button "Hogar" [ref=f29e203] [cursor=pointer]
+        - button "Herramientas" [ref=f29e205] [cursor=pointer]
+        - button "Deportes" [ref=f29e207] [cursor=pointer]
+        - button "Otros" [ref=f29e209] [cursor=pointer]
+      - generic [ref=f29e211]: Tienda
+      - generic [ref=f29e214]:
+        - button "Todas" [ref=f29e215] [cursor=pointer]
+        - button "Apple Store" [ref=f29e217] [cursor=pointer]
+        - button "Entel" [ref=f29e219] [cursor=pointer]
+        - button "Falabella" [ref=f29e221] [cursor=pointer]
+        - button "Homy" [ref=f29e223] [cursor=pointer]
+        - button "Paris" [ref=f29e225] [cursor=pointer]
+        - button "Ripley" [ref=f29e227] [cursor=pointer]
+        - button "Sodimac" [ref=f29e229] [cursor=pointer]
+        - button "Trek Store" [ref=f29e231] [cursor=pointer]
+    - generic [ref=f29e233]:
+      - generic [ref=f29e234]: 1 compra
+      - button "Limpiar filtros" [ref=f29e235] [cursor=pointer]
+    - button "Lavadora LG 9 kg" [ref=f29e238] [cursor=pointer]:
+      - generic [ref=f29e239]: ELE
+      - generic [ref=f29e241]:
+        - generic [ref=f29e242]: Lavadora LG 9 kg
+        - generic [ref=f29e243]: Ripley · $459.990
+      - generic [ref=f29e244]:
+        - generic [ref=f29e245]: Vigente
+        - generic [ref=f29e247]: en 4 m
+  - generic:
+    - generic [ref=f29e25]:
+      - tab "Resumen" [ref=f29e26] [cursor=pointer]:
+        - generic [ref=f29e27]: ◐
+      - tab "Compras" [ref=f29e29] [cursor=pointer]:
+        - generic [ref=f29e30]: ≡
+      - tab "Ajustes" [ref=f29e32] [cursor=pointer]:
+        - generic [ref=f29e33]: ⚙
+    - link "Nueva compra" [ref=f29e35] [cursor=pointer]:
+      - /url: /purchases/new
+      - generic [ref=f29e36]: +

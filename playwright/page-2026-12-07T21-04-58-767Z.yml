@@ -1,0 +1,107 @@
+- generic [ref=f28e4]:
+  - generic [ref=f28e39]:
+    - generic [ref=f28e40]: Compras
+    - textbox "Buscar producto o tienda" [ref=f28e45]
+    - generic [ref=f28e46]:
+      - button "Todas" [ref=f28e47] [cursor=pointer]
+      - button "Vigente" [ref=f28e49] [cursor=pointer]
+      - button "Por vencer" [ref=f28e51] [cursor=pointer]
+      - button "Vencida" [ref=f28e53] [cursor=pointer]
+    - generic [ref=f28e55]:
+      - generic [ref=f28e56]: Categoría
+      - generic [ref=f28e58]:
+        - button "Todas" [ref=f28e59] [cursor=pointer]
+        - button "Tecnología" [ref=f28e61] [cursor=pointer]
+        - button "Electrodomésticos" [ref=f28e63] [cursor=pointer]
+        - button "Hogar" [ref=f28e65] [cursor=pointer]
+        - button "Herramientas" [ref=f28e67] [cursor=pointer]
+        - button "Deportes" [ref=f28e69] [cursor=pointer]
+        - button "Otros" [ref=f28e71] [cursor=pointer]
+      - generic [ref=f28e73]: Tienda
+      - generic [ref=f28e76]:
+        - button "Todas" [ref=f28e77] [cursor=pointer]
+        - button "Apple Store" [ref=f28e79] [cursor=pointer]
+        - button "Entel" [ref=f28e81] [cursor=pointer]
+        - button "Falabella" [ref=f28e83] [cursor=pointer]
+        - button "Homy" [ref=f28e85] [cursor=pointer]
+        - button "Paris" [ref=f28e87] [cursor=pointer]
+        - button "Ripley" [ref=f28e89] [cursor=pointer]
+        - button "Sodimac" [ref=f28e91] [cursor=pointer]
+        - button "Trek Store" [ref=f28e93] [cursor=pointer]
+    - generic [ref=f28e95]: 8 compras
+    - generic [ref=f28e97]:
+      - button "Refrigerador Samsung No Frost" [ref=f28e98] [cursor=pointer]:
+        - generic [ref=f28e99]: ELE
+        - generic [ref=f28e101]:
+          - generic [ref=f28e102]: Refrigerador Samsung No Frost
+          - generic [ref=f28e103]: Falabella · $649.990
+        - generic [ref=f28e104]:
+          - generic [ref=f28e105]: Por vencer
+          - generic [ref=f28e107]: en 9 d
+      - button "MacBook Air M3" [ref=f28e108] [cursor=pointer]:
+        - generic [ref=f28e109]: TEC
+        - generic [ref=f28e111]:
+          - generic [ref=f28e112]: MacBook Air M3
+          - generic [ref=f28e113]: Apple Store · $1.299.990
+        - generic [ref=f28e114]:
+          - generic [ref=f28e115]: Por vencer
+          - generic [ref=f28e117]: en 21 d
+      - button "iPhone 16" [ref=f28e118] [cursor=pointer]:
+        - generic [ref=f28e119]: TEC
+        - generic [ref=f28e121]:
+          - generic [ref=f28e122]: iPhone 16
+          - generic [ref=f28e123]: Entel · $999.990
+        - generic [ref=f28e124]:
+          - generic [ref=f28e125]: Vigente
+          - generic [ref=f28e127]: en 57 d
+      - button "Lavadora LG 9 kg" [ref=f28e128] [cursor=pointer]:
+        - generic [ref=f28e129]: ELE
+        - generic [ref=f28e131]:
+          - generic [ref=f28e132]: Lavadora LG 9 kg
+          - generic [ref=f28e133]: Ripley · $459.990
+        - generic [ref=f28e134]:
+          - generic [ref=f28e135]: Vigente
+          - generic [ref=f28e137]: en 4 m
+      - button "Bicicleta Trek Marlin 5" [ref=f28e138] [cursor=pointer]:
+        - generic [ref=f28e139]: DEP
+        - generic [ref=f28e141]:
+          - generic [ref=f28e142]: Bicicleta Trek Marlin 5
+          - generic [ref=f28e143]: Trek Store · $549.990
+        - generic [ref=f28e144]:
+          - generic [ref=f28e145]: Vigente
+          - generic [ref=f28e147]: en 17 m
+      - button "Taladro Bosch GSB 13" [ref=f28e148] [cursor=pointer]:
+        - generic [ref=f28e149]: HER
+        - generic [ref=f28e151]:
+          - generic [ref=f28e152]: Taladro Bosch GSB 13
+          - generic [ref=f28e153]: Sodimac · $89.990
+        - generic [ref=f28e154]:
+          - generic [ref=f28e155]: Vigente
+          - generic [ref=f28e157]: en 22 m
+      - button "Audífonos Sony WH-1000XM5" [ref=f28e158] [cursor=pointer]:
+        - generic [ref=f28e159]: TEC
+        - generic [ref=f28e161]:
+          - generic [ref=f28e162]: Audífonos Sony WH-1000XM5
+          - generic [ref=f28e163]: Paris · $329.990
+        - generic [ref=f28e164]:
+          - generic [ref=f28e165]: Vencida
+          - generic [ref=f28e167]: hace 169 d
+      - button "Sofá modular 3 cuerpos" [ref=f28e168] [cursor=pointer]:
+        - generic [ref=f28e169]: HOG
+        - generic [ref=f28e171]:
+          - generic [ref=f28e172]: Sofá modular 3 cuerpos
+          - generic [ref=f28e173]: Homy · $789.990
+        - generic [ref=f28e174]:
+          - generic [ref=f28e175]: Vencida
+          - generic [ref=f28e177]: hace 91 d
+  - generic:
+    - generic [ref=f28e25]:
+      - tab "Resumen" [ref=f28e26] [cursor=pointer]:
+        - generic [ref=f28e27]: ◐
+      - tab "Compras" [ref=f28e29] [cursor=pointer]:
+        - generic [ref=f28e30]: ≡
+      - tab "Ajustes" [ref=f28e32] [cursor=pointer]:
+        - generic [ref=f28e33]: ⚙
+    - link "Nueva compra" [ref=f28e35] [cursor=pointer]:
+      - /url: /purchases/new
+      - generic [ref=f28e36]: +

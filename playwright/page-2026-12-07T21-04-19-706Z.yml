@@ -1,0 +1,19 @@
+- generic [ref=f26e4]:
+  - generic:
+    - generic [ref=f26e25]:
+      - tab "Resumen" [ref=f26e26] [cursor=pointer]:
+        - generic [ref=f26e27]: ◐
+      - tab "Compras" [ref=f26e29] [cursor=pointer]:
+        - generic [ref=f26e30]: ≡
+      - tab "Ajustes" [ref=f26e32] [cursor=pointer]:
+        - generic [ref=f26e33]: ⚙
+    - link "Nueva compra" [ref=f26e35] [cursor=pointer]:
+      - /url: /purchases/new
+      - generic [ref=f26e36]: +
+  - generic:
+    - link:
+      - /url: /
+    - link:
+      - /url: /purchases
+    - link:
+      - /url: /settings

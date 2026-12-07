@@ -15,14 +15,20 @@ import { ConflictError } from '../../../shared/application/errors/application.er
  *   sistema y no está en uso. Los errores de los puertos se propagan sin
  *   envolver.
  */
+/** Dependencias de `DeleteCategoryUseCase`. */
+export interface DeleteCategoryUseCaseDependencies {
+  readonly categoryRepository: CategoryRepository;
+  readonly productRepository: ProductRepository;
+}
+
 export class DeleteCategoryUseCase {
   private readonly categoryRepository: CategoryRepository;
   private readonly productRepository: ProductRepository;
 
-  constructor(
-    categoryRepository: CategoryRepository,
-    productRepository: ProductRepository,
-  ) {
+  constructor({
+    categoryRepository,
+    productRepository,
+  }: DeleteCategoryUseCaseDependencies) {
     this.categoryRepository = categoryRepository;
     this.productRepository = productRepository;
   }

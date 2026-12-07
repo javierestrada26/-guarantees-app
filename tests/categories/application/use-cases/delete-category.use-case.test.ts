@@ -84,7 +84,10 @@ describe('DeleteCategoryUseCase', () => {
     const { repository: productRepository, findByCategoryId } =
       createProductRepositoryDouble();
     findById.mockResolvedValue(null);
-    const useCase = new DeleteCategoryUseCase(repository, productRepository);
+    const useCase = new DeleteCategoryUseCase({
+      categoryRepository: repository,
+      productRepository,
+    });
 
     await expect(useCase.execute('category-inexistente')).resolves.toBeUndefined();
 
@@ -100,7 +103,10 @@ describe('DeleteCategoryUseCase', () => {
       createProductRepositoryDouble();
     const system = systemCategory();
     findById.mockResolvedValue(system);
-    const useCase = new DeleteCategoryUseCase(repository, productRepository);
+    const useCase = new DeleteCategoryUseCase({
+      categoryRepository: repository,
+      productRepository,
+    });
 
     await expect(useCase.execute(system.id)).rejects.toBeInstanceOf(
       ConflictError,
@@ -118,7 +124,10 @@ describe('DeleteCategoryUseCase', () => {
     const category = userCategory();
     findById.mockResolvedValue(category);
     findByCategoryId.mockResolvedValue([categoryProduct()]);
-    const useCase = new DeleteCategoryUseCase(repository, productRepository);
+    const useCase = new DeleteCategoryUseCase({
+      categoryRepository: repository,
+      productRepository,
+    });
 
     await expect(useCase.execute(category.id)).rejects.toBeInstanceOf(
       ConflictError,
@@ -136,7 +145,10 @@ describe('DeleteCategoryUseCase', () => {
     const category = userCategory();
     findById.mockResolvedValue(category);
     findByCategoryId.mockResolvedValue([]);
-    const useCase = new DeleteCategoryUseCase(repository, productRepository);
+    const useCase = new DeleteCategoryUseCase({
+      categoryRepository: repository,
+      productRepository,
+    });
 
     await expect(useCase.execute(category.id)).resolves.toBeUndefined();
 
@@ -154,7 +166,10 @@ describe('DeleteCategoryUseCase', () => {
     findByCategoryId.mockResolvedValue([]);
     const failure = new Error('fallo de escritura del almacenamiento');
     remove.mockRejectedValue(failure);
-    const useCase = new DeleteCategoryUseCase(repository, productRepository);
+    const useCase = new DeleteCategoryUseCase({
+      categoryRepository: repository,
+      productRepository,
+    });
 
     await expect(useCase.execute(category.id)).rejects.toBe(failure);
   });

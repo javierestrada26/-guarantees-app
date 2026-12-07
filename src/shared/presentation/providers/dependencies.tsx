@@ -53,6 +53,12 @@ export interface AppDependencies {
   readonly setReminderEnabled: SetReminderEnabledUseCase;
   /** Reloj inyectado (la demo fija 2026-11-19): fuente de «hoy» para etiquetas. */
   readonly clock: Clock;
+  /**
+   * Restaura los datos de ejemplo (SPEC 11): re-siembra la base demo.
+   * Capacidad inyectada desde el borde; los componentes siguen sin ver
+   * repositorios ni adaptadores.
+   */
+  readonly resetDemoData: () => void;
 }
 
 /**
@@ -162,6 +168,9 @@ export function createDemoDependencies(): AppDependencies {
       clock,
     }),
     clock,
+    resetDemoData: () => {
+      seedDemoDatabase(database);
+    },
   };
 }
 

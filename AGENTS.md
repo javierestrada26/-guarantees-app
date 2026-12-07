@@ -40,6 +40,14 @@ The `playwright` MCP server (`@playwright/mcp`) is configured **locally** in `op
 
 **Everything created with Playwright must live inside `playwright/` at the repo root** — screenshots, downloads, traces, videos, PDFs, scripts, and configs. The server passes `--output-dir playwright`, which only covers auto-named files; when a tool takes an explicit file name, prefix it with `playwright/` (e.g. `playwright/home.png`). See `playwright/README.md`.
 
+## Supabase MCP
+
+The `supabase` MCP server is configured **globally** in `~/.config/opencode/opencode.jsonc` (not in this repo's `opencode.json`) as a remote server pointing at `mcp.supabase.com/mcp`, linked to one specific project (`project_ref=ckwewqbmryscqwsnwnrz`) with features `docs, account, database, debugging, development, functions, branching`. It authenticates via OAuth on first use — if its tools start returning auth errors, the session expired and needs re-login.
+
+- Use it for backend/database work on the linked project: inspect the actual schema before writing SQL, execute queries, list/apply migrations, read logs (debugging), manage edge functions and preview branches, and search Supabase docs.
+- **Skills**: load the `supabase` skill for ANY Supabase task, and `supabase-postgres-best-practices` before creating/altering tables, writing migrations/RLS/indexes/functions, or when diagnosing slow queries, locks, or timeouts.
+- The app has no Supabase client dependency yet — when it does, install it with `npx expo install @supabase/supabase-js`, never plain `npm install`.
+
 ## Spec-driven workflow
 
 `.agents/skills/` (tracked by `skills-lock.json`) installs the `spec` and `spec-impl` skills for spec-driven development.

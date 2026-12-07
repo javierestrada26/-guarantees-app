@@ -58,7 +58,7 @@ describe('UpdateCategoryUseCase', () => {
     const { repository, findById, save } = createCategoryRepositoryDouble();
     const existing = userCategory();
     findById.mockResolvedValue(existing);
-    const useCase = new UpdateCategoryUseCase(repository);
+    const useCase = new UpdateCategoryUseCase({ categoryRepository: repository });
 
     const updated = await useCase.execute({
       id: existing.id,
@@ -86,7 +86,7 @@ describe('UpdateCategoryUseCase', () => {
   test('lanza NotFoundError y no guarda cuando la categoría no existe', async () => {
     const { repository, findById, save } = createCategoryRepositoryDouble();
     findById.mockResolvedValue(null);
-    const useCase = new UpdateCategoryUseCase(repository);
+    const useCase = new UpdateCategoryUseCase({ categoryRepository: repository });
 
     let thrown: unknown;
     try {
@@ -105,7 +105,7 @@ describe('UpdateCategoryUseCase', () => {
     const { repository, findById, save } = createCategoryRepositoryDouble();
     const system = systemCategory();
     findById.mockResolvedValue(system);
-    const useCase = new UpdateCategoryUseCase(repository);
+    const useCase = new UpdateCategoryUseCase({ categoryRepository: repository });
 
     let thrown: unknown;
     try {
@@ -121,7 +121,7 @@ describe('UpdateCategoryUseCase', () => {
   test('propaga el DomainValidationError de la factoría sin envolver y sin guardar', async () => {
     const { repository, findById, save } = createCategoryRepositoryDouble();
     findById.mockResolvedValue(userCategory());
-    const useCase = new UpdateCategoryUseCase(repository);
+    const useCase = new UpdateCategoryUseCase({ categoryRepository: repository });
 
     let thrown: unknown;
     try {
@@ -143,7 +143,7 @@ describe('UpdateCategoryUseCase', () => {
     findById.mockResolvedValue(userCategory());
     const failure = new Error('fallo de escritura del almacenamiento');
     save.mockRejectedValue(failure);
-    const useCase = new UpdateCategoryUseCase(repository);
+    const useCase = new UpdateCategoryUseCase({ categoryRepository: repository });
 
     await expect(
       useCase.execute({ id: userCategory().id, changes: { name: 'Bricolaje' } }),

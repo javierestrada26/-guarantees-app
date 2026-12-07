@@ -1,6 +1,11 @@
 import type { Category } from '../../domain/entities/category.entity';
 import type { CategoryRepository } from '../../domain/repositories/category.repository';
 
+/** Dependencias de `GetCategoryByIdUseCase`. */
+export interface GetCategoryByIdUseCaseDependencies {
+  readonly categoryRepository: CategoryRepository;
+}
+
 /**
  * Consulta la categoría con el identificador indicado.
  *
@@ -12,7 +17,7 @@ import type { CategoryRepository } from '../../domain/repositories/category.repo
 export class GetCategoryByIdUseCase {
   private readonly categoryRepository: CategoryRepository;
 
-  constructor(categoryRepository: CategoryRepository) {
+  constructor({ categoryRepository }: GetCategoryByIdUseCaseDependencies) {
     this.categoryRepository = categoryRepository;
   }
 

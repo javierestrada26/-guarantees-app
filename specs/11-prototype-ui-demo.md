@@ -1,6 +1,6 @@
 # SPEC 11 — Interfaz del prototipo con datos demo
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 10
 > **Date:** 2026-12-07
 > **Objective:** Reproducir toda la interfaz del prototipo con navegación real, datos demo en memoria y verificación visual automatizada, dejando la persistencia real y las capacidades de dispositivo para specs posteriores.

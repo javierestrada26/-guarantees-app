@@ -43,7 +43,7 @@ describe('MarkReminderAsSentUseCase', () => {
   test('marca como enviado el recordatorio programado, guarda y devuelve la entidad resultante', async () => {
     const { reminderRepository, findById, save } = createDoubles();
     findById.mockResolvedValue(reminderWithStatus('scheduled'));
-    const useCase = new MarkReminderAsSentUseCase(reminderRepository);
+    const useCase = new MarkReminderAsSentUseCase({ reminderRepository });
 
     const sent = await useCase.execute(REMINDER_ID);
 
@@ -61,7 +61,7 @@ describe('MarkReminderAsSentUseCase', () => {
   test('lanza NotFoundError y no guarda cuando el recordatorio no existe', async () => {
     const { reminderRepository, findById, save } = createDoubles();
     findById.mockResolvedValue(null);
-    const useCase = new MarkReminderAsSentUseCase(reminderRepository);
+    const useCase = new MarkReminderAsSentUseCase({ reminderRepository });
 
     let thrown: unknown;
     try {
@@ -79,7 +79,7 @@ describe('MarkReminderAsSentUseCase', () => {
   test('permite marcar como enviado un recordatorio cancelado: sin restricciones de transición', async () => {
     const { reminderRepository, findById, save } = createDoubles();
     findById.mockResolvedValue(reminderWithStatus('cancelled'));
-    const useCase = new MarkReminderAsSentUseCase(reminderRepository);
+    const useCase = new MarkReminderAsSentUseCase({ reminderRepository });
 
     const sent = await useCase.execute(REMINDER_ID);
 
@@ -90,7 +90,7 @@ describe('MarkReminderAsSentUseCase', () => {
   test('permite marcar como enviado un recordatorio ya enviado', async () => {
     const { reminderRepository, findById, save } = createDoubles();
     findById.mockResolvedValue(reminderWithStatus('sent'));
-    const useCase = new MarkReminderAsSentUseCase(reminderRepository);
+    const useCase = new MarkReminderAsSentUseCase({ reminderRepository });
 
     const sent = await useCase.execute(REMINDER_ID);
 
@@ -104,7 +104,7 @@ describe('MarkReminderAsSentUseCase', () => {
     findById.mockResolvedValue(reminderWithStatus('scheduled'));
     const failure = new Error('fallo de escritura del almacenamiento');
     save.mockRejectedValue(failure);
-    const useCase = new MarkReminderAsSentUseCase(reminderRepository);
+    const useCase = new MarkReminderAsSentUseCase({ reminderRepository });
 
     await expect(useCase.execute(REMINDER_ID)).rejects.toBe(failure);
     expect(save).toHaveBeenCalledTimes(1);

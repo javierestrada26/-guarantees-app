@@ -24,7 +24,7 @@ function createDoubles(): {
 describe('DeleteReminderUseCase', () => {
   test('elimina directamente por id, sin consultar el recordatorio ni tocar otros puertos', async () => {
     const { reminderRepository, findById, deleteReminder } = createDoubles();
-    const useCase = new DeleteReminderUseCase(reminderRepository);
+    const useCase = new DeleteReminderUseCase({ reminderRepository });
 
     await expect(useCase.execute(REMINDER_ID)).resolves.toBeUndefined();
 
@@ -39,7 +39,7 @@ describe('DeleteReminderUseCase', () => {
     const { reminderRepository, deleteReminder } = createDoubles();
     // El puerto trata el borrado de un identificador ausente como no-op.
     deleteReminder.mockResolvedValue(undefined);
-    const useCase = new DeleteReminderUseCase(reminderRepository);
+    const useCase = new DeleteReminderUseCase({ reminderRepository });
 
     await expect(
       useCase.execute('reminder-inexistente'),
@@ -52,7 +52,7 @@ describe('DeleteReminderUseCase', () => {
     const { reminderRepository, deleteReminder } = createDoubles();
     const failure = new Error('fallo de escritura del almacenamiento');
     deleteReminder.mockRejectedValue(failure);
-    const useCase = new DeleteReminderUseCase(reminderRepository);
+    const useCase = new DeleteReminderUseCase({ reminderRepository });
 
     await expect(useCase.execute(REMINDER_ID)).rejects.toBe(failure);
     expect(deleteReminder).toHaveBeenCalledTimes(1);

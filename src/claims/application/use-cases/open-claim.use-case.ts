@@ -35,6 +35,15 @@ export type OpenClaimInput = Omit<
  * - Devuelve la entidad construida (el repositorio persiste con
  *   `save(entity): Promise<void>`, no se relee).
  */
+/** Dependencias de `OpenClaimUseCase`. */
+export interface OpenClaimUseCaseDependencies {
+  readonly claimRepository: ClaimRepository;
+  readonly warrantyRepository: WarrantyRepository;
+  readonly settingsRepository: SettingsRepository;
+  readonly clock: Clock;
+  readonly idGenerator: IdGenerator;
+}
+
 export class OpenClaimUseCase {
   private readonly claimRepository: ClaimRepository;
   private readonly warrantyRepository: WarrantyRepository;
@@ -42,13 +51,13 @@ export class OpenClaimUseCase {
   private readonly clock: Clock;
   private readonly idGenerator: IdGenerator;
 
-  constructor(
-    claimRepository: ClaimRepository,
-    warrantyRepository: WarrantyRepository,
-    settingsRepository: SettingsRepository,
-    clock: Clock,
-    idGenerator: IdGenerator,
-  ) {
+  constructor({
+    claimRepository,
+    warrantyRepository,
+    settingsRepository,
+    clock,
+    idGenerator,
+  }: OpenClaimUseCaseDependencies) {
     this.claimRepository = claimRepository;
     this.warrantyRepository = warrantyRepository;
     this.settingsRepository = settingsRepository;

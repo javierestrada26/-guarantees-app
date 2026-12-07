@@ -9,20 +9,22 @@ PowerShell's execution policy blocks `npx` (`npx.ps1` cannot load — verified o
 ```bash
 npm install
 npm start               # expo start (aliases: npm run ios | android | web)
-npx tsc --noEmit        # typecheck — the only configured verification gate
+npm test                # jest — suites under tests/ mirror src/
+npx tsc --noEmit        # typecheck — the other verification gate
 ```
 
-- **Known failure**: `tsc --noEmit` exits 2 even on a clean tree — one pre-existing error in `src/shared/presentation/components/app-tabs.web.tsx` (web-only `TabButton` Pressable ref type mismatch). Don't fix it as a side effect; just make sure your changes add no *new* errors.
+- `tsc --noEmit` passes clean on a clean tree (the old pre-existing `app-tabs.web.tsx` error disappeared with that file in SPEC 11).
 - **ESLint is not installed** (no `eslint` dep, no config file). `npm run lint` (`expo lint`) will offer to install ESLint and create `eslint.config.js`, modifying `package.json` — only do that if asked.
-- **No test framework is configured** (no jest/vitest, no test script).
 - `npm run reset-project` is interactive and **destructive**: it moves or deletes all of `src/` and `scripts/`. Never run it unless explicitly asked.
 - Add packages with `npx expo install <pkg>` (resolves SDK-compatible versions) — never plain `npm install <pkg>`. Use `npx expo install --fix` to repair version mismatches and `npx expo-doctor` to diagnose config issues.
 
 ## Architecture
 
-- Expo Router file-based routing: every file in `src/app/` is a screen, `_layout.tsx` files are navigators. Keep non-route code (components, hooks, utils) outside `src/app/`. The root layout wraps ThemeProvider + splash; the tab bar is `src/shared/presentation/components/app-tabs.tsx` and uses **`NativeTabs` from `expo-router/native-tabs`** — not the JS `Tabs` API. Add tabs there as `<NativeTabs.Trigger name="<route>">`.
-- **Platform overrides are used deliberately**: check for a `<name>.web.tsx`/`.web.ts` twin (`app-tabs`, `animated-icon`, `use-color-scheme`) and CSS modules (`animated-icon.module.css`) before changing any cross-platform component. `src/shared/presentation/global.css` (web font variables) is imported by `src/shared/presentation/constants/theme.ts`.
-- Shared presentation-layer UI primitives (theme tokens, base components, theme hooks) live in `src/shared/presentation/` (`components/`, `constants/`, `hooks/`, `global.css`). Design tokens (Colors, Spacing, …) live in `src/shared/presentation/constants/theme.ts`. Prefer `ThemedText`/`ThemedView` (`type`, `themeColor` props) and `useTheme()` over hard-coded colors. Feature-specific UI belongs in `src/<feature>/presentation/components/`, not in `shared`.
+- Expo Router file-based routing: every file in `src/app/` is a screen, `_layout.tsx` files are navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
+- **Navigation (SPEC 11)**: the root `src/app/_layout.tsx` loads the fonts (splash held until ready), mounts `AppProviders` and hosts everything in a `Stack` from `expo-router/js-stack` (`headerShown: false`). Tab screens live in the `(tabs)/` group: `src/app/(tabs)/_layout.tsx` uses the **headless `Tabs` from `expo-router/ui`** (not `NativeTabs`) — `TabSlot` renders the active screen, a hidden `TabList` registers the tab routes (`/`, `/purchases`, `/settings`) and the custom `FloatingTabBar` (in `src/shared/presentation/components/app-tabs.tsx`, shared across platforms) renders the prototype's floating pill with `useTabTrigger`. Non-tab routes (`/products/[id]`, `/purchases/new`) live **outside** the group and stack over it as full-screen screens; the headless Tabs would otherwise redirect any non-trigger route back to the initial tab.
+- App data flow (SPEC 11): React Query owns all async state — presentation hooks call the use cases injected through `DependenciesProvider` (`src/shared/presentation/providers/dependencies.tsx`, the composition root that seeds the in-memory demo on every boot; `DEMO_TODAY = 2026-11-19`). Zustand stores hold only ephemeral UI state (purchase filters, new-purchase flow, global sheet/toast, default-months preference) — never domain entities. Mutations invalidate via the centralized `QueryKeys`.
+- **Platform overrides are used deliberately**: the only remaining web twin is `src/shared/presentation/hooks/use-color-scheme.web.ts` (SSR hydration). `src/shared/presentation/global.css` (web font variables) is imported by `src/shared/presentation/constants/theme.ts`.
+- Shared presentation-layer UI primitives (theme tokens, base components, theme hooks) live in `src/shared/presentation/` (`components/`, `constants/`, `hooks/`, `providers/`, `stores/`, `utils/`, `global.css`). Design tokens are `AppPalette` (light/dark) and `AppFonts` in `src/shared/presentation/constants/theme.ts`; the active set comes from `useAppTheme()` (driven by `Settings.theme`, no CSS inversion). Prefer the primitives (`AppButton`, `AppCard`, `AppTextInput`, `AppSegmentedControl`, `AppSwitch`, `AppSheet`, `AppToast`, `AppSkeleton`, `EmptyState`, `ScreenScroll`, `StatusChip`, `CategoryBadge`) over re-rolling styles. Feature-specific UI belongs in `src/<feature>/presentation/components/`, not in `shared`.
 - Import aliases: `@/*` → `src/*`, `@/assets/*` → `assets/*` (tsconfig paths).
 
 ## Expo SDK 58 quirks
@@ -39,6 +41,8 @@ npx tsc --noEmit        # typecheck — the only configured verification gate
 The `playwright` MCP server (`@playwright/mcp`) is configured **locally** in `opencode.json` over stdio. It runs via `npx.cmd` (plain `npx` is blocked by PowerShell's execution policy) and uses the system-installed Chrome (default channel), so no browser download is needed.
 
 **Everything created with Playwright must live inside `playwright/` at the repo root** — screenshots, downloads, traces, videos, PDFs, scripts, and configs. The server passes `--output-dir playwright`, which only covers auto-named files; when a tool takes an explicit file name, prefix it with `playwright/` (e.g. `playwright/home.png`). See `playwright/README.md`.
+
+**Visual verification (SPEC 11)**: the prototype UI is verified against the web app at `402×874`; the 20 official captures plus the `360×800` smoke set live in `playwright/spec-11/`. With `web.output: "server"` (SSR) the HTML arrives pre-rendered **without event listeners**, so always wait for content that depends on query data (`$4.049.940`, `8 compras`, `recibo-product-demo-1.jpg`, …) before interacting — waits on static text race hydration and clicks can land on inert DOM. A full page reload also re-seeds the demo data (deterministic at `2026-11-19`); client-side navigation keeps in-session mutations.
 
 ## Supabase MCP
 

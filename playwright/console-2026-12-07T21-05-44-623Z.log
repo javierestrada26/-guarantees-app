@@ -1,0 +1,544 @@
+[     579ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[     595ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[   20465ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[   20483ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[   31681ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[   31695ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1410371ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1410384ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1430354ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1430368ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1480011ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1480032ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1552235ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1552573ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1552990ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1553457ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1553823ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1554289ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1554626ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1554971ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1555369ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1555813ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1556129ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1556473ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1556783ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1557077ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1557476ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1557912ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1558210ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1558721ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1559084ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1559431ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1559740ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1559862ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1560362ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1577940ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1578346ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1578775ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1579772ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1579871ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1579967ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:8081/:1
+[ 1580354ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/.expo%5Cstatic-tmp%5C_error.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:21109
+[ 1580359ms] [LOG] Running application "main" with appParams:
+ {rootTag: #shadow-root} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/.expo%5Cstatic-tmp%5C_error.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:28260
+[ 1614976ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1615023ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1632502ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1632516ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1684120ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1684136ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1715459ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1715478ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1716889ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1716904ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1718366ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1718382ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1720618ms] [ERROR] The action 'GO_BACK' was not handled by any navigator.
+
+Is there any screen to go back to?
+
+This is a development-only warning and won't be shown in production. @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1743159ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1743170ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1748058ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1748073ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1758188ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1758207ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1774395ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1774414ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1935287ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1935304ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1954540ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1954553ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1985659ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1985676ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 2915772ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 2915789ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3174916ms] Error: useDependencies requiere un <DependenciesProvider> ancestro.
+    at useDependencies (http://localhost:8081/src/shared/presentation/providers/dependencies.bundle//&platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true&modulesOnly=true&runModule=false&minify=false&shallow=true:206:13)
+    at useCategories (eval at <anonymous> (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:73407:16), <anonymous>:108027:70)
+    at NewPurchaseFlow (eval at <anonymous> (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:73407:16), <anonymous>:107112:89)
+    at Object.react_stack_bottom_frame (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:19318:20)
+    at renderWithHooks (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:9085:22)
+    at updateFunctionComponent (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:10493:19)
+    at beginWork (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:11116:18)
+    at runWithFiberInDEV (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:5464:70)
+    at performUnitOfWork (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:14026:95)
+    at workLoopSync (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:13921:40)
+    at renderRootSync (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:13906:9)
+    at performWorkOnRoot (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:13580:35)
+    at performSyncWorkOnRoot (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:14746:7)
+    at flushSyncWorkAcrossRoots_impl (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:14661:308)
+    at flushSyncWork$1 (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:13712:84)
+    at Object.scheduleRefresh (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:4777:9)
+    at http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70492:23
+    at Set.forEach (<anonymous>)
+    at Object.performReactRefresh (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70484:32)
+    at Object.performReactRefresh (http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70251:27)
+    at http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:459:21
+[ 3174920ms] [WARNING] %s
+
+%s
+ An error occurred in the <NewPurchaseFlow> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3268210ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3268281ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3309520ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3309535ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3337686ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3337704ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3357095ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3357111ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3390529ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3390547ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3413352ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3413368ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3433210ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3433233ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3447364ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3447380ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3476230ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3476245ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3480450ms] [LOG] [TEST] changeCurrency llamado con USD @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3484462ms] [LOG] [TEST] changeTheme llamado con dark @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3512111ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3512130ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3540861ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3540881ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3734216ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3734234ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3737277ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:8081/purchases:1
+[ 3737512ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/.expo%5Cstatic-tmp%5C_error.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:21109
+[ 3737516ms] [LOG] Running application "main" with appParams:
+ {rootTag: #shadow-root} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/.expo%5Cstatic-tmp%5C_error.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:28260
+[ 3774043ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3774060ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3796249ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3796264ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3799467ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3799481ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3802746ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3802760ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3814619ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3814634ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3827341ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3827360ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3843546ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3843561ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3846606ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3846621ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3858746ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3858764ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3875376ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3875392ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3887838ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3887855ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3908192ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3908209ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3911238ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3911253ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3913022ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3913036ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3916675ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3916690ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3930710ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3930726ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3941987ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3942001ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3943703ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3943719ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3945416ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3945433ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3947155ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3947171ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3948832ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 3948844ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862

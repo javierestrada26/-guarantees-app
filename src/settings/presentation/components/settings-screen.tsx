@@ -1,0 +1,295 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { createMoney, type CurrencyCode } from '@/shared/domain/value-objects/money.vo';
+import { AppCard } from '@/shared/presentation/components/app-card';
+import { AppSegmentedControl } from '@/shared/presentation/components/app-segmented-control';
+import { AppSwitch } from '@/shared/presentation/components/app-switch';
+import { ScreenScroll } from '@/shared/presentation/components/screen-scroll';
+import { AppFonts } from '@/shared/presentation/constants/theme';
+import { formatMoney } from '@/shared/presentation/utils/format';
+import { useAppTheme } from '@/shared/presentation/providers/app-theme-provider';
+import { useResetDemoData } from '@/shared/presentation/hooks/use-reset-demo-data';
+import { useSettings } from '@/settings/presentation/hooks/use-settings';
+import { useUpdateSettings } from '@/settings/presentation/hooks/use-update-settings';
+import { useWarrantyDashboard } from '@/warranties/presentation/hooks/use-warranty-dashboard';
+import type { Settings, Theme } from '@/settings/domain/entities/settings.entity';
+import { usePurchaseFormPreferencesStore } from '@/products/presentation/stores/purchase-form-preferences.store';
+import { useAppUiStore } from '@/shared/presentation/stores/app-ui.store';
+
+/** Monedas del segmento, igual que el prototipo. */
+const CURRENCY_OPTIONS: readonly { label: string; value: CurrencyCode }[] = [
+  { label: 'CLP', value: 'CLP' },
+  { label: 'USD', value: 'USD' },
+  { label: 'EUR', value: 'EUR' },
+  { label: 'MXN', value: 'MXN' },
+];
+
+/** Temas del segmento: el prototipo solo ofrece claro y oscuro. */
+const THEME_OPTIONS = [
+  { label: 'Claro', value: 'light' as const },
+  { label: 'Oscuro', value: 'dark' as const },
+];
+
+/** Meses por defecto para nuevas compras (preferencia visual, SPEC 11). */
+const DEFAULT_MONTHS_OPTIONS = [
+  { label: '6 meses', value: 6 as const },
+  { label: '12 meses', value: 12 as const },
+  { label: '24 meses', value: 24 as const },
+  { label: '36 meses', value: 36 as const },
+];
+
+/** Avisos fijos del prototipo. */
+const REMINDER_OFFSETS = [30, 7] as const;
+
+/** Etiqueta de sección: PREFERENCIAS / NUEVAS COMPRAS / TUS DATOS. */
+function SectionLabel({ children }: { readonly children: string }) {
+  const { colors } = useAppTheme();
+
+  return (
+    <Text
+      style={{
+        fontFamily: AppFonts.mono500,
+        fontSize: 11,
+        color: colors.textSecondary,
+        textTransform: 'uppercase',
+        letterSpacing: 0.66,
+      }}>
+      {children}
+    </Text>
+  );
+}
+
+/** Encabezado de fila dentro de una tarjeta: título 15 500. */
+function RowTitle({ children }: { readonly children: string }) {
+  const { colors } = useAppTheme();
+
+  return (
+    <Text style={{ fontFamily: AppFonts.sans500, fontSize: 15, color: colors.text }}>
+      {children}
+    </Text>
+  );
+}
+
+/** Fila de botón de «Tus datos» con detalle a la derecha. */
+function DataRow({
+  label,
+  detail,
+  danger,
+  onPress,
+}: {
+  readonly label: string;
+  readonly detail?: string;
+  readonly danger?: boolean;
+  readonly onPress: () => void;
+}) {
+  const { colors } = useAppTheme();
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.dataRow,
+        pressed ? { backgroundColor: colors.selected } : null,
+      ]}>
+      <Text
+        style={{
+          fontFamily: AppFonts.sans400,
+          fontSize: 15,
+          color: danger ? colors.danger : colors.text,
+        }}>
+        {label}
+      </Text>
+      {detail !== undefined ? (
+        <Text
+          style={{ fontFamily: AppFonts.mono400, fontSize: 12, color: colors.textSecondary }}>
+          {detail}
+        </Text>
+      ) : null}
+    </Pressable>
+  );
+}
+
+/** Interruptor de «Avisar N días antes». */
+function ReminderRow({
+  offsetDays,
+  enabled,
+  onToggle,
+}: {
+  readonly offsetDays: number;
+  readonly enabled: boolean;
+  readonly onToggle: (enabled: boolean) => void;
+}) {
+  const { colors } = useAppTheme();
+
+  return (
+    <View style={styles.reminderRow}>
+      <View style={{ flex: 1, gap: 2 }}>
+        <RowTitle>{`Avisar ${offsetDays} días antes`}</RowTitle>
+        <Text
+          style={{ fontFamily: AppFonts.sans400, fontSize: 12.5, color: colors.textSecondary }}>
+          Antes de que venza la garantía
+        </Text>
+      </View>
+      <AppSwitch value={enabled} onChange={onToggle} />
+    </View>
+  );
+}
+
+/** Pantalla Ajustes (SPEC 11). */
+export function SettingsScreen() {
+  const { colors } = useAppTheme();
+  const settingsQuery = useSettings();
+  const updateSettings = useUpdateSettings();
+  const resetDemoData = useResetDemoData();
+  const dashboardQuery = useWarrantyDashboard();
+  const preferences = usePurchaseFormPreferencesStore();
+  const showToast = useAppUiStore((state) => state.showToast);
+
+  const settings: Settings | undefined = settingsQuery.data;
+  const total = dashboardQuery.data?.totalCount ?? 0;
+
+  const changeTheme = (theme: 'light' | 'dark') => {
+    updateSettings.mutate({ theme: theme as Theme });
+  };
+
+  const changeCurrency = (currency: CurrencyCode) => {
+    updateSettings.mutate({ currency });
+  };
+
+  const toggleReminder = (offsetDays: number, enabled: boolean) => {
+    if (settings === undefined) {
+      return;
+    }
+    const current = settings.reminderOffsetsDays;
+    const next = enabled
+      ? [...new Set([offsetDays, ...current])]
+      : current.filter((offset) => offset !== offsetDays);
+    updateSettings.mutate({ reminderOffsetsDays: next });
+  };
+
+  return (
+    <ScreenScroll>
+      <View style={styles.section}>
+        <Text style={styles.title}>Ajustes</Text>
+
+        <View style={{ gap: 10 }}>
+          <SectionLabel>Preferencias</SectionLabel>
+          <AppCard padding={0}>
+            <View style={styles.cardSection}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+                <RowTitle>Moneda</RowTitle>
+                <Text
+                  style={{ fontFamily: AppFonts.mono400, fontSize: 12, color: colors.textSecondary }}>
+                  {settings !== undefined
+                    ? formatMoney(createMoney(129999000, settings.currency))
+                    : ''}
+                </Text>
+              </View>
+              <AppSegmentedControl
+                options={CURRENCY_OPTIONS}
+                value={settings?.currency ?? 'CLP'}
+                onChange={changeCurrency}
+                radius={10}
+              />
+            </View>
+            <View style={[styles.cardSection, styles.cardSectionLast]}>
+              <RowTitle>Tema</RowTitle>
+              <AppSegmentedControl
+                options={THEME_OPTIONS}
+                value={settings?.theme === 'dark' ? 'dark' : 'light'}
+                onChange={changeTheme}
+                radius={10}
+              />
+            </View>
+          </AppCard>
+        </View>
+
+        <View style={{ gap: 10 }}>
+          <SectionLabel>Nuevas compras</SectionLabel>
+          <AppCard padding={0}>
+            <View style={styles.cardSection}>
+              <RowTitle>Garantía por defecto</RowTitle>
+              <AppSegmentedControl
+                options={DEFAULT_MONTHS_OPTIONS}
+                value={preferences.defaultWarrantyMonths}
+                onChange={preferences.setDefaultWarrantyMonths}
+                radius={10}
+              />
+            </View>
+            {REMINDER_OFFSETS.map((offsetDays) => (
+              <View key={offsetDays}>
+                <View style={{ height: 1, backgroundColor: colors.borderFaint }} />
+                <ReminderRow
+                  offsetDays={offsetDays}
+                  enabled={settings?.reminderOffsetsDays.includes(offsetDays) ?? false}
+                  onToggle={(enabled) => toggleReminder(offsetDays, enabled)}
+                />
+              </View>
+            ))}
+          </AppCard>
+        </View>
+
+        <View style={{ gap: 10 }}>
+          <SectionLabel>Tus datos</SectionLabel>
+          <AppCard padding={0}>
+            <DataRow
+              label="Crear respaldo"
+              detail={`${total} compras`}
+              onPress={() => showToast(`Respaldo exportado · ${total} compras`)}
+            />
+            <View style={{ height: 1, backgroundColor: colors.borderFaint }} />
+            <DataRow
+              label="Restaurar respaldo…"
+              onPress={() => showToast(`Respaldo importado · ${total} compras`)}
+            />
+            <View style={{ height: 1, backgroundColor: colors.borderFaint }} />
+            <DataRow
+              label="Restaurar datos de ejemplo"
+              danger
+              onPress={async () => {
+                await resetDemoData();
+                showToast('Datos de ejemplo restaurados');
+              }}
+            />
+          </AppCard>
+        </View>
+      </View>
+    </ScreenScroll>
+  );
+}
+
+const styles = StyleSheet.create({
+  section: {
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    gap: 20,
+  },
+  title: {
+    fontFamily: AppFonts.display700,
+    fontSize: 34,
+    lineHeight: 36,
+    letterSpacing: -0.68,
+  },
+  cardSection: {
+    padding: 14,
+    gap: 9,
+  },
+  cardSectionLast: {
+    borderBottomWidth: 0,
+  },
+  reminderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 13,
+    paddingHorizontal: 14,
+  },
+  dataRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 15,
+    paddingHorizontal: 14,
+  },
+});

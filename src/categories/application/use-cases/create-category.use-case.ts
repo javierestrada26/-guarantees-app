@@ -21,16 +21,23 @@ export type CreateCategoryInput = Omit<Category, 'id' | 'isSystem' | 'createdAt'
  * - Devuelve la entidad construida (el repositorio persiste con
  *   `save(entity): Promise<void>`, no se relee).
  */
+/** Dependencias de `CreateCategoryUseCase`. */
+export interface CreateCategoryUseCaseDependencies {
+  readonly categoryRepository: CategoryRepository;
+  readonly clock: Clock;
+  readonly idGenerator: IdGenerator;
+}
+
 export class CreateCategoryUseCase {
   private readonly categoryRepository: CategoryRepository;
   private readonly clock: Clock;
   private readonly idGenerator: IdGenerator;
 
-  constructor(
-    categoryRepository: CategoryRepository,
-    clock: Clock,
-    idGenerator: IdGenerator,
-  ) {
+  constructor({
+    categoryRepository,
+    clock,
+    idGenerator,
+  }: CreateCategoryUseCaseDependencies) {
     this.categoryRepository = categoryRepository;
     this.clock = clock;
     this.idGenerator = idGenerator;

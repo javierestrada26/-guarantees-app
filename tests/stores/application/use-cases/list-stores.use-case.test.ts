@@ -42,7 +42,7 @@ describe('ListStoresUseCase', () => {
     const { repository, findAll } = createStoreRepositoryDouble();
     const stores = [ferreteriaStore(), marketplaceStore()];
     findAll.mockResolvedValue(stores);
-    const useCase = new ListStoresUseCase(repository);
+    const useCase = new ListStoresUseCase({ storeRepository: repository });
 
     const result = await useCase.execute();
 
@@ -53,7 +53,7 @@ describe('ListStoresUseCase', () => {
   test('devuelve el array vacío cuando no hay tiendas', async () => {
     const { repository, findAll } = createStoreRepositoryDouble();
     findAll.mockResolvedValue([]);
-    const useCase = new ListStoresUseCase(repository);
+    const useCase = new ListStoresUseCase({ storeRepository: repository });
 
     await expect(useCase.execute()).resolves.toEqual([]);
   });
@@ -62,7 +62,7 @@ describe('ListStoresUseCase', () => {
     const { repository, findAll } = createStoreRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findAll.mockRejectedValue(failure);
-    const useCase = new ListStoresUseCase(repository);
+    const useCase = new ListStoresUseCase({ storeRepository: repository });
 
     await expect(useCase.execute()).rejects.toBe(failure);
   });

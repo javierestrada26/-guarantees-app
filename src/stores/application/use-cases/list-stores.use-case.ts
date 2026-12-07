@@ -1,6 +1,11 @@
 import type { Store } from '../../domain/entities/store.entity';
 import type { StoreRepository } from '../../domain/repositories/store.repository';
 
+/** Dependencias de `ListStoresUseCase`. */
+export interface ListStoresUseCaseDependencies {
+  readonly storeRepository: StoreRepository;
+}
+
 /**
  * Lista todas las tiendas.
  *
@@ -10,7 +15,7 @@ import type { StoreRepository } from '../../domain/repositories/store.repository
 export class ListStoresUseCase {
   private readonly storeRepository: StoreRepository;
 
-  constructor(storeRepository: StoreRepository) {
+  constructor({ storeRepository }: ListStoresUseCaseDependencies) {
     this.storeRepository = storeRepository;
   }
 

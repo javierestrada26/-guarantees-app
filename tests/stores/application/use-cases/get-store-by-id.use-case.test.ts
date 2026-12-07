@@ -39,7 +39,7 @@ describe('GetStoreByIdUseCase', () => {
     const { repository, findById } = createStoreRepositoryDouble();
     const store = existingStore();
     findById.mockResolvedValue(store);
-    const useCase = new GetStoreByIdUseCase(repository);
+    const useCase = new GetStoreByIdUseCase({ storeRepository: repository });
 
     const found = await useCase.execute('store-ferreteria-central');
 
@@ -51,7 +51,7 @@ describe('GetStoreByIdUseCase', () => {
   test('devuelve null cuando la tienda no existe', async () => {
     const { repository, findById } = createStoreRepositoryDouble();
     findById.mockResolvedValue(null);
-    const useCase = new GetStoreByIdUseCase(repository);
+    const useCase = new GetStoreByIdUseCase({ storeRepository: repository });
 
     await expect(useCase.execute('store-inexistente')).resolves.toBeNull();
     expect(findById).toHaveBeenCalledWith('store-inexistente');
@@ -61,7 +61,7 @@ describe('GetStoreByIdUseCase', () => {
     const { repository, findById } = createStoreRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findById.mockRejectedValue(failure);
-    const useCase = new GetStoreByIdUseCase(repository);
+    const useCase = new GetStoreByIdUseCase({ storeRepository: repository });
 
     await expect(useCase.execute('cualquier-id')).rejects.toBe(failure);
   });

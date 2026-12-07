@@ -23,6 +23,8 @@ import { useAppTheme } from '@/shared/presentation/providers/app-theme-provider'
 import { useAttachReceipt } from '@/products/presentation/hooks/use-attach-receipt';
 import { useDeletePurchase } from '@/products/presentation/hooks/use-delete-purchase';
 import { usePurchaseDetails } from '@/products/presentation/hooks/use-purchase-details';
+import { ExtendWarrantySheet } from '@/warranties/presentation/components/extend-warranty-sheet';
+import { ClaimDocumentSheet } from '@/claims/presentation/components/claim-document-sheet';
 import type { Reminder } from '@/reminders/domain/entities/reminder.entity';
 import { useAppUiStore } from '@/shared/presentation/stores/app-ui.store';
 
@@ -571,6 +573,10 @@ export function PurchaseDetails({ productId }: { readonly productId: string }) {
           label="Exportar PDF para reclamo"
           onPress={() => openSheet('claim-document')}
         />
+
+        {/* Hojas superpuestas del detalle (estado global de UI). */}
+        <ExtendWarrantySheet productId={productId} currentEndDate={lastWarranty?.endDate} />
+        <ClaimDocumentSheet details={details} />
       </View>
     </ScreenScroll>
   );

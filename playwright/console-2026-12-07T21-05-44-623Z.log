@@ -4,3 +4,432 @@
 [   20483ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
 [   31681ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
 [   31695ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1410371ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1410384ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1430354ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1430368ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1480011ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1480032ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1552235ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1552573ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1552990ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1553457ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1553823ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1554289ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1554626ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1554971ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1555369ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1555813ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1556129ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1556473ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1556783ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1557077ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1557476ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1557912ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1558210ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1558721ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1559084ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1559431ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1559740ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1559862ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1560362ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1577940ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1578346ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1578775ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1579772ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1579871ms] Metro has encountered an error: Failed to get the SHA-1 for: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\app\products\_layout.tsx.
+      Potential causes:
+        1) The file is not watched. Ensure it is under the configured `projectRoot` or `watchFolders`.
+        2) Check `blockList` in your metro.config.js and make sure it isn't excluding the file path.
+        3) The file may have been deleted since it was resolved - try refreshing your app.
+        4) Otherwise, this is a bug in Metro or the configured resolver - please report it.: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\node_modules\metro\src\node-haste\DependencyGraph.js (170:13)
+
+  168 |     const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+  169 |     if (!result || !result.sha1) {
+> 170 |       throw new Error(`Failed to get the SHA-1 for: ${mixedPath}.
+      |             ^
+  171 |       Potential causes:
+  172 |         1) The file is not watched. Ensure it is under the configured \`projectRoot\` or \`watchFolders\`.
+  173 |         2) Check \`blockList\` in your metro.config.js and make sure it isn't excluding the file path.
+[ 1579967ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:8081/:1
+[ 1580354ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/.expo%5Cstatic-tmp%5C_error.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:21109
+[ 1580359ms] [LOG] Running application "main" with appParams:
+ {rootTag: #shadow-root} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/.expo%5Cstatic-tmp%5C_error.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:28260
+[ 1614976ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1615023ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1632502ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1632516ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1684120ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1684136ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1715459ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1715478ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1716889ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1716904ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1718366ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1718382ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1720618ms] [ERROR] The action 'GO_BACK' was not handled by any navigator.
+
+Is there any screen to go back to?
+
+This is a development-only warning and won't be shown in production. @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1743159ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1743170ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1748058ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1748073ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1758188ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1758207ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1774395ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[ 1774414ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862

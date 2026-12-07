@@ -13,10 +13,10 @@ import {
   GeistMono_500Medium,
 } from '@expo-google-fonts/geist-mono';
 import { useFonts } from 'expo-font';
+import { Stack } from 'expo-router/js-stack';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 
-import AppTabs from '@/shared/presentation/components/app-tabs';
 import { AppToast } from '@/shared/presentation/components/app-toast';
 import { AppProviders } from '@/shared/presentation/providers/app-providers';
 import { AppFonts } from '@/shared/presentation/constants/theme';
@@ -37,8 +37,9 @@ const FONT_MAP = {
 
 /**
  * Layout raíz (SPEC 11): retiene el splash hasta que las fuentes están
- * listas y monta los proveedores (React Query, dependencias demo y tema)
- * alrededor de la navegación de pestañas compartida.
+ * listas, monta los proveedores y aloja todas las rutas en un `Stack` sin
+ * cabeceras. Las pantallas con pestañas viven en el grupo `(tabs)/`; el
+ * Detalle y Nueva compra se apilan encima como pantallas completas.
  */
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(FONT_MAP);
@@ -57,7 +58,9 @@ export default function RootLayout() {
 
   return (
     <AppProviders>
-      <AppTabs />
+      <Stack screenOptions={{ headerShown: false }}>
+        {/* Pantallas del sistema de archivos. */}
+      </Stack>
       <AppToast message={toast} />
     </AppProviders>
   );

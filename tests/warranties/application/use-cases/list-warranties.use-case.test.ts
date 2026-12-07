@@ -55,7 +55,7 @@ describe('ListWarrantiesUseCase', () => {
     const { repository, findAll } = createWarrantyRepositoryDouble();
     const warranties = [activeWarranty(), archivedWarranty()];
     findAll.mockResolvedValue(warranties);
-    const useCase = new ListWarrantiesUseCase(repository);
+    const useCase = new ListWarrantiesUseCase({ warrantyRepository: repository });
 
     const result = await useCase.execute();
 
@@ -66,7 +66,7 @@ describe('ListWarrantiesUseCase', () => {
   test('devuelve el array vacío cuando no hay garantías', async () => {
     const { repository, findAll } = createWarrantyRepositoryDouble();
     findAll.mockResolvedValue([]);
-    const useCase = new ListWarrantiesUseCase(repository);
+    const useCase = new ListWarrantiesUseCase({ warrantyRepository: repository });
 
     await expect(useCase.execute()).resolves.toEqual([]);
     expect(findAll).toHaveBeenCalledTimes(1);
@@ -76,7 +76,7 @@ describe('ListWarrantiesUseCase', () => {
     const { repository, findAll } = createWarrantyRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findAll.mockRejectedValue(failure);
-    const useCase = new ListWarrantiesUseCase(repository);
+    const useCase = new ListWarrantiesUseCase({ warrantyRepository: repository });
 
     await expect(useCase.execute()).rejects.toBe(failure);
   });

@@ -35,7 +35,7 @@ describe('GetClaimByIdUseCase', () => {
     const { repository, findById } = createClaimRepositoryDouble();
     const claim = existingClaim();
     findById.mockResolvedValue(claim);
-    const useCase = new GetClaimByIdUseCase(repository);
+    const useCase = new GetClaimByIdUseCase({ claimRepository: repository });
 
     const found = await useCase.execute('claim-broken-chuck');
 
@@ -47,7 +47,7 @@ describe('GetClaimByIdUseCase', () => {
   test('devuelve null cuando la reclamación no existe', async () => {
     const { repository, findById } = createClaimRepositoryDouble();
     findById.mockResolvedValue(null);
-    const useCase = new GetClaimByIdUseCase(repository);
+    const useCase = new GetClaimByIdUseCase({ claimRepository: repository });
 
     await expect(useCase.execute('claim-inexistente')).resolves.toBeNull();
     expect(findById).toHaveBeenCalledWith('claim-inexistente');
@@ -57,7 +57,7 @@ describe('GetClaimByIdUseCase', () => {
     const { repository, findById } = createClaimRepositoryDouble();
     const failure = new Error('fallo de lectura del almacenamiento');
     findById.mockRejectedValue(failure);
-    const useCase = new GetClaimByIdUseCase(repository);
+    const useCase = new GetClaimByIdUseCase({ claimRepository: repository });
 
     await expect(useCase.execute('cualquier-id')).rejects.toBe(failure);
   });

@@ -252,7 +252,15 @@ export function WarrantyDashboard() {
         <Header />
 
         {summary.totalCount === 0 ? (
-          <EmptyState message="Aún no hay compras registradas. Toca + para agregar la primera." />
+          <View style={{ gap: 12, alignItems: 'flex-start' }}>
+            <EmptyState message="Aún no hay compras registradas." />
+            <AppButton
+              variant="primary"
+              label="Registrar la primera compra"
+              onPress={() => router.push('/purchases/new')}
+              style={{ alignSelf: 'stretch' }}
+            />
+          </View>
         ) : (
           <>
             <ProtectedMoneyCard summary={summary} />

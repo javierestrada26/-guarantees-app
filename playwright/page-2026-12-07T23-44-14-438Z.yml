@@ -1,0 +1,36 @@
+- generic [ref=f4e11]:
+  - generic [ref=f4e16]:
+    - generic [ref=f4e17]: Compras
+    - textbox "Buscar producto o tienda" [ref=f4e22]
+    - generic [ref=f4e23]:
+      - button "Todas" [ref=f4e24] [cursor=pointer]
+      - button "Vigente" [ref=f4e26] [cursor=pointer]
+      - button "Por vencer" [ref=f4e28] [cursor=pointer]
+      - button "Vencida" [ref=f4e30] [cursor=pointer]
+    - generic [ref=f4e32]:
+      - generic [ref=f4e33]: Categoría
+      - generic [ref=f4e35]:
+        - button "Todas" [ref=f4e36] [cursor=pointer]
+        - button "Tecnología" [ref=f4e38] [cursor=pointer]
+        - button "Hogar" [ref=f4e40] [cursor=pointer]
+        - button "Electrodomésticos" [ref=f4e42] [cursor=pointer]
+        - button "Herramientas" [ref=f4e44] [cursor=pointer]
+        - button "Deportes" [ref=f4e46] [cursor=pointer]
+        - button "Otros" [ref=f4e48] [cursor=pointer]
+      - generic [ref=f4e50]: Tienda
+      - button "Todas" [ref=f4e54] [cursor=pointer]
+    - generic [ref=f4e56]: 0 compras
+    - generic [ref=f4e58]:
+      - generic [ref=f4e59]: Aún no hay compras registradas.
+      - button "Registrar la primera compra" [ref=f4e61] [cursor=pointer]
+  - generic:
+    - generic [ref=f4e63]:
+      - tab "Resumen" [ref=f4e64] [cursor=pointer]:
+        - generic [ref=f4e65]: ◐
+      - tab "Compras" [ref=f4e67] [cursor=pointer]:
+        - generic [ref=f4e68]: ≡
+      - tab "Ajustes" [ref=f4e70] [cursor=pointer]:
+        - generic [ref=f4e71]: ⚙
+    - link "Nueva compra" [ref=f4e73] [cursor=pointer]:
+      - /url: /purchases/new
+      - generic [ref=f4e74]: +

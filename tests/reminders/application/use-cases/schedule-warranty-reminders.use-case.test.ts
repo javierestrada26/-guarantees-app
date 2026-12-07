@@ -181,14 +181,14 @@ function createScenario(data: ScenarioData): {
   const generate = jest.fn((): string => `reminder-nuevo-${++generatedCount}`);
   const idGenerator: IdGenerator = { generate };
 
-  const useCase = new ScheduleWarrantyRemindersUseCase(
+  const useCase = new ScheduleWarrantyRemindersUseCase({
     warrantyRepository,
     reminderRepository,
     settingsRepository,
     clock,
     idGenerator,
     transactionManager,
-  );
+  });
 
   return { order, runInTransaction, today, generate, save, useCase };
 }

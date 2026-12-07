@@ -37,18 +37,26 @@ export interface UpdateAttachmentInput {
  * - Devuelve la entidad actualizada (el repositorio persiste con
  *   `save(entity): Promise<void>`, no se relee).
  */
+/** Dependencias de `UpdateAttachmentUseCase`. */
+export interface UpdateAttachmentUseCaseDependencies {
+  readonly attachmentRepository: AttachmentRepository;
+  readonly productRepository: ProductRepository;
+  readonly warrantyRepository: WarrantyRepository;
+  readonly claimRepository: ClaimRepository;
+}
+
 export class UpdateAttachmentUseCase {
   private readonly attachmentRepository: AttachmentRepository;
   private readonly productRepository: ProductRepository;
   private readonly warrantyRepository: WarrantyRepository;
   private readonly claimRepository: ClaimRepository;
 
-  constructor(
-    attachmentRepository: AttachmentRepository,
-    productRepository: ProductRepository,
-    warrantyRepository: WarrantyRepository,
-    claimRepository: ClaimRepository,
-  ) {
+  constructor({
+    attachmentRepository,
+    productRepository,
+    warrantyRepository,
+    claimRepository,
+  }: UpdateAttachmentUseCaseDependencies) {
     this.attachmentRepository = attachmentRepository;
     this.productRepository = productRepository;
     this.warrantyRepository = warrantyRepository;

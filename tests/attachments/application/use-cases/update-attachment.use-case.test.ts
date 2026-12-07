@@ -118,12 +118,12 @@ function createDoubles(): {
     save: jest.fn(),
     delete: jest.fn(),
   };
-  const useCase = new UpdateAttachmentUseCase(
+  const useCase = new UpdateAttachmentUseCase({
     attachmentRepository,
     productRepository,
     warrantyRepository,
     claimRepository,
-  );
+  });
   return {
     findById,
     save,

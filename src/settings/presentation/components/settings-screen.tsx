@@ -13,7 +13,6 @@ import { useSettings } from '@/settings/presentation/hooks/use-settings';
 import { useUpdateSettings } from '@/settings/presentation/hooks/use-update-settings';
 import { useWarrantyDashboard } from '@/warranties/presentation/hooks/use-warranty-dashboard';
 import type { Settings, Theme } from '@/settings/domain/entities/settings.entity';
-import { usePurchaseFormPreferencesStore } from '@/products/presentation/stores/purchase-form-preferences.store';
 import { useAppUiStore } from '@/shared/presentation/stores/app-ui.store';
 
 /** Monedas del segmento, igual que el prototipo. */
@@ -30,7 +29,7 @@ const THEME_OPTIONS = [
   { label: 'Oscuro', value: 'dark' as const },
 ];
 
-/** Meses por defecto para nuevas compras (preferencia visual, SPEC 11). */
+/** Meses por defecto para nuevas compras (persistidos en `Settings`). */
 const DEFAULT_MONTHS_OPTIONS = [
   { label: '6 meses', value: 6 as const },
   { label: '12 meses', value: 12 as const },
@@ -143,7 +142,6 @@ export function SettingsScreen() {
   const updateSettings = useUpdateSettings();
   const resetDemoData = useResetDemoData();
   const dashboardQuery = useWarrantyDashboard();
-  const preferences = usePurchaseFormPreferencesStore();
   const showToast = useAppUiStore((state) => state.showToast);
 
   const settings: Settings | undefined = settingsQuery.data;
@@ -212,8 +210,10 @@ export function SettingsScreen() {
               <RowTitle>Garantía por defecto</RowTitle>
               <AppSegmentedControl
                 options={DEFAULT_MONTHS_OPTIONS}
-                value={preferences.defaultWarrantyMonths}
-                onChange={preferences.setDefaultWarrantyMonths}
+                value={settings?.defaultWarrantyMonths ?? 12}
+                onChange={(defaultWarrantyMonths) =>
+                  updateSettings.mutate({ defaultWarrantyMonths })
+                }
                 radius={10}
               />
             </View>

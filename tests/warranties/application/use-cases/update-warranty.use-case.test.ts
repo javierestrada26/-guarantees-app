@@ -141,12 +141,12 @@ describe('UpdateWarrantyUseCase', () => {
     } = createDoubles();
     findWarrantyById.mockResolvedValue(existingWarranty());
     findProductById.mockResolvedValue(existingProduct());
-    const useCase = new UpdateWarrantyUseCase(
+    const useCase = new UpdateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       reminderRepository,
       clock,
-    );
+    });
 
     const updated = await useCase.execute(
       input({ provider: 'Bosch México', coverage: 'Cobertura ampliada' }),
@@ -187,12 +187,12 @@ describe('UpdateWarrantyUseCase', () => {
       clock,
     } = createDoubles();
     findWarrantyById.mockResolvedValue(null);
-    const useCase = new UpdateWarrantyUseCase(
+    const useCase = new UpdateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       reminderRepository,
       clock,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -221,12 +221,12 @@ describe('UpdateWarrantyUseCase', () => {
     } = createDoubles();
     findWarrantyById.mockResolvedValue(existingWarranty());
     findProductById.mockResolvedValue(null);
-    const useCase = new UpdateWarrantyUseCase(
+    const useCase = new UpdateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       reminderRepository,
       clock,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -259,12 +259,12 @@ describe('UpdateWarrantyUseCase', () => {
       reminderWithStatus('sent'),
       reminderWithStatus('cancelled'),
     ]);
-    const useCase = new UpdateWarrantyUseCase(
+    const useCase = new UpdateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       reminderRepository,
       clock,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -294,12 +294,12 @@ describe('UpdateWarrantyUseCase', () => {
     findWarrantyById.mockResolvedValue(existingWarranty());
     findProductById.mockResolvedValue(existingProduct());
     findByWarrantyId.mockResolvedValue([reminderWithStatus('scheduled')]);
-    const useCase = new UpdateWarrantyUseCase(
+    const useCase = new UpdateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       reminderRepository,
       clock,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -327,12 +327,12 @@ describe('UpdateWarrantyUseCase', () => {
     findWarrantyById.mockResolvedValue(existingWarranty());
     findProductById.mockResolvedValue(existingProduct());
     findByWarrantyId.mockResolvedValue([]);
-    const useCase = new UpdateWarrantyUseCase(
+    const useCase = new UpdateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       reminderRepository,
       clock,
-    );
+    });
 
     const updated = await useCase.execute(input({ startDate: '2026-11-25' }));
 
@@ -363,12 +363,12 @@ describe('UpdateWarrantyUseCase', () => {
     findWarrantyById.mockResolvedValue(existingWarranty());
     findProductById.mockResolvedValue(existingProduct());
     findByWarrantyId.mockResolvedValue([reminderWithStatus('scheduled')]);
-    const useCase = new UpdateWarrantyUseCase(
+    const useCase = new UpdateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       reminderRepository,
       clock,
-    );
+    });
 
     const updated = await useCase.execute(input({ isArchived: true }));
 
@@ -395,12 +395,12 @@ describe('UpdateWarrantyUseCase', () => {
     findWarrantyById.mockResolvedValue(existingWarranty());
     findProductById.mockResolvedValue(existingProduct());
     findByWarrantyId.mockResolvedValue([reminderWithStatus('scheduled')]);
-    const useCase = new UpdateWarrantyUseCase(
+    const useCase = new UpdateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       reminderRepository,
       clock,
-    );
+    });
 
     const updated = await useCase.execute(input({ startDate: '2026-11-20' }));
 
@@ -423,12 +423,12 @@ describe('UpdateWarrantyUseCase', () => {
     } = createDoubles();
     findWarrantyById.mockResolvedValue(existingWarranty());
     findProductById.mockResolvedValue(existingProduct());
-    const useCase = new UpdateWarrantyUseCase(
+    const useCase = new UpdateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       reminderRepository,
       clock,
-    );
+    });
 
     let thrown: unknown;
     try {
@@ -458,12 +458,12 @@ describe('UpdateWarrantyUseCase', () => {
     findProductById.mockResolvedValue(existingProduct());
     const failure = new Error('fallo de escritura del almacenamiento');
     save.mockRejectedValue(failure);
-    const useCase = new UpdateWarrantyUseCase(
+    const useCase = new UpdateWarrantyUseCase({
       warrantyRepository,
       productRepository,
       reminderRepository,
       clock,
-    );
+    });
 
     await expect(
       useCase.execute(input({ provider: 'Bosch México' })),

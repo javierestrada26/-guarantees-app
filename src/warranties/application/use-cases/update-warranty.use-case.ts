@@ -43,18 +43,26 @@ export interface UpdateWarrantyInput {
  * - Devuelve la entidad actualizada (el repositorio persiste con
  *   `save(entity): Promise<void>`, no se relee).
  */
+/** Dependencias de `UpdateWarrantyUseCase`. */
+export interface UpdateWarrantyUseCaseDependencies {
+  readonly warrantyRepository: WarrantyRepository;
+  readonly productRepository: ProductRepository;
+  readonly reminderRepository: ReminderRepository;
+  readonly clock: Clock;
+}
+
 export class UpdateWarrantyUseCase {
   private readonly warrantyRepository: WarrantyRepository;
   private readonly productRepository: ProductRepository;
   private readonly reminderRepository: ReminderRepository;
   private readonly clock: Clock;
 
-  constructor(
-    warrantyRepository: WarrantyRepository,
-    productRepository: ProductRepository,
-    reminderRepository: ReminderRepository,
-    clock: Clock,
-  ) {
+  constructor({
+    warrantyRepository,
+    productRepository,
+    reminderRepository,
+    clock,
+  }: UpdateWarrantyUseCaseDependencies) {
     this.warrantyRepository = warrantyRepository;
     this.productRepository = productRepository;
     this.reminderRepository = reminderRepository;

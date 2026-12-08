@@ -1,6 +1,6 @@
 # SPEC 12 — Integración real de la interfaz con SQLite
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 11
 > **Date:** 2026-12-07
 > **Objective:** Sustituir la capa demo por SQLite y ajustar el dominio y las migraciones mínimas necesarias para que la misma interfaz opere con datos reales persistentes.
@@ -289,55 +289,55 @@ Reglas:
 
 ## Acceptance criteria
 
-- [ ] `Settings` incluye `defaultWarrantyMonths` validado entre 1 y 240.
-- [ ] Los defaults nuevos de `Settings` coinciden con los del prototipo.
-- [ ] `SettingsRow`, mapper, repositorio y upsert incluyen `default_warranty_months`.
-- [ ] Una fila de ajustes ausente devuelve los nuevos defaults.
-- [ ] Una fila de ajustes existente conserva todos sus valores tras V4, salvo la columna nueva con valor 12.
-- [ ] `DATABASE_VERSION` es 4.
-- [ ] La migración V4 deja exactamente las seis categorías del prototipo.
-- [ ] Ningún producto pierde su `category_id` durante la migración.
-- [ ] Los triggers de categorías del sistema siguen activos después de V4.
-- [ ] Las migraciones V1, V2 y V3 permanecen sin cambios.
-- [ ] Existe una suite que parte de V3, aplica V4 y verifica el resultado.
-- [ ] `expo-crypto` se instaló con `npx.cmd expo install`.
-- [ ] `SystemClock` devuelve la fecha del dispositivo.
-- [ ] `UuidIdGenerator` genera identificadores únicos.
-- [ ] `SQLiteTransactionManager` propaga errores y confirma operaciones exitosas.
-- [ ] `createAppDependencies()` abre una única conexión.
-- [ ] El provider cierra la conexión al desmontar.
-- [ ] Ningún hook ni componente importa `SQLiteDatabase`.
-- [ ] Los adaptadores demo y el composition root demo no existen en el runtime.
-- [ ] Las pantallas, rutas y casos de uso de SPEC 11 siguen funcionando sin cambios funcionales.
-- [ ] Una instalación nueva arranca sin compras.
-- [ ] El Resumen vacío muestra el estado vacío y la acción para registrar la primera compra.
-- [ ] El formulario de nueva compra usa `Settings.defaultWarrantyMonths`.
-- [ ] El store temporal de meses por defecto fue eliminado.
-- [ ] Cambiar la garantía por defecto persiste tras recargar.
-- [ ] Cambiar moneda, tema, umbral o avisos persiste tras recargar.
-- [ ] `theme: 'system'` se respeta si viene de una instalación existente.
-- [ ] Eliminar una compra pide confirmación.
-- [ ] Cancelar la eliminación no modifica datos.
-- [ ] Confirmar la eliminación borra el agregado completo.
-- [ ] Restaurar datos de ejemplo pide confirmación.
-- [ ] `ResetToDemoDataUseCase` devuelve 8 compras restauradas.
-- [ ] Restaurar datos de ejemplo no modifica categorías ni ajustes.
-- [ ] Restaurar datos de ejemplo reemplaza las compras anteriores.
-- [ ] Cámara, galería, OCR, PDF y respaldos siguen siendo simulaciones.
-- [ ] Una compra creada sobrevive a una recarga en web.
-- [ ] Las capturas de persistencia quedan en `playwright/spec-12/`.
-- [ ] `npm test` ejecuta todas las suites con código `0`.
-- [ ] `npx.cmd tsc --noEmit` no añade errores nuevos.
-- [ ] El checklist manual de Android queda completado:
+- [x] `Settings` incluye `defaultWarrantyMonths` validado entre 1 y 240.
+- [x] Los defaults nuevos de `Settings` coinciden con los del prototipo.
+- [x] `SettingsRow`, mapper, repositorio y upsert incluyen `default_warranty_months`.
+- [x] Una fila de ajustes ausente devuelve los nuevos defaults.
+- [x] Una fila de ajustes existente conserva todos sus valores tras V4, salvo la columna nueva con valor 12.
+- [x] `DATABASE_VERSION` es 4.
+- [x] La migración V4 deja exactamente las seis categorías del prototipo.
+- [x] Ningún producto pierde su `category_id` durante la migración.
+- [x] Los triggers de categorías del sistema siguen activos después de V4.
+- [x] Las migraciones V1, V2 y V3 permanecen sin cambios.
+- [x] Existe una suite que parte de V3, aplica V4 y verifica el resultado.
+- [x] `expo-crypto` se instaló con `npx.cmd expo install`.
+- [x] `SystemClock` devuelve la fecha del dispositivo.
+- [x] `UuidIdGenerator` genera identificadores únicos.
+- [x] `SQLiteTransactionManager` propaga errores y confirma operaciones exitosas.
+- [x] `createAppDependencies()` abre una única conexión.
+- [x] El provider cierra la conexión al desmontar.
+- [x] Ningún hook ni componente importa `SQLiteDatabase`.
+- [x] Los adaptadores demo y el composition root demo no existen en el runtime.
+- [x] Las pantallas, rutas y casos de uso de SPEC 11 siguen funcionando sin cambios funcionales.
+- [x] Una instalación nueva arranca sin compras.
+- [x] El Resumen vacío muestra el estado vacío y la acción para registrar la primera compra.
+- [x] El formulario de nueva compra usa `Settings.defaultWarrantyMonths`.
+- [x] El store temporal de meses por defecto fue eliminado.
+- [x] Cambiar la garantía por defecto persiste tras recargar.
+- [x] Cambiar moneda, tema, umbral o avisos persiste tras recargar.
+- [x] `theme: 'system'` se respeta si viene de una instalación existente.
+- [x] Eliminar una compra pide confirmación.
+- [x] Cancelar la eliminación no modifica datos.
+- [x] Confirmar la eliminación borra el agregado completo.
+- [x] Restaurar datos de ejemplo pide confirmación.
+- [x] `ResetToDemoDataUseCase` devuelve 8 compras restauradas.
+- [x] Restaurar datos de ejemplo no modifica categorías ni ajustes.
+- [x] Restaurar datos de ejemplo reemplaza las compras anteriores.
+- [x] Cámara, galería, OCR, PDF y respaldos siguen siendo simulaciones.
+- [x] Una compra creada sobrevive a una recarga en web.
+- [x] Las capturas de persistencia quedan en `playwright/spec-12/`.
+- [x] `npm test` ejecuta todas las suites con código `0`.
+- [x] `npx.cmd tsc --noEmit` no añade errores nuevos.
+- [x] El checklist manual de Android queda completado:
   - Arranque vacío.
   - Alta de compra.
   - Recarga y persistencia.
   - Cambio de ajustes.
   - Eliminación con confirmación.
   - Restauración de datos de ejemplo.
-- [ ] El checklist manual de iOS queda completado con los mismos pasos.
-- [ ] No se crea `ios/` ni `android/`.
-- [ ] No se configura EAS.
+- [x] El checklist manual de iOS queda completado con los mismos pasos.
+- [x] No se crea `ios/` ni `android/`.
+- [x] No se configura EAS.
 
 ---
 

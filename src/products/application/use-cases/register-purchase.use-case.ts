@@ -64,7 +64,10 @@ export interface RegisterPurchaseResult {
  *   fecha de compra; `createWarranty` valida meses y fechas.
  * - Delega los recordatorios en `ScheduleWarrantyRemindersUseCase`: offsets
  *   de `Settings.reminderOffsetsDays`, respetando `notificationsEnabled` y
- *   omitiendo offsets con `fireAt` pasado.
+ *   omitiendo offsets con `fireAt` pasado. La programación de
+ *   notificaciones del sistema es mejor esfuerzo dentro de esa delegación
+ *   (SPEC 13): un permiso denegado o un fallo dejan el recordatorio
+ *   guardado sin `notificationId`.
  * - Crea el adjunto del recibo SOLO cuando `input.receipt` tiene valor.
  * - Devuelve los ids creados (`reminderIds` puede ser vacío).
  * - Los `DomainValidationError` de las factorías se propagan sin envolver.
@@ -174,6 +177,8 @@ export class RegisterPurchaseUseCase {
 
       // Recordatorios de Settings.reminderOffsetsDays (reglas del caso de
       // uso existente: notificationsEnabled, offsets pasados, duplicados).
+      // El resultado lleva el estado de cada notificación (SPEC 13); el
+      // alta solo expone los ids de los recordatorios.
       const reminders = await this.scheduleWarrantyReminders.execute(warranty.id);
 
       let attachmentId: string | null = null;
@@ -197,7 +202,7 @@ export class RegisterPurchaseUseCase {
         productId: product.id,
         storeId,
         warrantyId: warranty.id,
-        reminderIds: reminders.map((reminder) => reminder.id),
+        reminderIds: reminders.map((result) => result.reminder.id),
         attachmentId,
       };
     });

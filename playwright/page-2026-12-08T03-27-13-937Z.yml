@@ -1,0 +1,5 @@
+- generic [ref=f6e25]:
+  - generic [ref=f6e26]:
+    - button "Cancelar" [ref=f6e27] [cursor=pointer]
+    - generic [ref=f6e29]: Encuadra el recibo
+  - button "Tomar foto" [ref=f6e33] [cursor=pointer]

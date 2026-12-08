@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 
 import { addMonths } from '@/shared/domain/value-objects/iso-date.vo';
@@ -10,139 +11,38 @@ import { useSettings } from '@/settings/presentation/hooks/use-settings';
 import { AppButton } from '@/shared/presentation/components/app-button';
 import { AppTextInput } from '@/shared/presentation/components/app-text-input';
 import { AppFonts, rgbaFromHex } from '@/shared/presentation/constants/theme';
-import { formatIsoDate, formatMoney } from '@/shared/presentation/utils/format';
+import { formatIsoDate } from '@/shared/presentation/utils/format';
 import { useAppTheme } from '@/shared/presentation/providers/app-theme-provider';
 import { useToday } from '@/shared/presentation/hooks/use-today';
 import { useRegisterPurchase } from '@/products/presentation/hooks/use-register-purchase';
+import { useReadReceipt } from '@/products/presentation/hooks/use-read-receipt';
+import { useReceiptCamera, type CapturedReceiptImage } from '@/products/infrastructure/camera/use-receipt-camera';
+import { useReceiptGallery, type PickedReceiptImage } from '@/products/infrastructure/gallery/use-receipt-gallery';
 import { validatePurchaseForm } from '@/products/presentation/utils/validate-purchase-form';
-import {
-  DEMO_OCR_RECEIPTS,
-  READING_DURATION_MS,
-  type DemoOcrReceipt,
-} from '@/products/presentation/constants/demo-receipts';
+import type { ReceiptData } from '@/products/application/services/receipt-parser';
 import type { Category } from '@/categories/domain/entities/category.entity';
 import { usePurchaseFormStore } from '@/products/presentation/stores/purchase-form.store';
 import { useAppUiStore } from '@/shared/presentation/stores/app-ui.store';
+import { useDependencies } from '@/shared/presentation/providers/dependencies';
 
-/** Fondos de los tiles de la galería, igual que el prototipo. */
-const GALLERY_TILE_BACKGROUNDS = [
-  '#6B6458',
-  '#8A8172',
-  '#4F4A42',
-  '#A39886',
-  '#5E584E',
-  '#7A7265',
-  '#94897A',
-  '#565047',
-  '#837A6C',
-] as const;
+/**
+ * Duración mínima de la pantalla de lectura: el prototipo escaneaba
+ * 1700 ms y una lectura más rápida no debe hacer parpadear la pantalla.
+ */
+const READING_DURATION_MS = 1_700;
 
 const MONTH_CHIP_OPTIONS = [6, 12, 24, 36] as const;
 
-/** Recibo simulado de la cámara y de la lectura. */
-function MockReceipt({
-  receipt,
-  width,
-  height,
-}: {
-  readonly receipt: DemoOcrReceipt;
-  readonly width: number;
-  readonly height: number;
-}) {
-  return (
-    <View
-      style={{
-        width,
-        height,
-        backgroundColor: '#F7F5EF',
-        transform: [{ rotate: '-4deg' }],
-        shadowColor: '#000000',
-        shadowOffset: { width: 0, height: 10 },
-        shadowOpacity: 0.5,
-        shadowRadius: 30,
-        elevation: 10,
-        paddingVertical: 16,
-        paddingHorizontal: 14,
-        gap: 7,
-      }}>
-      <Text
-        style={{
-          fontFamily: AppFonts.mono500,
-          fontSize: 12,
-          color: '#333333',
-          textAlign: 'center',
-        }}>
-        {receipt.store}
-      </Text>
-      <Text
-        style={{
-          fontFamily: AppFonts.mono400,
-          fontSize: 9,
-          color: '#777777',
-          textAlign: 'center',
-        }}>
-        {formatIsoDate(receipt.date)}
-      </Text>
-      <View style={{ borderTopWidth: 1, borderTopColor: '#AAAAAA', borderStyle: 'dashed' }} />
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-        <Text style={{ fontFamily: AppFonts.mono500, fontSize: 9, color: '#333333' }}>
-          {receipt.item}
-        </Text>
-        <Text style={{ fontFamily: AppFonts.mono500, fontSize: 9, color: '#333333' }}>
-          {formatMoney(createMoney(receipt.total * 100, 'CLP'))}
-        </Text>
-      </View>
-      <View style={{ height: 3, backgroundColor: '#E3E0D8', width: '80%' }} />
-      <View style={{ height: 3, backgroundColor: '#E3E0D8', width: '60%' }} />
-      <View style={{ marginTop: 'auto', borderTopWidth: 1, borderTopColor: '#AAAAAA', borderStyle: 'dashed', paddingTop: 6, flexDirection: 'row', justifyContent: 'space-between' }}>
-        <Text style={{ fontFamily: AppFonts.mono500, fontSize: 11, color: '#333333' }}>
-          TOTAL
-        </Text>
-        <Text style={{ fontFamily: AppFonts.mono500, fontSize: 11, color: '#333333' }}>
-          {formatMoney(createMoney(receipt.total * 100, 'CLP'))}
-        </Text>
-      </View>
-    </View>
-  );
-}
-
-/** Papelito girado dentro de un tile de la galería. */
-function GalleryTilePaper({ rotation }: { readonly rotation: number }) {
-  return (
-    <View
-      style={{
-        width: '46%',
-        height: '72%',
-        backgroundColor: '#F7F5EF',
-        transform: [{ rotate: `${rotation}deg` }],
-        shadowColor: '#000000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.25,
-        shadowRadius: 8,
-        elevation: 4,
-        paddingVertical: 6,
-        paddingHorizontal: 5,
-        gap: 3,
-      }}>
-      <View style={{ height: 3, backgroundColor: '#BBBBBB' }} />
-      <View style={{ height: 2, backgroundColor: '#DDDDDD', width: '70%' }} />
-      <View style={{ height: 2, backgroundColor: '#DDDDDD' }} />
-      <View style={{ height: 2, backgroundColor: '#DDDDDD', width: '50%' }} />
-    </View>
-  );
-}
-
-/** Etiqueta de sección de la hoja de origen. */
-function CancelGhost({ onPress, color }: { readonly onPress: () => void; readonly color: string }) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel="Cancelar"
-      onPress={onPress}
-      style={({ pressed }) => [styles.cancelGhost, pressed ? { opacity: 0.7 } : null]}>
-      <Text style={{ fontFamily: AppFonts.sans400, fontSize: 15, color }}>Cancelar</Text>
-    </Pressable>
-  );
+/**
+ * Nombre legible y único para la captura (SPEC 13): la unicidad en disco
+ * la garantiza `FileStorage` con su id; este nombre es el metadato que
+ * ve el usuario en detalles y documentos.
+ */
+function captureFileName(mimeType: string): string {
+  const extension = mimeType === 'image/png' ? 'png' : 'jpg';
+  const now = new Date();
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `recibo-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}.${extension}`;
 }
 
 /**
@@ -217,13 +117,54 @@ function SourceStep({
 }
 
 /**
- * Paso 2: cámara simulada. Pantalla oscura con visor y obturador.
+ * Paso 2: cámara real (SPEC 13). El visor es `expo-camera` consumido a
+ * través del hook adaptador de infraestructura; el encuadre, el
+ * encabezado y el obturador son los del prototipo. El permiso se pide
+ * al entrar; si se deniega, el estado de rechazo ofrece reintentar sin
+ * bloquear nunca el ingreso manual.
  */
-function CameraStep({ receipt, onCancel, onCapture }: {
-  readonly receipt: DemoOcrReceipt;
+function CameraStep({
+  onCancel,
+  onCapture,
+}: {
   readonly onCancel: () => void;
-  readonly onCapture: () => void;
+  readonly onCapture: (image: CapturedReceiptImage) => void;
 }) {
+  const camera = useReceiptCamera();
+  const [viewAttempt, setViewAttempt] = useState(0);
+  const [capturing, setCapturing] = useState(false);
+  const showToast = useAppUiStore((state) => state.showToast);
+
+  const permissionGranted = camera.permission?.granted === true;
+  const waitingForPermission = camera.permission === null || camera.isAskingPermission;
+  const shutterDisabled = !camera.isReady || capturing;
+
+  const handleRetry = () => {
+    if (camera.mountError !== null) {
+      // Permiso concedido pero el visor no arrancó: reintentar es
+      // remontar la sesión de cámara, no volver a pedir el permiso.
+      camera.resetSession();
+      setViewAttempt((attempt) => attempt + 1);
+      return;
+    }
+    void camera.askPermission();
+  };
+
+  const handleShutter = async () => {
+    if (shutterDisabled) {
+      return;
+    }
+    setCapturing(true);
+    try {
+      const image = await camera.takePicture();
+      onCapture(image);
+    } catch {
+      // Captura fallida: el visor sigue abierto para reintentar.
+      setCapturing(false);
+      showToast('No pudimos tomar la foto; inténtalo de nuevo');
+    }
+  };
+
   return (
     <View style={[styles.fullHeight, { backgroundColor: '#111111' }]}>
       <View style={styles.cameraHeader}>
@@ -245,85 +186,75 @@ function CameraStep({ receipt, onCancel, onCapture }: {
       </View>
 
       <View style={styles.viewfinder}>
-        <MockReceipt receipt={receipt} width={170} height={270} />
-        <View
-          style={{
-            position: 'absolute',
-            top: 22,
-            left: 22,
-            right: 22,
-            bottom: 22,
-            borderWidth: 2,
-            borderColor: 'rgba(255, 255, 255, 0.7)',
-            borderRadius: 14,
-          }}
-        />
+        {permissionGranted ? (
+          <>
+            <camera.CameraView
+              key={viewAttempt}
+              ref={camera.cameraRef}
+              style={styles.cameraPreview}
+              facing="back"
+              onCameraReady={camera.handleCameraReady}
+              onMountError={camera.handleMountError}
+            />
+            <View style={styles.viewfinderBorder} />
+          </>
+        ) : waitingForPermission ? (
+          <Text style={styles.cameraPendingText}>Esperando el permiso de cámara…</Text>
+        ) : (
+          <View style={styles.cameraDenied}>
+            <Text style={styles.cameraDeniedTitle}>
+              {camera.mountError !== null ? 'No pudimos abrir la cámara' : 'Sin acceso a la cámara'}
+            </Text>
+            <Text style={styles.cameraDeniedText}>
+              {camera.mountError !== null
+                ? 'Revisa que la cámara del dispositivo funcione y reintenta.'
+                : 'Activa el permiso para fotografiar tus recibos.'}
+            </Text>
+            <AppButton variant="primary" label="Reintentar" onPress={handleRetry} />
+          </View>
+        )}
       </View>
 
-      <View style={styles.shutterRow}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Tomar foto"
-          onPress={onCapture}
-          style={({ pressed }) => [styles.shutter, pressed ? { opacity: 0.8 } : null]}>
-          <View style={styles.shutterInner} />
-        </Pressable>
-      </View>
-    </View>
-  );
-}
-
-/**
- * Paso 3: galería simulada. Nueve tiles; cada uno cicla los tres recibos.
- */
-function GalleryStep({ onCancel, onPick }: {
-  readonly onCancel: () => void;
-  readonly onPick: (index: number) => void;
-}) {
-  const { colors } = useAppTheme();
-
-  return (
-    <View style={[styles.fullHeight, { backgroundColor: colors.background }, styles.galleryPadding]}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <CancelGhost onPress={onCancel} color={colors.primary} />
-        <Text style={{ fontFamily: AppFonts.display600, fontSize: 17, color: colors.text }}>
-          Fotos recientes
-        </Text>
-        <View style={{ width: 60 }} />
-      </View>
-
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
-        {GALLERY_TILE_BACKGROUNDS.map((background, index) => (
+      {permissionGranted ? (
+        <View style={styles.shutterRow}>
           <Pressable
-            key={index}
             accessibilityRole="button"
-            accessibilityLabel={`Foto ${index + 1}`}
-            onPress={() => onPick(index)}
+            accessibilityLabel="Tomar foto"
+            disabled={shutterDisabled}
+            onPress={() => {
+              void handleShutter();
+            }}
             style={({ pressed }) => [
-              styles.galleryTile,
-              { backgroundColor: background },
-              pressed ? { opacity: 0.85 } : null,
+              styles.shutter,
+              shutterDisabled ? { opacity: 0.4 } : null,
+              pressed && !shutterDisabled ? { opacity: 0.8 } : null,
             ]}>
-            <GalleryTilePaper rotation={(index * 7) % 11 - 5} />
+            <View style={styles.shutterInner} />
           </Pressable>
-        ))}
-      </View>
+        </View>
+      ) : null}
     </View>
   );
 }
 
 /**
- * Paso 4: lectura simulada. Escaneo animado durante 1700 ms y salto al
- * formulario con los campos detectados.
+ * Paso 3: lectura real (SPEC 13). La misma pantalla y animación del
+ * prototipo —recibo bajo la línea de escaneo— pero con la imagen real
+ * y el OCR de plataforma. La pantalla se mantiene hasta que la lectura
+ * termina, con el mínimo visual del prototipo para que no parpadee en
+ * lecturas rápidas.
  */
 function ReadingStep({
-  receipt,
-  onComplete,
+  imageUri,
+  onResult,
+  onFailure,
 }: {
-  readonly receipt: DemoOcrReceipt;
-  readonly onComplete: () => void;
+  readonly imageUri: string;
+  readonly onResult: (receiptData: ReceiptData) => void;
+  readonly onFailure: () => void;
 }) {
   const { colors } = useAppTheme();
+  const readReceipt = useReadReceipt();
   const scan = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -334,10 +265,39 @@ function ReadingStep({
       ]),
     );
     animation.start();
-    const timer = setTimeout(onComplete, READING_DURATION_MS);
+
+    let active = true;
+    const startedAt = Date.now();
+
+    const holdMinimumVisual = async () => {
+      const remaining = READING_DURATION_MS - (Date.now() - startedAt);
+      if (remaining > 0) {
+        await new Promise((resolve) => setTimeout(resolve, remaining));
+      }
+    };
+
+    const run = async () => {
+      try {
+        const result = await readReceipt.mutateAsync(imageUri);
+        await holdMinimumVisual();
+        if (!active) {
+          return;
+        }
+        onResult(result.receiptData);
+      } catch {
+        // `ReceiptReadingError` (u otro fallo): nunca bloquea el manual.
+        await holdMinimumVisual();
+        if (!active) {
+          return;
+        }
+        onFailure();
+      }
+    };
+    void run();
+
     return () => {
+      active = false;
       animation.stop();
-      clearTimeout(timer);
     };
     // La lectura se dispara una sola vez por paso.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -351,7 +311,7 @@ function ReadingStep({
   return (
     <View style={[styles.fullHeight, { backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', gap: 26, padding: 40 }]}>
       <View>
-        <MockReceipt receipt={receipt} width={180} height={280} />
+        <Image source={{ uri: imageUri }} style={styles.readingImage} contentFit="contain" />
         <Animated.View
           style={{
             position: 'absolute',
@@ -483,7 +443,12 @@ function FormStep({ categories }: { readonly categories: readonly Category[] }) 
 
   const fields = form.fields;
   const errors = fields.errors as Partial<Record<keyof typeof fields, string>>;
-  const hasDetected = fields.detected.store || fields.detected.date || fields.detected.price;
+  const detectedCount =
+    Number(fields.detected.store) + Number(fields.detected.date) + Number(fields.detected.price);
+  /** Lectura completa: los tres campos del recibo llegaron del OCR. */
+  const hasFullDetection = detectedCount === 3;
+  /** Lectura parcial (SPEC 13): algunos campos llegaron, otros no. */
+  const hasPartialDetection = detectedCount > 0 && detectedCount < 3;
 
   const handleSave = () => {
     const validation = validatePurchaseForm(fields, today);
@@ -503,15 +468,8 @@ function FormStep({ categories }: { readonly categories: readonly Category[] }) 
           settingsQuery.data?.currency ?? 'CLP',
         ),
         warrantyMonths: fields.months,
-        ...(fields.hasReceipt
-          ? {
-              receipt: {
-                fileName: 'recibo-captura.jpg',
-                fileUri: 'demo://captures/recibo-captura.jpg',
-                mimeType: 'image/jpeg',
-                sizeBytes: 204800,
-              },
-            }
+        ...(fields.hasReceipt && form.receiptFile !== null
+          ? { receipt: form.receiptFile }
           : {}),
       },
       {
@@ -554,7 +512,7 @@ function FormStep({ categories }: { readonly categories: readonly Category[] }) 
         <View style={{ width: 60 }} />
       </View>
 
-      {hasDetected ? (
+      {hasFullDetection || hasPartialDetection ? (
         <View
           style={{
             backgroundColor: colors.primarySoft,
@@ -563,7 +521,9 @@ function FormStep({ categories }: { readonly categories: readonly Category[] }) 
             paddingHorizontal: 13,
           }}>
           <Text style={{ fontFamily: AppFonts.sans400, fontSize: 13, color: colors.primary }}>
-            Detectamos tienda, fecha y total en el recibo. Revisa y completa el producto.
+            {hasPartialDetection
+              ? 'No pudimos leer todo el recibo; completa los datos'
+              : 'Detectamos tienda, fecha y total en el recibo. Revisa y completa el producto.'}
           </Text>
         </View>
       ) : null}
@@ -700,18 +660,25 @@ function FormStep({ categories }: { readonly categories: readonly Category[] }) 
 }
 
 /**
- * Pantalla Nueva compra (SPEC 11): origen, cámara simulada, galería
- * simulada, lectura simulada de 1700 ms y formulario (manual o detectado).
- * El estado del paso y del formulario vive en el store efímero; el
- * guardado lo hace `RegisterPurchaseUseCase` en una transacción.
+ * Pantalla Nueva compra (SPEC 11, con cámara, galería y OCR reales de
+ * SPEC 13): origen, cámara `expo-camera` con permisos y estado de
+ * rechazo, selector del sistema con `expo-image-picker`, lectura con
+ * el OCR de plataforma (ML Kit / Tesseract.js) y formulario (manual o
+ * con los campos detectados). El recibo se guarda con `FileStorage` y
+ * acompaña al alta con sus metadatos reales. El estado del paso y del
+ * formulario vive en el store efímero; el guardado lo hace
+ * `RegisterPurchaseUseCase` en una transacción.
  */
 export function NewPurchaseFlow() {
   const form = usePurchaseFormStore();
   const settingsQuery = useSettings();
   const categoriesQuery = useCategories();
   const today = useToday();
-  const [receipt, setReceipt] = useState<DemoOcrReceipt>(DEMO_OCR_RECEIPTS[0]!);
+  const { fileStorage } = useDependencies();
+  const gallery = useReceiptGallery();
+  const showToast = useAppUiStore((state) => state.showToast);
   const defaultMonths = settingsQuery.data?.defaultWarrantyMonths ?? 12;
+  const [readingImageUri, setReadingImageUri] = useState<string | null>(null);
 
   // Entrar a la ruta abre el flujo; salir lo restablece.
   useEffect(() => {
@@ -721,28 +688,106 @@ export function NewPurchaseFlow() {
     };
   }, []);
 
-  const startReading = (picked: DemoOcrReceipt) => {
-    setReceipt(picked);
+  /**
+   * Guarda la imagen capturada o elegida con `FileStorage` (SPEC 13) —
+   * nativo la copia al directorio de documentos, web la guarda en
+   * IndexedDB— y la acompaña al alta con sus metadatos. Si el guardado
+   * falla, el flujo continúa sin recibo: nunca se bloquea el ingreso
+   * (riesgo documentado). La URI de origen queda para el OCR y para la
+   * pantalla de lectura.
+   */
+  const attachReceiptImage = async (image: {
+    readonly sourceUri: string;
+    readonly fileName: string | null;
+    readonly mimeType: string;
+  }) => {
+    try {
+      const stored = await fileStorage.save({
+        sourceUri: image.sourceUri,
+        fileName: image.fileName ?? captureFileName(image.mimeType),
+        mimeType: image.mimeType,
+      });
+      usePurchaseFormStore.getState().setReceiptFile(stored);
+    } catch {
+      showToast('No pudimos guardar el recibo; puedes continuar sin él');
+    }
+    setReadingImageUri(image.sourceUri);
     usePurchaseFormStore.getState().startReading();
   };
 
-  const applyDetected = () => {
-    usePurchaseFormStore.getState().applyDetectedReceipt({
-      storeName: receipt.store[0]! + receipt.store.slice(1).toLowerCase(),
-      purchaseDate: receipt.date,
-      price: String(receipt.total),
+  const handleCapturedImage = async (image: CapturedReceiptImage) => {
+    await attachReceiptImage({
+      sourceUri: image.sourceUri,
+      fileName: captureFileName(image.mimeType),
+      mimeType: image.mimeType,
+    });
+  };
+
+  /**
+   * Galería real (SPEC 13): pide el permiso de fotos si el dispositivo
+   * lo exige, abre el selector del sistema con `expo-image-picker` y
+   * guarda la elección con `FileStorage`. Cancelar el selector no
+   * cambia nada: el usuario vuelve al paso de origen.
+   */
+  const handleGalleryPress = async () => {
+    const allowed = await gallery.ensurePermission();
+    if (!allowed) {
+      showToast('Sin acceso a tus fotos; revisa el permiso para elegir el recibo');
+      return;
+    }
+    let image: PickedReceiptImage | null;
+    try {
+      image = await gallery.pickReceiptImage();
+    } catch {
+      showToast('No pudimos abrir la galería; inténtalo de nuevo');
+      return;
+    }
+    if (image === null) {
+      return;
+    }
+    await attachReceiptImage({
+      sourceUri: image.sourceUri,
+      fileName: image.fileName,
+      mimeType: image.mimeType,
+    });
+  };
+
+  /**
+   * OCR exitoso (SPEC 13): aplica al formulario SOLO los campos que el
+   * parser pudo leer, cada uno con su etiqueta DETECTADO. Los faltantes
+   * quedan vacíos para completar a mano.
+   */
+  const handleReadResult = (receiptData: ReceiptData) => {
+    usePurchaseFormStore.getState().applyReceiptFields({
+      storeName:
+        receiptData.storeName !== undefined
+          ? receiptData.storeName[0]! + receiptData.storeName.slice(1).toLowerCase()
+          : null,
+      purchaseDate: receiptData.purchaseDate ?? null,
+      price:
+        receiptData.total !== undefined
+          ? String(Math.floor(receiptData.total.amountCents / 100))
+          : null,
       defaultMonths,
     });
+  };
+
+  /**
+   * OCR fallido (SPEC 13): el ingreso manual nunca se bloquea. El
+   * recibo guardado sigue acompañando al alta.
+   */
+  const handleReadFailure = () => {
+    showToast('No pudimos leer el recibo; ingresa los datos a mano');
+    usePurchaseFormStore.getState().openManualForm({ today, defaultMonths });
   };
 
   if (form.source) {
     return (
       <SourceStep
-        onCamera={() => {
-          setReceipt(DEMO_OCR_RECEIPTS[0]!);
-          form.goToCamera();
+        onCamera={form.goToCamera}
+        onGallery={() => {
+          void handleGalleryPress();
         }}
-        onGallery={form.goToGallery}
         onManual={() =>
           form.openManualForm({
             today,
@@ -760,24 +805,22 @@ export function NewPurchaseFlow() {
   if (form.camera) {
     return (
       <CameraStep
-        receipt={DEMO_OCR_RECEIPTS[0]!}
         onCancel={form.goToSource}
-        onCapture={() => startReading(DEMO_OCR_RECEIPTS[0]!)}
-      />
-    );
-  }
-
-  if (form.gallery) {
-    return (
-      <GalleryStep
-        onCancel={form.goToSource}
-        onPick={(index) => startReading(DEMO_OCR_RECEIPTS[index % 3]!)}
+        onCapture={(image) => {
+          void handleCapturedImage(image);
+        }}
       />
     );
   }
 
   if (form.reading) {
-    return <ReadingStep receipt={receipt} onComplete={applyDetected} />;
+    return (
+      <ReadingStep
+        imageUri={readingImageUri!}
+        onResult={handleReadResult}
+        onFailure={handleReadFailure}
+      />
+    );
   }
 
   if (form.form) {
@@ -804,9 +847,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  cancelGhost: {
-    paddingVertical: 8,
-  },
   cameraHeader: {
     paddingTop: 62,
     paddingHorizontal: 20,
@@ -822,6 +862,46 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  cameraPreview: {
+    flex: 1,
+    backgroundColor: '#1A1A18',
+  },
+  viewfinderBorder: {
+    position: 'absolute',
+    top: 22,
+    left: 22,
+    right: 22,
+    bottom: 22,
+    borderWidth: 2,
+    borderColor: 'rgba(255, 255, 255, 0.7)',
+    borderRadius: 14,
+  },
+  cameraPendingText: {
+    fontFamily: AppFonts.mono400,
+    fontSize: 12,
+    color: '#BBBBBB',
+    textAlign: 'center',
+    paddingHorizontal: 24,
+  },
+  cameraDenied: {
+    width: '100%',
+    alignItems: 'center',
+    paddingHorizontal: 26,
+    gap: 14,
+  },
+  cameraDeniedTitle: {
+    fontFamily: AppFonts.display600,
+    fontSize: 18,
+    color: '#FFFFFF',
+    textAlign: 'center',
+  },
+  cameraDeniedText: {
+    fontFamily: AppFonts.sans400,
+    fontSize: 13.5,
+    lineHeight: 19,
+    color: '#BBBBBB',
+    textAlign: 'center',
   },
   viewfinder: {
     flex: 1,
@@ -852,17 +932,17 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: '#FFFFFF',
   },
-  galleryPadding: {
-    paddingTop: 62,
-    paddingHorizontal: 20,
-    paddingBottom: 40,
-    gap: 16,
-  },
-  galleryTile: {
-    width: '32.2%',
-    aspectRatio: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+  readingImage: {
+    width: 180,
+    height: 280,
+    borderRadius: 8,
+    backgroundColor: '#F7F5EF',
+    transform: [{ rotate: '-4deg' }],
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.5,
+    shadowRadius: 30,
+    elevation: 10,
   },
   formChip: {
     borderRadius: 999,

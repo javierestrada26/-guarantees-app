@@ -1,0 +1,20 @@
+[    1424ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[    1473ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[   83649ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[   83664ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[  161824ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[  161838ms] [LOG] Running application "main" with appParams: {rootTag: #root, hydrate: true} @ http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&transform.reactCompiler=true:70862
+[  460602ms] SyntaxError: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\products\presentation\components\new-purchase-flow.tsx: Unexpected token, expected "," (957:1)
+
+  955 |     justifyContent: 'center',
+  956 |   },
+> 957 | });
+      |  ^
+  958 |
+[  460819ms] SyntaxError: C:\Users\Usuario\Documents\Proyectos Personales\Arquitectura Limpia con IA\mis-garantias\src\products\presentation\components\new-purchase-flow.tsx: Unexpected token, expected "," (957:1)
+
+  955 |     justifyContent: 'center',
+  956 |   },
+> 957 | });
+      |  ^
+  958 |

@@ -1,0 +1,50 @@
+- generic [ref=f6e3]:
+  - generic [ref=f6e122]:
+    - generic [ref=f6e123]:
+      - button "Volver" [ref=f6e124] [cursor=pointer]
+      - button "Eliminar compra" [ref=f6e129] [cursor=pointer]:
+        - generic [ref=f6e130]: Eliminar
+    - generic [ref=f6e131]:
+      - generic [ref=f6e132]: Electrodomésticos · Falabella
+      - generic [ref=f6e133]: Hervidor Oster
+      - generic [ref=f6e134]: $34.990 · 18 nov 2026
+    - generic [ref=f6e135]:
+      - generic [ref=f6e136]:
+        - generic [ref=f6e137]:
+          - generic [ref=f6e138]: Vence el
+          - generic [ref=f6e139]: 18 nov 2027
+        - generic [ref=f6e140]: Vigente
+      - generic [ref=f6e142]: HOY
+      - generic [ref=f6e147]: Faltan 346 días de cobertura
+      - generic [ref=f6e150]:
+        - generic [ref=f6e152]:
+          - generic [ref=f6e153]: Garantía de fábrica
+          - generic [ref=f6e154]: 18 nov 2026 → 18 nov 2027
+        - generic [ref=f6e155]: +12 m
+      - button "+ Extender garantía" [ref=f6e156] [cursor=pointer]
+    - generic [ref=f6e158]:
+      - generic [ref=f6e159]: Recibo
+      - generic [ref=f6e161]:
+        - generic [ref=f6e162]:
+          - generic [ref=f6e163]: FALABELLA
+          - generic [ref=f6e168]:
+            - generic [ref=f6e169]: TOTAL
+            - generic [ref=f6e170]: $34.990
+        - generic [ref=f6e171]:
+          - generic [ref=f6e172]: recibo-20261207-222750.jpg
+          - generic [ref=f6e173]: Guardado en el dispositivo
+    - generic [ref=f6e174]:
+      - generic [ref=f6e175]: Avisos antes del vencimiento
+      - generic [ref=f6e176]:
+        - generic [ref=f6e178]:
+          - generic [ref=f6e179]:
+            - generic [ref=f6e180]: 30 días antes
+            - generic [ref=f6e181]: Programado para el 19 oct 2027
+          - switch [ref=f6e182] [cursor=pointer]
+        - generic [ref=f6e187]:
+          - generic [ref=f6e188]:
+            - generic [ref=f6e189]: 7 días antes
+            - generic [ref=f6e190]: Programado para el 11 nov 2027
+          - switch [ref=f6e191] [cursor=pointer]
+    - button "Exportar PDF para reclamo" [ref=f6e194] [cursor=pointer]
+  - generic [ref=f6e196]: Compra guardada · vence el 18 nov 2027

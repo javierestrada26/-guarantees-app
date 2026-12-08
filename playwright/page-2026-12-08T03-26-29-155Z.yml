@@ -1,0 +1,8 @@
+- generic [ref=f5e25]:
+  - generic [ref=f5e26]:
+    - button "Cancelar" [ref=f5e27] [cursor=pointer]
+    - generic [ref=f5e29]: Encuadra el recibo
+  - generic [ref=f5e31]:
+    - generic [ref=f5e32]: Sin acceso a la cámara
+    - generic [ref=f5e33]: Activa el permiso para fotografiar tus recibos.
+    - button "Reintentar" [ref=f5e34] [cursor=pointer]

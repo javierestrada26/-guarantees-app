@@ -1,0 +1,49 @@
+- generic [ref=f6e54]:
+  - generic [ref=f6e55]:
+    - button "Cancelar" [ref=f6e56] [cursor=pointer]
+    - generic [ref=f6e58]: Registrar compra
+  - generic [ref=f6e59]: Detectamos tienda, fecha y total en el recibo. Revisa y completa el producto.
+  - generic [ref=f6e61]:
+    - generic [ref=f6e62]: Producto
+    - textbox "Ej. Hervidor eléctrico" [ref=f6e64]
+  - generic [ref=f6e65]:
+    - generic [ref=f6e66]:
+      - generic [ref=f6e67]: Tienda
+      - generic [ref=f6e68]: DETECTADO
+    - textbox "Ej. Falabella" [ref=f6e69]: Falabella
+  - generic [ref=f6e70]:
+    - generic [ref=f6e71]:
+      - generic [ref=f6e72]: Fecha de compra
+      - generic [ref=f6e73]: DETECTADO
+    - textbox "AAAA-MM-DD" [ref=f6e74]: 2026-11-18
+  - generic [ref=f6e75]:
+    - generic [ref=f6e76]:
+      - generic [ref=f6e77]: Precio
+      - generic [ref=f6e78]: DETECTADO
+    - textbox "0" [ref=f6e79]: "34990"
+  - generic [ref=f6e80]:
+    - generic [ref=f6e81]: Categoría
+    - generic [ref=f6e82]:
+      - button "Tecnología" [ref=f6e83] [cursor=pointer]
+      - button "Hogar" [ref=f6e85] [cursor=pointer]
+      - button "Electrodomésticos" [ref=f6e87] [cursor=pointer]
+      - button "Herramientas" [ref=f6e89] [cursor=pointer]
+      - button "Deportes" [ref=f6e91] [cursor=pointer]
+      - button "Otros" [ref=f6e93] [cursor=pointer]
+  - generic [ref=f6e95]:
+    - generic [ref=f6e96]: Meses de garantía
+    - generic [ref=f6e97]:
+      - button "Menos meses" [ref=f6e98] [cursor=pointer]:
+        - generic [ref=f6e99]: −
+      - generic [ref=f6e100]:
+        - generic [ref=f6e101]: "12"
+        - generic [ref=f6e102]: meses
+      - button "Más meses" [ref=f6e103] [cursor=pointer]:
+        - generic [ref=f6e104]: +
+    - generic [ref=f6e105]:
+      - button "6m" [ref=f6e106] [cursor=pointer]
+      - button "12m" [ref=f6e108] [cursor=pointer]
+      - button "24m" [ref=f6e110] [cursor=pointer]
+      - button "36m" [ref=f6e112] [cursor=pointer]
+    - generic [ref=f6e114]: Cubierta hasta el 18 nov 2027
+  - button "Guardar compra" [ref=f6e115] [cursor=pointer]

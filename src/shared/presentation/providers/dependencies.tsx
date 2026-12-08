@@ -15,22 +15,32 @@ import type { ListStoresUseCase } from '@/stores/application/use-cases/list-stor
 import type { GetSettingsUseCase } from '@/settings/application/use-cases/get-settings.use-case';
 import type { UpdateSettingsUseCase } from '@/settings/application/use-cases/update-settings.use-case';
 import type { CreateAttachmentUseCase } from '@/attachments/application/use-cases/create-attachment.use-case';
+import type { ReadReceiptUseCase } from '@/products/application/use-cases/read-receipt.use-case';
+import type { DeletePurchaseWithFilesUseCase } from '@/products/application/use-cases/delete-purchase-with-files.use-case';
 import type { DeleteProductUseCase } from '@/products/application/use-cases/delete-product.use-case';
 import type { ListPurchaseItemsUseCase } from '@/products/application/use-cases/list-purchase-items.use-case';
 import type { GetPurchaseDetailsUseCase } from '@/products/application/use-cases/get-purchase-details.use-case';
 import type { RegisterPurchaseUseCase } from '@/products/application/use-cases/register-purchase.use-case';
 import type { GetWarrantyDashboardUseCase } from '@/warranties/application/use-cases/get-warranty-dashboard.use-case';
+import type { GenerateClaimDocumentUseCase } from '@/warranties/application/use-cases/generate-claim-document.use-case';
+import type { ClaimDocumentRenderer } from '@/warranties/application/ports/claim-document-renderer';
 import type { ExtendProductWarrantyUseCase } from '@/warranties/application/use-cases/extend-product-warranty.use-case';
 import type { SetReminderEnabledUseCase } from '@/reminders/application/use-cases/set-reminder-enabled.use-case';
 import type { ResetToDemoDataUseCase } from '@/products/application/use-cases/reset-to-demo-data.use-case';
+import type { CreateBackupUseCase } from '@/backups/application/use-cases/create-backup.use-case';
+import type { RestoreBackupUseCase } from '@/backups/application/use-cases/restore-backup.use-case';
 import type { Clock } from '@/shared/domain/services/clock';
+import type { FileStorage } from '@/attachments/domain/services/file-storage';
 
 /**
- * Casos de uso disponibles para los hooks de presentación (SPEC 12).
+ * Casos de uso y servicios de dominio disponibles para los hooks de
+ * presentación (SPEC 12, extendido en SPEC 13).
  *
- * Solo casos de uso: los componentes nunca ven repositorios ni
- * adaptadores de infraestructura. La restauración de datos de ejemplo
- * es ahora un caso de uso real sobre SQLite, no una función del seed.
+ * Los componentes nunca ven repositorios ni adaptadores de
+ * infraestructura: `fileStorage` es el PUERTO de dominio del
+ * almacenamiento de archivos (SPEC 13), inyectado por el composition
+ * root. La restauración de datos de ejemplo es ahora un caso de uso
+ * real sobre SQLite, no una función del seed.
  */
 export interface AppDependencies {
   readonly listCategories: ListCategoriesUseCase;
@@ -38,17 +48,32 @@ export interface AppDependencies {
   readonly getSettings: GetSettingsUseCase;
   readonly updateSettings: UpdateSettingsUseCase;
   readonly createAttachment: CreateAttachmentUseCase;
+  readonly readReceipt: ReadReceiptUseCase;
   readonly deleteProduct: DeleteProductUseCase;
+  /** Borra la compra con sus archivos físicos (SPEC 13). */
+  readonly deletePurchaseWithFiles: DeletePurchaseWithFilesUseCase;
   readonly listPurchaseItems: ListPurchaseItemsUseCase;
   readonly getPurchaseDetails: GetPurchaseDetailsUseCase;
   readonly registerPurchase: RegisterPurchaseUseCase;
   readonly getWarrantyDashboard: GetWarrantyDashboardUseCase;
+  readonly generateClaimDocument: GenerateClaimDocumentUseCase;
   readonly extendProductWarranty: ExtendProductWarrantyUseCase;
   readonly setReminderEnabled: SetReminderEnabledUseCase;
   /** Restaura los datos de ejemplo sobre la base real (SPEC 12). */
   readonly resetToDemoData: ResetToDemoDataUseCase;
+  /** Exporta un respaldo JSON completo (SPEC 13). */
+  readonly createBackup: CreateBackupUseCase;
+  /**
+   * Restaura un respaldo JSON (SPEC 13): reemplaza TODOS los datos
+   * actuales —incluidos los ajustes— tras validar el documento.
+   */
+  readonly restoreBackup: RestoreBackupUseCase;
   /** Reloj inyectado (SPEC 12: fecha del dispositivo): fuente de «hoy». */
   readonly clock: Clock;
+  /** Puerto de almacenamiento de archivos (SPEC 13): guarda los recibos reales. */
+  readonly fileStorage: FileStorage;
+  /** Puerto de entrega del documento de reclamación (SPEC 13). */
+  readonly claimDocumentRenderer: ClaimDocumentRenderer;
 }
 
 /** Proyecta la composición de infraestructura a la forma plana de la UI. */
@@ -61,15 +86,22 @@ function toPresentationDependencies(
     getSettings: composed.useCases.getSettings,
     updateSettings: composed.useCases.updateSettings,
     createAttachment: composed.useCases.createAttachment,
+    readReceipt: composed.useCases.readReceipt,
     deleteProduct: composed.useCases.deleteProduct,
+    deletePurchaseWithFiles: composed.useCases.deletePurchaseWithFiles,
     listPurchaseItems: composed.useCases.listPurchaseItems,
     getPurchaseDetails: composed.useCases.getPurchaseDetails,
     registerPurchase: composed.useCases.registerPurchase,
     getWarrantyDashboard: composed.useCases.getWarrantyDashboard,
+    generateClaimDocument: composed.useCases.generateClaimDocument,
     extendProductWarranty: composed.useCases.extendProductWarranty,
     setReminderEnabled: composed.useCases.setReminderEnabled,
     resetToDemoData: composed.useCases.resetToDemoData,
+    createBackup: composed.useCases.createBackup,
+    restoreBackup: composed.useCases.restoreBackup,
     clock: composed.clock,
+    fileStorage: composed.fileStorage,
+    claimDocumentRenderer: composed.claimDocumentRenderer,
   };
 }
 

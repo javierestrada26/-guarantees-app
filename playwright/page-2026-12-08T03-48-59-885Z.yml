@@ -1,0 +1,47 @@
+- generic [ref=f12e35]:
+  - generic [ref=f12e36]:
+    - button "Cancelar" [ref=f12e37] [cursor=pointer]
+    - generic [ref=f12e39]: Registrar compra
+  - generic [ref=f12e40]: No pudimos leer todo el recibo; completa los datos
+  - generic [ref=f12e42]:
+    - generic [ref=f12e43]: Producto
+    - textbox "Ej. Hervidor eléctrico" [ref=f12e45]: Smart TV pantalla grande
+  - generic [ref=f12e46]:
+    - generic [ref=f12e47]:
+      - generic [ref=f12e48]: Tienda
+      - generic [ref=f12e49]: DETECTADO
+    - textbox "Ej. Falabella" [ref=f12e50]: Paris
+  - generic [ref=f12e51]:
+    - generic [ref=f12e52]:
+      - generic [ref=f12e53]: Fecha de compra
+      - generic [ref=f12e54]: DETECTADO
+    - textbox "AAAA-MM-DD" [ref=f12e55]: 2026-11-12
+  - generic [ref=f12e56]:
+    - generic [ref=f12e57]: Precio
+    - textbox "0" [ref=f12e59]: "429990"
+  - generic [ref=f12e60]:
+    - generic [ref=f12e61]: Categoría
+    - generic [ref=f12e62]:
+      - button "Tecnología" [active] [ref=f12e63] [cursor=pointer]
+      - button "Hogar" [ref=f12e65] [cursor=pointer]
+      - button "Electrodomésticos" [ref=f12e67] [cursor=pointer]
+      - button "Herramientas" [ref=f12e69] [cursor=pointer]
+      - button "Deportes" [ref=f12e71] [cursor=pointer]
+      - button "Otros" [ref=f12e73] [cursor=pointer]
+  - generic [ref=f12e75]:
+    - generic [ref=f12e76]: Meses de garantía
+    - generic [ref=f12e77]:
+      - button "Menos meses" [ref=f12e78] [cursor=pointer]:
+        - generic [ref=f12e79]: −
+      - generic [ref=f12e80]:
+        - generic [ref=f12e81]: "12"
+        - generic [ref=f12e82]: meses
+      - button "Más meses" [ref=f12e83] [cursor=pointer]:
+        - generic [ref=f12e84]: +
+    - generic [ref=f12e85]:
+      - button "6m" [ref=f12e86] [cursor=pointer]
+      - button "12m" [ref=f12e88] [cursor=pointer]
+      - button "24m" [ref=f12e90] [cursor=pointer]
+      - button "36m" [ref=f12e92] [cursor=pointer]
+    - generic [ref=f12e94]: Cubierta hasta el 12 nov 2027
+  - button "Guardar compra" [ref=f12e95] [cursor=pointer]

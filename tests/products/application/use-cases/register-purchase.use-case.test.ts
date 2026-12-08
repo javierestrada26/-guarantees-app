@@ -2,6 +2,7 @@ import {
   FakeAttachmentRepository,
   FakeCategoryRepository,
   FakeDatabase,
+  FakeNotificationScheduler,
   FakeProductRepository,
   FakeReminderRepository,
   FakeSettingsRepository,
@@ -77,10 +78,15 @@ async function createFixture(
   const reminderRepository = new FakeReminderRepository(database);
   const warrantyRepository = new FakeWarrantyRepository(database);
   const attachmentRepository = new FakeAttachmentRepository(database);
+  const productRepository = new FakeProductRepository(database);
+  const storeRepository = new FakeStoreRepository(database);
   const innerSchedule = new ScheduleWarrantyRemindersUseCase({
     warrantyRepository,
     reminderRepository,
+    productRepository,
+    storeRepository,
     settingsRepository,
+    notificationScheduler: new FakeNotificationScheduler(),
     clock: fixedClock(TODAY),
     idGenerator: new SequentialIdGenerator('aviso'),
     transactionManager,
@@ -88,9 +94,9 @@ async function createFixture(
 
   const clock = options.clock ?? { today: jest.fn().mockReturnValue(TODAY) };
   const useCase = new RegisterPurchaseUseCase({
-    productRepository: new FakeProductRepository(database),
+    productRepository,
     categoryRepository: new FakeCategoryRepository(database),
-    storeRepository: new FakeStoreRepository(database),
+    storeRepository,
     warrantyRepository,
     attachmentRepository: options.attachmentFailure
       ? failingAttachmentRepository(attachmentRepository, options.attachmentFailure)

@@ -1,0 +1,84 @@
+- generic [active] [ref=f13e1]:
+  - generic [ref=f13e29]:
+    - generic [ref=f13e30]: Leyendo el recibo…
+    - generic [ref=f13e31]: Extrayendo tienda, fecha y total
+  - button "! Unknown" [ref=f13e33] [cursor=pointer]:
+    - generic [ref=f13e34]: "!"
+    - generic [ref=f13e36]: Unknown
+    - button [ref=f13e37]
+  - generic [ref=f13e44]:
+    - generic [ref=f13e46]:
+      - generic [ref=f13e47]:
+        - generic [ref=f13e48]:
+          - button "Dismiss error" [ref=f13e49] [cursor=pointer]
+          - button "Minimize errors" [ref=f13e52] [cursor=pointer]
+        - generic [ref=f13e56]:
+          - button "Previous error" [disabled] [ref=f13e57]
+          - generic [ref=f13e60]: 1/1
+          - button "Next error" [disabled] [ref=f13e61]
+      - generic [ref=f13e64]:
+        - button "Reload application" [ref=f13e65] [cursor=pointer]
+        - button "Copy error" [ref=f13e68] [cursor=pointer]
+        - generic [ref=f13e74]: Expo 58.0.0
+    - generic [ref=f13e78]:
+      - generic [ref=f13e79]:
+        - generic [ref=f13e80]: Uncaught Error
+        - generic [ref=f13e82]: Unknown
+      - generic [ref=f13e83]:
+        - generic [ref=f13e84]:
+          - banner [ref=f13e85]:
+            - generic [ref=f13e86]: node_modules/expo/build/async-require/fetchThenEvalJs.js (20:20)
+            - button "Copy content" [ref=f13e89] [cursor=pointer]
+          - generic [ref=f13e93]:
+            - generic [ref=f13e94]:
+              - generic [ref=f13e96]: 18 |
+              - generic [ref=f13e97]: if
+              - generic [ref=f13e98]: (status
+              - generic [ref=f13e99]: ===
+              - generic [ref=f13e101]: "200"
+              - generic [ref=f13e102]: ") {"
+            - generic [ref=f13e103]:
+              - generic [ref=f13e105]: 19 |
+              - generic [ref=f13e107]: // eslint-disable-next-line no-eval
+            - generic [ref=f13e108]:
+              - generic [ref=f13e109]: ">"
+              - generic [ref=f13e110]: 20 |
+              - generic [ref=f13e112]: return
+              - generic [ref=f13e113]: eval(body)
+              - generic [ref=f13e114]: ;
+            - generic [ref=f13e115]:
+              - generic [ref=f13e117]: "|"
+              - generic [ref=f13e119]: ^
+            - generic [ref=f13e120]:
+              - generic [ref=f13e122]: 21 |
+              - generic [ref=f13e123]: "}"
+              - generic [ref=f13e124]: else
+              - generic [ref=f13e125]: "{"
+            - generic [ref=f13e126]:
+              - generic [ref=f13e128]: 22 |
+              - generic [ref=f13e130]: // Format Metro errors if possible.
+            - generic [ref=f13e131]:
+              - generic [ref=f13e133]: 23 |
+              - generic [ref=f13e135]: if
+              - generic [ref=f13e136]: (process
+              - generic [ref=f13e137]: .
+              - generic [ref=f13e138]: env
+              - generic [ref=f13e139]: .
+              - generic [ref=f13e140]: NODE_ENV
+              - generic [ref=f13e142]: ===
+              - generic [ref=f13e144]: "'development'"
+              - generic [ref=f13e145]: ") {"
+        - generic [ref=f13e146]:
+          - generic [ref=f13e147]:
+            - generic [ref=f13e148]:
+              - heading "Call Stack" [level=3] [ref=f13e151]
+              - generic [ref=f13e152]: "2"
+            - button "Show all" [ref=f13e153] [cursor=pointer]
+          - generic:
+            - generic:
+              - generic [ref=f13e159] [cursor=pointer]:
+                - code [ref=f13e160]: fetchAsync.then$argument_0
+                - code [ref=f13e161]: node_modules/expo/build/async-require/fetchThenEvalJs.js:20:20
+              - generic [ref=f13e162] [cursor=pointer]:
+                - code [ref=f13e163]: fetchAsync.then$argument_0
+                - code [ref=f13e164]: node_modules/expo/build/async-require/fetchThenEvalJs.js:20:20

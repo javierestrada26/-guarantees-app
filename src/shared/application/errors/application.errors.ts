@@ -49,3 +49,18 @@ export class NotFoundError extends ApplicationError {
  * inválidas garantías existentes.
  */
 export class ConflictError extends ApplicationError {}
+
+/**
+ * Lanzado por la lectura de recibos (SPEC 13) cuando el extractor de
+ * texto falla —permiso denegado, imagen ilegible, motor OCR caído—.
+ * Traduce el error técnico del adaptador para que no cruce a la UI sin
+ * envolver: quien lo recibe nunca bloquea el ingreso manual.
+ */
+export class ReceiptReadingError extends ApplicationError {}
+
+/**
+ * Lanzado por la restauración de respaldos (SPEC 13) cuando el archivo
+ * no es un respaldo válido: vacío, JSON ilegible, versión distinta o
+ * alguna entidad inválida. La UI lo muestra tal cual.
+ */
+export class BackupFileInvalidError extends ApplicationError {}

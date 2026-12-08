@@ -1,0 +1,48 @@
+- generic [ref=f8e13]:
+  - generic [ref=f8e14]:
+    - button "Volver" [ref=f8e15] [cursor=pointer]
+    - button "Eliminar compra" [ref=f8e20] [cursor=pointer]:
+      - generic [ref=f8e21]: Eliminar
+  - generic [ref=f8e22]:
+    - generic [ref=f8e23]: Tecnología · Falabella
+    - generic [ref=f8e24]: Smart TV 55
+    - generic [ref=f8e25]: $34.990 · 18 nov 2026
+  - generic [ref=f8e26]:
+    - generic [ref=f8e27]:
+      - generic [ref=f8e28]:
+        - generic [ref=f8e29]: Vence el
+        - generic [ref=f8e30]: 18 nov 2027
+      - generic [ref=f8e31]: Vigente
+    - generic [ref=f8e33]: HOY
+    - generic [ref=f8e38]: Faltan 346 días de cobertura
+    - generic [ref=f8e41]:
+      - generic [ref=f8e43]:
+        - generic [ref=f8e44]: Garantía de fábrica
+        - generic [ref=f8e45]: 18 nov 2026 → 18 nov 2027
+      - generic [ref=f8e46]: +12 m
+    - button "+ Extender garantía" [ref=f8e47] [cursor=pointer]
+  - generic [ref=f8e49]:
+    - generic [ref=f8e50]: Recibo
+    - generic [ref=f8e52]:
+      - generic [ref=f8e53]:
+        - generic [ref=f8e54]: FALABELLA
+        - generic [ref=f8e59]:
+          - generic [ref=f8e60]: TOTAL
+          - generic [ref=f8e61]: $34.990
+      - generic [ref=f8e62]:
+        - generic [ref=f8e63]: recibo-paris.png
+        - generic [ref=f8e64]: Guardado en el dispositivo
+  - generic [ref=f8e65]:
+    - generic [ref=f8e66]: Avisos antes del vencimiento
+    - generic [ref=f8e67]:
+      - generic [ref=f8e69]:
+        - generic [ref=f8e70]:
+          - generic [ref=f8e71]: 30 días antes
+          - generic [ref=f8e72]: Programado para el 19 oct 2027
+        - switch [ref=f8e73] [cursor=pointer]
+      - generic [ref=f8e78]:
+        - generic [ref=f8e79]:
+          - generic [ref=f8e80]: 7 días antes
+          - generic [ref=f8e81]: Programado para el 11 nov 2027
+        - switch [ref=f8e82] [cursor=pointer]
+  - button "Exportar PDF para reclamo" [ref=f8e85] [cursor=pointer]

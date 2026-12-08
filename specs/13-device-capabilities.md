@@ -1,6 +1,6 @@
 # SPEC 13 — Capacidades reales del dispositivo
 
-> **Status:** Borrador
+> **Status:** Aprobado
 > **Depends on:** SPEC 12
 > **Date:** 2026-12-07
 > **Objective:** Conectar cámara, galería, OCR local, almacenamiento de archivos, notificaciones, PDF y respaldos reales manteniendo la arquitectura limpia y la interfaz ya aprobada.
@@ -480,20 +480,20 @@ Reglas de importación:
 
 ## Risks
 
-| Riesgo | Mitigación |
-| --- | --- |
-| `rn-mlkit-ocr` puede no ser compatible con Expo SDK 58 o RN 0.88 | Validar con `npx.cmd expo-doctor` y development build antes de continuar; el fallback es el formulario manual, nunca un bloqueo. |
-| La calidad del OCR varía por recibo | Parser tolerante, resultado parcial y formulario manual siempre disponible. |
-| El modelo Latin puede no leer recibos con otros alfabetos | Documentado como alcance explícito; el usuario puede ingresar los datos a mano. |
-| `expo-camera` puede comportarse distinto en web | Verificación Playwright y estado de rechazo explícito. |
-| iOS puede mostrar la cámara en orientación diferente | Checklist manual en dispositivo y ajustes de estilo solo en presentación. |
-| Android puede limitar notificaciones exactas | Se usan triggers de calendario no exactos y no se solicita `SCHEDULE_EXACT_ALARM`. |
-| El permiso de notificaciones puede cambiar tras la primera concesión | Se consulta antes de cada operación relevante y se degrada con mensaje explícito. |
-| `expo-print` no ofrece el mismo flujo en web | La alternativa de impresión del navegador se define como comportamiento aceptado. |
-| IndexedDB puede estar bloqueado en navegadores privados | `FileStorage` devuelve error de aplicación y la UI permite continuar sin recibo. |
-| Un respaldo restaurado en otro dispositivo no encuentra los archivos | Los adjuntos se muestran como no disponibles mediante `exists`. |
-| La programación de notificaciones no es observable en segundos | Checklist con dispositivo de prueba y avance de fecha controlado; además hay pruebas unitarias del puerto. |
-| Los efectos externos no tienen rollback | Estrategia de compensación documentada: base primero, archivos y notificaciones después, con resultado explícito. |
+| Riesgo                                                               | Mitigación                                                                                                                       |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `rn-mlkit-ocr` puede no ser compatible con Expo SDK 58 o RN 0.88     | Validar con `npx.cmd expo-doctor` y development build antes de continuar; el fallback es el formulario manual, nunca un bloqueo. |
+| La calidad del OCR varía por recibo                                  | Parser tolerante, resultado parcial y formulario manual siempre disponible.                                                      |
+| El modelo Latin puede no leer recibos con otros alfabetos            | Documentado como alcance explícito; el usuario puede ingresar los datos a mano.                                                  |
+| `expo-camera` puede comportarse distinto en web                      | Verificación Playwright y estado de rechazo explícito.                                                                           |
+| iOS puede mostrar la cámara en orientación diferente                 | Checklist manual en dispositivo y ajustes de estilo solo en presentación.                                                        |
+| Android puede limitar notificaciones exactas                         | Se usan triggers de calendario no exactos y no se solicita `SCHEDULE_EXACT_ALARM`.                                               |
+| El permiso de notificaciones puede cambiar tras la primera concesión | Se consulta antes de cada operación relevante y se degrada con mensaje explícito.                                                |
+| `expo-print` no ofrece el mismo flujo en web                         | La alternativa de impresión del navegador se define como comportamiento aceptado.                                                |
+| IndexedDB puede estar bloqueado en navegadores privados              | `FileStorage` devuelve error de aplicación y la UI permite continuar sin recibo.                                                 |
+| Un respaldo restaurado en otro dispositivo no encuentra los archivos | Los adjuntos se muestran como no disponibles mediante `exists`.                                                                  |
+| La programación de notificaciones no es observable en segundos       | Checklist con dispositivo de prueba y avance de fecha controlado; además hay pruebas unitarias del puerto.                       |
+| Los efectos externos no tienen rollback                              | Estrategia de compensación documentada: base primero, archivos y notificaciones después, con resultado explícito.                |
 
 ---
 

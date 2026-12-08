@@ -10,6 +10,7 @@ import { getWarrantyStatus } from '@/warranties/domain/entities/warranty.entity'
 import { WarrantyStatusLabels } from '@/shared/presentation/constants/theme';
 import type { PurchaseDetails } from '@/products/application/use-cases/get-purchase-details.use-case';
 import { useAppUiStore } from '@/shared/presentation/stores/app-ui.store';
+import { useExportClaimDocument } from '@/claims/presentation/hooks/use-export-claim-document';
 
 /** Fila etiqueta/valor del documento, en Geist Mono 10.5. */
 function PaperRow({ label, value }: { readonly label: string; readonly value: string }) {
@@ -47,9 +48,11 @@ function AnnexThumbnail() {
 }
 
 /**
- * Hoja del documento de reclamo (SPEC 11): vista previa en papel blanco de
- * la «Solicitud de garantía» y el botón Compartir PDF (simulado: no se
- * escribe ningún archivo real, solo se confirma con un toast).
+ * Hoja del documento de reclamo (SPEC 11, entrega real en SPEC 13):
+ * vista previa en papel blanco de la «Solicitud de garantía» y el botón
+ * Compartir PDF, que genera el documento con `GenerateClaimDocumentUseCase`
+ * y lo entrega con el puerto de plataforma —share sheet de PDF en nativo,
+ * impresión del navegador en web. Sin simulaciones.
  */
 export function ClaimDocumentSheet({ details }: { readonly details: PurchaseDetails }) {
   const { colors } = useAppTheme();
@@ -57,6 +60,7 @@ export function ClaimDocumentSheet({ details }: { readonly details: PurchaseDeta
   const closeSheet = useAppUiStore((state) => state.closeSheet);
   const showToast = useAppUiStore((state) => state.showToast);
   const today = useToday();
+  const exportDocument = useExportClaimDocument();
 
   const lastWarranty = details.warranties[details.warranties.length - 1];
   const coverage = details.warranties.map((warranty) => `${warranty.durationMonths}m`).join(' + ');
@@ -66,8 +70,15 @@ export function ClaimDocumentSheet({ details }: { readonly details: PurchaseDeta
       : '';
 
   const handleShare = () => {
-    closeSheet();
-    showToast(`garantia-${details.product.id}.pdf listo para compartir`);
+    exportDocument.mutate(details.product.id, {
+      onSuccess: (document) => {
+        closeSheet();
+        showToast(`${document.fileName} listo`);
+      },
+      onError: (error) => {
+        showToast(error instanceof Error ? error.message : 'No se pudo generar el documento');
+      },
+    });
   };
 
   return (
@@ -155,6 +166,7 @@ export function ClaimDocumentSheet({ details }: { readonly details: PurchaseDeta
         variant="primary"
         label="Compartir PDF"
         onPress={handleShare}
+        disabled={exportDocument.isPending}
         style={{ height: 52 }}
       />
     </AppSheet>

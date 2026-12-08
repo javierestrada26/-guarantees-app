@@ -11,6 +11,8 @@ import { AppFonts } from '@/shared/presentation/constants/theme';
 import { formatMoney } from '@/shared/presentation/utils/format';
 import { useAppTheme } from '@/shared/presentation/providers/app-theme-provider';
 import { useResetDemoData } from '@/shared/presentation/hooks/use-reset-demo-data';
+import { useCreateBackup } from '@/backups/presentation/hooks/use-create-backup';
+import { useRestoreBackup } from '@/backups/presentation/hooks/use-restore-backup';
 import { useSettings } from '@/settings/presentation/hooks/use-settings';
 import { useUpdateSettings } from '@/settings/presentation/hooks/use-update-settings';
 import { useWarrantyDashboard } from '@/warranties/presentation/hooks/use-warranty-dashboard';
@@ -144,8 +146,11 @@ export function SettingsScreen() {
   const updateSettings = useUpdateSettings();
   const resetDemoData = useResetDemoData();
   const dashboardQuery = useWarrantyDashboard();
+  const createBackup = useCreateBackup();
+  const restoreBackup = useRestoreBackup();
   const showToast = useAppUiStore((state) => state.showToast);
   const [confirmingRestore, setConfirmingRestore] = useState(false);
+  const [confirmingBackupRestore, setConfirmingBackupRestore] = useState(false);
 
   const settings: Settings | undefined = settingsQuery.data;
   const total = dashboardQuery.data?.totalCount ?? 0;
@@ -173,6 +178,51 @@ export function SettingsScreen() {
     setConfirmingRestore(false);
     await resetDemoData();
     showToast('Datos de ejemplo restaurados');
+  };
+
+  /**
+   * Exporta el respaldo real (SPEC 13): comparte/descarga el JSON con
+   * todas las compras y ajustes. Un fallo de plataforma muestra su
+   * mensaje sin inventar un export que no ocurrió.
+   */
+  const handleCreateBackup = () => {
+    if (createBackup.isPending) {
+      return; // Ya hay una exportación en curso (p. ej. share sheet abierta).
+    }
+    createBackup.mutate(undefined, {
+      onSuccess: (result) => {
+        showToast(`Respaldo exportado · ${result.purchasesCount} compras`);
+      },
+      onError: (error) => {
+        showToast(error instanceof Error ? error.message : 'No se pudo exportar el respaldo');
+      },
+    });
+  };
+
+  /**
+   * Restaura el respaldo real (SPEC 13) tras la confirmación: abre el
+   * selector de archivos, valida el documento y reemplaza todos los
+   * datos. Cancelar el selector no toca nada (sin toast engañoso) y un
+   * archivo inválido muestra `Archivo JSON no válido` tal cual.
+   */
+  const handleRestoreBackup = () => {
+    if (restoreBackup.isPending) {
+      return; // El selector de archivos ya está abierto.
+    }
+    setConfirmingBackupRestore(false);
+    restoreBackup.mutate(undefined, {
+      onSuccess: (result) => {
+        if (!result.restored) {
+          return; // Canceló la selección: nada cambió, nada que anunciar.
+        }
+        showToast(`Respaldo importado · ${result.purchasesCount} compras`);
+      },
+      onError: (error) => {
+        // `BackupFileInvalidError` llega con el mensaje canónico
+        // «Archivo JSON no válido»; el resto muestra su causa real.
+        showToast(error instanceof Error ? error.message : 'No se pudo restaurar el respaldo');
+      },
+    });
   };
 
   return (
@@ -245,12 +295,12 @@ export function SettingsScreen() {
             <DataRow
               label="Crear respaldo"
               detail={`${total} compras`}
-              onPress={() => showToast(`Respaldo exportado · ${total} compras`)}
+              onPress={handleCreateBackup}
             />
             <View style={{ height: 1, backgroundColor: colors.borderFaint }} />
             <DataRow
               label="Restaurar respaldo…"
-              onPress={() => showToast(`Respaldo importado · ${total} compras`)}
+              onPress={() => setConfirmingBackupRestore(true)}
             />
             <View style={{ height: 1, backgroundColor: colors.borderFaint }} />
             <DataRow
@@ -260,6 +310,21 @@ export function SettingsScreen() {
             />
           </AppCard>
         </View>
+
+        {/* Confirmación de restauración de respaldo (SPEC 13): restaurar
+            reemplaza TODOS los datos, incluidos categorías, tiendas y
+            ajustes. Confirmar abre el selector de archivos; cancelar no
+            modifica nada. */}
+        <ConfirmSheet
+          visible={confirmingBackupRestore}
+          title="Restaurar respaldo"
+          description="Se reemplazan todos tus datos actuales —compras, categorías, tiendas, avisos y ajustes— por los del archivo de respaldo que elijas. Esta acción no se puede deshacer."
+          confirmLabel="Elegir archivo"
+          onConfirm={() => {
+            handleRestoreBackup();
+          }}
+          onCancel={() => setConfirmingBackupRestore(false)}
+        />
 
         {/* Confirmación de restauración (SPEC 12): cancelar no modifica datos. */}
         <ConfirmSheet

@@ -5,6 +5,10 @@ import {
 import type { ReminderRepository } from '../../../../src/reminders/domain/repositories/reminder.repository';
 import type { Warranty } from '../../../../src/warranties/domain/entities/warranty.entity';
 import type { WarrantyRepository } from '../../../../src/warranties/domain/repositories/warranty.repository';
+import type { Product } from '../../../../src/products/domain/entities/product.entity';
+import type { ProductRepository } from '../../../../src/products/domain/repositories/product.repository';
+import type { Store } from '../../../../src/stores/domain/entities/store.entity';
+import type { StoreRepository } from '../../../../src/stores/domain/repositories/store.repository';
 import type { Settings } from '../../../../src/settings/domain/entities/settings.entity';
 import type { SettingsRepository } from '../../../../src/settings/domain/repositories/settings.repository';
 import type { Clock } from '../../../../src/shared/domain/services/clock';
@@ -12,6 +16,7 @@ import type { IdGenerator } from '../../../../src/shared/domain/services/id-gene
 import type { TransactionManager } from '../../../../src/shared/application/ports/transaction-manager';
 import { NotFoundError } from '../../../../src/shared/application/errors/application.errors';
 import { ScheduleWarrantyRemindersUseCase } from '../../../../src/reminders/application/use-cases/schedule-warranty-reminders.use-case';
+import { FakeNotificationScheduler } from '../../../helpers/fake-persistence';
 
 /** Fecha que devuelve el doble de `Clock`. */
 const TODAY = '2026-12-06';
@@ -35,6 +40,25 @@ function existingWarranty(): Warranty {
     createdAt: '2026-11-20',
     updatedAt: '2026-11-20',
   };
+}
+
+/** Producto de la garantía, para el contexto de la notificación. */
+function existingProduct(): Product {
+  return {
+    id: 'product-taladro',
+    name: 'Taladro percutor',
+    brand: 'Bosch',
+    categoryId: 'category-demo-herramientas',
+    storeId: 'store-ferreteria-central',
+    purchaseDate: '2026-11-20',
+    createdAt: '2026-11-20',
+    updatedAt: '2026-11-20',
+  };
+}
+
+/** Tienda del producto, para el contexto de la notificación. */
+function existingStore(): Store {
+  return { id: 'store-ferreteria-central', name: 'Ferretería Central', createdAt: '2026-11-01' };
 }
 
 /** Configuración con los offsets indicados. */
@@ -87,6 +111,9 @@ interface ScenarioData {
   readonly warranty: Warranty | null;
   readonly settings: Settings;
   readonly existingReminders: readonly Reminder[];
+  /** Producto y tienda que responden los repositorios (fase de aviso). */
+  readonly product?: Product | null;
+  readonly store?: Store | null;
   /** Etiqueta de la operación que debe fallar (propaga el error). */
   readonly failAt?: string;
   /** `false`: el doble de `TransactionManager` no ejecuta el callback. */
@@ -94,10 +121,11 @@ interface ScenarioData {
 }
 
 /**
- * Dobles de los seis puertos del caso de uso. Las operaciones de
- * repositorio registran su etiqueta en `order` para verificar que todo
- * ocurre dentro de la transacción y en la secuencia correcta; `failAt`
- * hace fallar una operación concreta para probar la propagación.
+ * Dobles de los puertos del caso de uso. Las operaciones de repositorio
+ * registran su etiqueta en `order` para verificar que la base ocurre
+ * dentro de la transacción y en la secuencia correcta; `failAt` hace
+ * fallar una operación concreta para probar la propagación. El doble de
+ * `NotificationScheduler` (`scheduler`) controla permisos y fallos.
  */
 function createScenario(data: ScenarioData): {
   order: string[];
@@ -105,6 +133,7 @@ function createScenario(data: ScenarioData): {
   today: jest.Mock;
   generate: jest.Mock;
   save: jest.Mock;
+  scheduler: FakeNotificationScheduler;
   useCase: ScheduleWarrantyRemindersUseCase;
 } {
   const order: string[] = [];
@@ -117,11 +146,19 @@ function createScenario(data: ScenarioData): {
 
   const runInTransaction = jest.fn(
     async (
-      operation: () => Promise<readonly Reminder[]>,
-    ): Promise<readonly Reminder[]> => {
+      operation: () => Promise<{
+        readonly created: readonly Reminder[];
+        readonly warranty: Warranty | null;
+        readonly today: string;
+      }>,
+    ): Promise<{
+      readonly created: readonly Reminder[];
+      readonly warranty: Warranty | null;
+      readonly today: string;
+    }> => {
       order.push('transaction.runInTransaction');
       if (data.invokeOperation === false) {
-        return [];
+        return { created: [], warranty: null, today: '' };
       }
       return operation();
     },
@@ -175,6 +212,22 @@ function createScenario(data: ScenarioData): {
     delete: jest.fn(),
   };
 
+  const productRepository: ProductRepository = {
+    findById: jest.fn(async (): Promise<Product | null> => data.product ?? null),
+    findAll: jest.fn(),
+    findByCategoryId: jest.fn(),
+    findByStoreId: jest.fn(),
+    save: jest.fn(),
+    delete: jest.fn(),
+  };
+
+  const storeRepository: StoreRepository = {
+    findById: jest.fn(async (): Promise<Store | null> => data.store ?? null),
+    findAll: jest.fn(),
+    save: jest.fn(),
+    delete: jest.fn(),
+  };
+
   const today = jest.fn().mockReturnValue(TODAY);
   const clock: Clock = { today };
 
@@ -182,16 +235,21 @@ function createScenario(data: ScenarioData): {
   const generate = jest.fn((): string => `reminder-nuevo-${++generatedCount}`);
   const idGenerator: IdGenerator = { generate };
 
+  const scheduler = new FakeNotificationScheduler();
+
   const useCase = new ScheduleWarrantyRemindersUseCase({
     warrantyRepository,
     reminderRepository,
+    productRepository,
+    storeRepository,
     settingsRepository,
+    notificationScheduler: scheduler,
     clock,
     idGenerator,
     transactionManager,
   });
 
-  return { order, runInTransaction, today, generate, save, useCase };
+  return { order, runInTransaction, today, generate, save, scheduler, useCase };
 }
 
 describe('ScheduleWarrantyRemindersUseCase', () => {
@@ -216,10 +274,16 @@ describe('ScheduleWarrantyRemindersUseCase', () => {
     expect(scenario.save).toHaveBeenNthCalledWith(1, first);
     expect(scenario.save).toHaveBeenNthCalledWith(2, second);
 
-    expect(created).toEqual([first, second]);
-    // notificationId queda sin asignar.
-    expect(created[0].notificationId).toBeUndefined();
-    expect(created[1].notificationId).toBeUndefined();
+    expect(created.map((result) => result.reminder)).toEqual([first, second]);
+    // Sin permiso (doble por defecto): sin notificationId y el
+    // resultado lo dice explícitamente.
+    expect(created.map((result) => result.notificationScheduled)).toEqual([
+      false,
+      false,
+    ]);
+    expect(created[0]!.reminder.notificationId).toBeUndefined();
+    expect(created[1]!.reminder.notificationId).toBeUndefined();
+    expect(scenario.scheduler.scheduledInputs).toEqual([]);
 
     expect(scenario.order).toEqual([
       'transaction.runInTransaction',
@@ -229,6 +293,115 @@ describe('ScheduleWarrantyRemindersUseCase', () => {
       'reminder.save:reminder-nuevo-1',
       'reminder.save:reminder-nuevo-2',
     ]);
+  });
+
+  test('un recordatorio futuro con permiso concedido recibe notificationId y se persiste', async () => {
+    const scenario = createScenario({
+      warranty: existingWarranty(),
+      settings: settings([7, 30]),
+      existingReminders: [],
+      product: existingProduct(),
+      store: existingStore(),
+    });
+    scenario.scheduler.permissionGranted = true;
+
+    const created = await scenario.useCase.execute(WARRANTY_ID);
+
+    expect(created.map((result) => result.notificationScheduled)).toEqual([
+      true,
+      true,
+    ]);
+    // El id opaco del sistema queda persistido en cada recordatorio.
+    expect(created[0]!.reminder.notificationId).toBe('notification-1');
+    expect(created[1]!.reminder.notificationId).toBe('notification-2');
+    // El save de la base ocurre dos veces por recordatorio: creación
+    // (transaccional) y persistencia del notificationId (después).
+    expect(scenario.save).toHaveBeenCalledTimes(4);
+    expect(scenario.save).toHaveBeenNthCalledWith(
+      3,
+      { ...expectedReminder('reminder-nuevo-1', 7), notificationId: 'notification-1' },
+    );
+    expect(scenario.save).toHaveBeenNthCalledWith(
+      4,
+      { ...expectedReminder('reminder-nuevo-2', 30), notificationId: 'notification-2' },
+    );
+    // La entrada del aviso lleva producto, tienda y fin de garantía.
+    expect(scenario.scheduler.scheduledInputs).toEqual([
+      {
+        fireAt: '2027-11-13',
+        productName: 'Taladro percutor',
+        storeName: 'Ferretería Central',
+        warrantyEndDate: WARRANTY_END_DATE,
+      },
+      {
+        fireAt: '2027-10-21',
+        productName: 'Taladro percutor',
+        storeName: 'Ferretería Central',
+        warrantyEndDate: WARRANTY_END_DATE,
+      },
+    ]);
+  });
+
+  test('un permiso denegado guarda el recordatorio y nunca llama a schedule', async () => {
+    const scenario = createScenario({
+      warranty: existingWarranty(),
+      settings: settings([7, 30]),
+      existingReminders: [],
+      product: existingProduct(),
+      store: existingStore(),
+    });
+    scenario.scheduler.permissionGranted = false;
+
+    const created = await scenario.useCase.execute(WARRANTY_ID);
+
+    expect(created.map((result) => result.notificationScheduled)).toEqual([
+      false,
+      false,
+    ]);
+    expect(created[0]!.reminder.notificationId).toBeUndefined();
+    expect(scenario.scheduler.scheduledInputs).toEqual([]);
+    // Solo los saves transaccionales: nada se reescribe tras el commit.
+    expect(scenario.save).toHaveBeenCalledTimes(2);
+  });
+
+  test('una programación fallida guarda el recordatorio sin notificationId y no lanza', async () => {
+    const scenario = createScenario({
+      warranty: existingWarranty(),
+      settings: settings([7, 30]),
+      existingReminders: [],
+      product: existingProduct(),
+      store: existingStore(),
+    });
+    scenario.scheduler.permissionGranted = true;
+    scenario.scheduler.failScheduling = true;
+
+    const created = await scenario.useCase.execute(WARRANTY_ID);
+
+    // El error técnico no cruza a la UI: resultado explícito.
+    expect(created.map((result) => result.notificationScheduled)).toEqual([
+      false,
+      false,
+    ]);
+    expect(created[0]!.reminder.notificationId).toBeUndefined();
+    expect(scenario.save).toHaveBeenCalledTimes(2);
+  });
+
+  test('una fecha pasada nunca se programa aunque el permiso esté concedido', async () => {
+    const scenario = createScenario({
+      warranty: existingWarranty(),
+      settings: settings([7, 349, 30]),
+      existingReminders: [],
+      product: existingProduct(),
+      store: existingStore(),
+    });
+    scenario.scheduler.permissionGranted = true;
+
+    const created = await scenario.useCase.execute(WARRANTY_ID);
+
+    // El plan excluye los offsets con fireAt <= hoy (349 y 350 no
+    // generan recordatorio); los futuros sí se programan.
+    expect(created.map((result) => result.reminder.offsetDays)).toEqual([7, 30]);
+    expect(scenario.scheduler.scheduledInputs).toHaveLength(2);
   });
 
   test('no ejecuta ninguna lectura ni escritura fuera del callback transaccional', async () => {
@@ -247,6 +420,8 @@ describe('ScheduleWarrantyRemindersUseCase', () => {
     expect(scenario.today).not.toHaveBeenCalled();
     expect(scenario.generate).not.toHaveBeenCalled();
     expect(scenario.save).not.toHaveBeenCalled();
+    // Sin plan no hay fase de notificaciones: ni permiso se consulta.
+    expect(scenario.scheduler.scheduledInputs).toEqual([]);
   });
 
   test('lanza NotFoundError y no consulta configuración ni recordatorios cuando la garantía no existe', async () => {
@@ -313,7 +488,9 @@ describe('ScheduleWarrantyRemindersUseCase', () => {
     expect(scenario.save).toHaveBeenCalledWith(
       expectedReminder('reminder-nuevo-1', 120),
     );
-    expect(created).toEqual([expectedReminder('reminder-nuevo-1', 120)]);
+    expect(created.map((result) => result.reminder)).toEqual([
+      expectedReminder('reminder-nuevo-1', 120),
+    ]);
     expect(scenario.order).toEqual([
       'transaction.runInTransaction',
       `warranty.findById:${WARRANTY_ID}`,
@@ -332,7 +509,7 @@ describe('ScheduleWarrantyRemindersUseCase', () => {
 
     const created = await scenario.useCase.execute(WARRANTY_ID);
 
-    expect(created.map((reminder) => reminder.offsetDays)).toEqual([
+    expect(created.map((result) => result.reminder.offsetDays)).toEqual([
       30, 7, 30,
     ]);
     expect(scenario.generate).toHaveBeenCalledTimes(3);
@@ -360,7 +537,7 @@ describe('ScheduleWarrantyRemindersUseCase', () => {
 
     const created = await scenario.useCase.execute(WARRANTY_ID);
 
-    expect(created.map((reminder) => reminder.offsetDays)).toEqual([7, 30]);
+    expect(created.map((result) => result.reminder.offsetDays)).toEqual([7, 30]);
     expect(scenario.generate).toHaveBeenCalledTimes(2);
     expect(scenario.save).toHaveBeenCalledTimes(2);
   });

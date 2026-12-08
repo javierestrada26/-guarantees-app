@@ -1,0 +1,49 @@
+- generic [ref=f7e26]:
+  - generic [ref=f7e27]:
+    - button "Cancelar" [ref=f7e28] [cursor=pointer]
+    - generic [ref=f7e30]: Registrar compra
+  - generic [ref=f7e31]: Detectamos tienda, fecha y total en el recibo. Revisa y completa el producto.
+  - generic [ref=f7e33]:
+    - generic [ref=f7e34]: Producto
+    - textbox "Ej. Hervidor eléctrico" [ref=f7e36]: Smart TV 55
+  - generic [ref=f7e37]:
+    - generic [ref=f7e38]:
+      - generic [ref=f7e39]: Tienda
+      - generic [ref=f7e40]: DETECTADO
+    - textbox "Ej. Falabella" [ref=f7e41]: Falabella
+  - generic [ref=f7e42]:
+    - generic [ref=f7e43]:
+      - generic [ref=f7e44]: Fecha de compra
+      - generic [ref=f7e45]: DETECTADO
+    - textbox "AAAA-MM-DD" [ref=f7e46]: 2026-11-18
+  - generic [ref=f7e47]:
+    - generic [ref=f7e48]:
+      - generic [ref=f7e49]: Precio
+      - generic [ref=f7e50]: DETECTADO
+    - textbox "0" [ref=f7e51]: "34990"
+  - generic [ref=f7e52]:
+    - generic [ref=f7e53]: Categoría
+    - generic [ref=f7e54]:
+      - button "Tecnología" [active] [ref=f7e55] [cursor=pointer]
+      - button "Hogar" [ref=f7e57] [cursor=pointer]
+      - button "Electrodomésticos" [ref=f7e59] [cursor=pointer]
+      - button "Herramientas" [ref=f7e61] [cursor=pointer]
+      - button "Deportes" [ref=f7e63] [cursor=pointer]
+      - button "Otros" [ref=f7e65] [cursor=pointer]
+  - generic [ref=f7e67]:
+    - generic [ref=f7e68]: Meses de garantía
+    - generic [ref=f7e69]:
+      - button "Menos meses" [ref=f7e70] [cursor=pointer]:
+        - generic [ref=f7e71]: −
+      - generic [ref=f7e72]:
+        - generic [ref=f7e73]: "12"
+        - generic [ref=f7e74]: meses
+      - button "Más meses" [ref=f7e75] [cursor=pointer]:
+        - generic [ref=f7e76]: +
+    - generic [ref=f7e77]:
+      - button "6m" [ref=f7e78] [cursor=pointer]
+      - button "12m" [ref=f7e80] [cursor=pointer]
+      - button "24m" [ref=f7e82] [cursor=pointer]
+      - button "36m" [ref=f7e84] [cursor=pointer]
+    - generic [ref=f7e86]: Cubierta hasta el 18 nov 2027
+  - button "Guardar compra" [ref=f7e87] [cursor=pointer]

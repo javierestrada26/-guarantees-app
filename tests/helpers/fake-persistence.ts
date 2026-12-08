@@ -16,6 +16,15 @@ import type { WarrantyRepository } from '../../src/warranties/domain/repositorie
 import type { ReminderRepository } from '../../src/reminders/domain/repositories/reminder.repository';
 import type { ClaimRepository } from '../../src/claims/domain/repositories/claim.repository';
 import type { AttachmentRepository } from '../../src/attachments/domain/repositories/attachment.repository';
+import type {
+  FileStorage,
+  SaveFileInput,
+  StoredFile,
+} from '../../src/attachments/domain/services/file-storage';
+import type {
+  NotificationScheduler,
+  ReminderNotificationInput,
+} from '../../src/reminders/domain/services/notification-scheduler';
 import type { SettingsRepository } from '../../src/settings/domain/repositories/settings.repository';
 import type { TransactionManager } from '../../src/shared/application/ports/transaction-manager';
 
@@ -348,6 +357,45 @@ export class FakeSettingsRepository implements SettingsRepository {
 }
 
 /**
+ * Doble del puerto `NotificationScheduler` (SPEC 13): registra cada
+ * llamada y expone perillas para decidir el permiso y los fallos sin
+ * tocar `expo-notificaciones` ni la plataforma.
+ */
+export class FakeNotificationScheduler implements NotificationScheduler {
+  /** Perilla: ¿el sistema concede el permiso? */
+  public permissionGranted = false;
+  /** Perilla: `schedule` lanza para simular una programación fallida. */
+  public failScheduling = false;
+  /** Perilla: `cancel` lanza para simular una cancelación fallida. */
+  public failCancelling = false;
+  /** Entradas recibidas por `schedule`, en orden. */
+  public readonly scheduledInputs: ReminderNotificationInput[] = [];
+  /** Ids recibidos por `cancel`, en orden. */
+  public readonly cancelledIds: string[] = [];
+  private nextId = 0;
+
+  async requestPermission(): Promise<boolean> {
+    return this.permissionGranted;
+  }
+
+  async schedule(input: ReminderNotificationInput): Promise<string> {
+    if (this.failScheduling) {
+      throw new Error('No se pudo programar la notificación.');
+    }
+    this.scheduledInputs.push(input);
+    this.nextId += 1;
+    return `notification-${this.nextId}`;
+  }
+
+  async cancel(notificationId: string): Promise<void> {
+    this.cancelledIds.push(notificationId);
+    if (this.failCancelling) {
+      throw new Error('No se pudo cancelar la notificación.');
+    }
+  }
+}
+
+/**
  * Doble de `Clock`: fecha fija para pruebas deterministas.
  */
 export function fixedClock(today: string): { today(): string } {
@@ -367,5 +415,45 @@ export class SequentialIdGenerator {
     const id = `${this.prefix}-${this.next}`;
     this.next += 1;
     return id;
+  }
+}
+
+/**
+ * Doble del puerto `FileStorage` (SPEC 13): guarda los archivos en
+ * memoria con URIs `fake-file://` para que las pruebas de casos de uso
+ * verifiquen el contrato sin tocar el sistema de archivos ni
+ * IndexedDB. La persistencia real se valida en dispositivo y con
+ * Playwright, nunca dentro de Jest.
+ */
+export class FakeFileStorage implements FileStorage {
+  private readonly files = new Map<string, StoredFile>();
+
+  /** Perilla: `remove` lanza para simular un borrado fallido (SPEC 13). */
+  public failRemoving = false;
+
+  constructor(private readonly idGenerator: { generate(): string }) {}
+
+  async save(input: SaveFileInput): Promise<StoredFile> {
+    const stored: StoredFile = {
+      fileUri: `fake-file://${this.idGenerator.generate()}`,
+      fileName: input.fileName,
+      mimeType: input.mimeType,
+      sizeBytes: input.sourceUri.length,
+    };
+    this.files.set(stored.fileUri, stored);
+    return { ...stored };
+  }
+
+  async remove(fileUri: string): Promise<void> {
+    // Solo falla sobre archivos que este almacenamiento posee: los URI
+    // de otra plataforma son no-op silencioso, como en los adaptadores.
+    if (this.failRemoving && this.files.has(fileUri)) {
+      throw new Error('No se pudo borrar del almacenamiento.');
+    }
+    this.files.delete(fileUri);
+  }
+
+  async exists(fileUri: string): Promise<boolean> {
+    return this.files.has(fileUri);
   }
 }

@@ -21,6 +21,7 @@ import { SQLiteReminderRepository } from '@/reminders/infrastructure/repositorie
 import { SQLiteClaimRepository } from '@/claims/infrastructure/repositories/sqlite.claim-repository';
 import { SQLiteAttachmentRepository } from '@/attachments/infrastructure/repositories/sqlite.attachment-repository';
 import { createFileStorage } from '@/attachments/infrastructure/file-storage/file-storage';
+import { createReceiptTextExtractor } from '@/products/infrastructure/ocr/receipt-text-extractor';
 import { SQLiteSettingsRepository } from '@/settings/infrastructure/repositories/sqlite.settings-repository';
 
 import { ListCategoriesUseCase } from '@/categories/application/use-cases/list-categories.use-case';
@@ -28,6 +29,7 @@ import { ListStoresUseCase } from '@/stores/application/use-cases/list-stores.us
 import { GetSettingsUseCase } from '@/settings/application/use-cases/get-settings.use-case';
 import { UpdateSettingsUseCase } from '@/settings/application/use-cases/update-settings.use-case';
 import { CreateAttachmentUseCase } from '@/attachments/application/use-cases/create-attachment.use-case';
+import { ReadReceiptUseCase } from '@/products/application/use-cases/read-receipt.use-case';
 import { DeleteProductUseCase } from '@/products/application/use-cases/delete-product.use-case';
 import { ListPurchaseItemsUseCase } from '@/products/application/use-cases/list-purchase-items.use-case';
 import { GetPurchaseDetailsUseCase } from '@/products/application/use-cases/get-purchase-details.use-case';
@@ -66,6 +68,7 @@ export interface AppDependencies {
     readonly getSettings: GetSettingsUseCase;
     readonly updateSettings: UpdateSettingsUseCase;
     readonly createAttachment: CreateAttachmentUseCase;
+    readonly readReceipt: ReadReceiptUseCase;
     readonly deleteProduct: DeleteProductUseCase;
     readonly listPurchaseItems: ListPurchaseItemsUseCase;
     readonly getPurchaseDetails: GetPurchaseDetailsUseCase;
@@ -169,6 +172,10 @@ export async function createAppDependencies(): Promise<AppDependencies> {
         claimRepository,
         clock,
         idGenerator,
+      }),
+      readReceipt: new ReadReceiptUseCase({
+        receiptTextExtractor: createReceiptTextExtractor(),
+        settingsRepository,
       }),
       deleteProduct,
       listPurchaseItems,

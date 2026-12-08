@@ -19,11 +19,15 @@ export interface ManualFormDefaults {
   readonly defaultMonths: number;
 }
 
-/** Valores detectados por el OCR simulado que rellenan el formulario. */
-export interface DetectedReceiptFields {
-  readonly storeName: string;
-  readonly purchaseDate: string;
-  readonly price: string;
+/**
+ * Campos que el OCR real pudo leer de un recibo (SPEC 13). `null` =
+ * no detectado: el campo llega vacío y sin etiqueta DETECTADO, y el
+ * formulario parcial queda listo para completar a mano.
+ */
+export interface ReceiptFieldDetection {
+  readonly storeName: string | null;
+  readonly purchaseDate: string | null;
+  readonly price: string | null;
   readonly defaultMonths: number;
 }
 
@@ -73,7 +77,8 @@ export interface PurchaseFormState extends PurchaseFormStep {
   /** Fija el recibo guardado que acompañará al alta (SPEC 13). */
   setReceiptFile: (file: StoredFile) => void;
   openManualForm: (defaults: ManualFormDefaults) => void;
-  applyDetectedReceipt: (detected: DetectedReceiptFields) => void;
+  /** Aplica al formulario solo los campos que el OCR pudo leer. */
+  applyReceiptFields: (detection: ReceiptFieldDetection) => void;
   setProductName: (value: string) => void;
   setStoreName: (value: string) => void;
   setPurchaseDate: (value: string) => void;
@@ -135,17 +140,22 @@ export const usePurchaseFormStore = create<PurchaseFormState>()((set) => ({
       ...step('form'),
       fields: { ...emptyFields(), purchaseDate: today, months: clampMonths(defaultMonths) },
     }),
-  applyDetectedReceipt: ({ storeName, purchaseDate, price, defaultMonths }) =>
+  applyReceiptFields: ({ storeName, purchaseDate, price, defaultMonths }) =>
     set({
       ...step('form'),
       fields: {
         ...emptyFields(),
-        storeName,
-        purchaseDate,
-        price,
-        months: clampMonths(defaultMonths),
+        // Hubo captura o selección: el recibo guardado acompaña al alta.
         hasReceipt: true,
-        detected: { store: true, date: true, price: true },
+        months: clampMonths(defaultMonths),
+        storeName: storeName ?? '',
+        purchaseDate: purchaseDate ?? '',
+        price: price ?? '',
+        detected: {
+          store: storeName !== null,
+          date: purchaseDate !== null,
+          price: price !== null,
+        },
       },
     }),
   setProductName: (value) =>

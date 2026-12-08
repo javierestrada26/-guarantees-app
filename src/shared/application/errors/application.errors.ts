@@ -57,3 +57,10 @@ export class ConflictError extends ApplicationError {}
  * envolver: quien lo recibe nunca bloquea el ingreso manual.
  */
 export class ReceiptReadingError extends ApplicationError {}
+
+/**
+ * Lanzado por la restauración de respaldos (SPEC 13) cuando el archivo
+ * no es un respaldo válido: vacío, JSON ilegible, versión distinta o
+ * alguna entidad inválida. La UI lo muestra tal cual.
+ */
+export class BackupFileInvalidError extends ApplicationError {}

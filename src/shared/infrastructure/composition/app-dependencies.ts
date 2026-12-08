@@ -23,6 +23,9 @@ import { SQLiteClaimRepository } from '@/claims/infrastructure/repositories/sqli
 import { SQLiteAttachmentRepository } from '@/attachments/infrastructure/repositories/sqlite.attachment-repository';
 import { createFileStorage } from '@/attachments/infrastructure/file-storage/file-storage';
 import { createReceiptTextExtractor } from '@/products/infrastructure/ocr/receipt-text-extractor';
+import { createBackupFileGateway } from '@/backups/infrastructure/file-storage/backup-file-gateway';
+import { CreateBackupUseCase } from '@/backups/application/use-cases/create-backup.use-case';
+import { RestoreBackupUseCase } from '@/backups/application/use-cases/restore-backup.use-case';
 import { SQLiteSettingsRepository } from '@/settings/infrastructure/repositories/sqlite.settings-repository';
 import {
   configureNotifications,
@@ -87,6 +90,8 @@ export interface AppDependencies {
     readonly extendProductWarranty: ExtendProductWarrantyUseCase;
     readonly setReminderEnabled: SetReminderEnabledUseCase;
     readonly resetToDemoData: ResetToDemoDataUseCase;
+    readonly createBackup: CreateBackupUseCase;
+    readonly restoreBackup: RestoreBackupUseCase;
   };
   /** Reloj real: «hoy» es la fecha del dispositivo. */
   readonly clock: Clock;
@@ -148,6 +153,10 @@ export async function createAppDependencies(): Promise<AppDependencies> {
   // Entrega del documento de reclamación (SPEC 13): compartir PDF en
   // nativo, impresión del navegador en web.
   const claimDocumentRenderer = createClaimDocumentRenderer();
+
+  // Archivo de respaldo (SPEC 13): share/descarga en nativo, selector
+  // de archivos del navegador en web.
+  const backupFileGateway = createBackupFileGateway();
 
   const scheduleWarrantyReminders = new ScheduleWarrantyRemindersUseCase({
     warrantyRepository,
@@ -287,6 +296,30 @@ export async function createAppDependencies(): Promise<AppDependencies> {
         transactionManager,
         clock,
         idGenerator,
+      }),
+      createBackup: new CreateBackupUseCase({
+        categoryRepository,
+        storeRepository,
+        productRepository,
+        warrantyRepository,
+        reminderRepository,
+        claimRepository,
+        attachmentRepository,
+        settingsRepository,
+        backupFileGateway,
+        clock,
+      }),
+      restoreBackup: new RestoreBackupUseCase({
+        categoryRepository,
+        storeRepository,
+        productRepository,
+        warrantyRepository,
+        reminderRepository,
+        claimRepository,
+        attachmentRepository,
+        settingsRepository,
+        backupFileGateway,
+        transactionManager,
       }),
     },
     clock,

@@ -1,0 +1,5 @@
+- generic [ref=f4e54]:
+  - generic [ref=f4e55]:
+    - button "Cancelar" [ref=f4e56] [cursor=pointer]
+    - generic [ref=f4e58]: Encuadra el recibo
+  - generic [ref=f4e59]: Esperando el permiso de cámara…

@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 
+import type { StoredFile } from '@/attachments/domain/services/file-storage';
+
 /** Pasos del flujo de nueva compra (SPEC 11): a lo sumo uno activo. */
 export type PurchaseFormStepName = 'source' | 'camera' | 'gallery' | 'reading' | 'form';
 
@@ -57,12 +59,21 @@ export interface PurchaseFormFields {
  */
 export interface PurchaseFormState extends PurchaseFormStep {
   readonly fields: PurchaseFormFields;
+  /**
+   * Recibo guardado con `FileStorage` (SPEC 13): metadatos reales de la
+   * imagen capturada o elegida. `null` mientras no haya captura (o si
+   * el guardado falló: el alta continúa sin recibo, nunca se bloquea).
+   * No es un campo del formulario: acompaña al paso, no al usuario.
+   */
+  readonly receiptFile: StoredFile | null;
   openFlow: () => void;
   closeFlow: () => void;
   goToSource: () => void;
   goToCamera: () => void;
   goToGallery: () => void;
   startReading: () => void;
+  /** Fija el recibo guardado que acompañará al alta (SPEC 13). */
+  setReceiptFile: (file: StoredFile) => void;
   openManualForm: (defaults: ManualFormDefaults) => void;
   applyDetectedReceipt: (detected: DetectedReceiptFields) => void;
   setProductName: (value: string) => void;
@@ -115,12 +126,14 @@ function clampMonths(months: number): number {
 export const usePurchaseFormStore = create<PurchaseFormState>()((set) => ({
   ...NO_STEP,
   fields: emptyFields(),
-  openFlow: () => set({ ...step('source'), fields: emptyFields() }),
-  closeFlow: () => set({ ...NO_STEP, fields: emptyFields() }),
+  receiptFile: null,
+  openFlow: () => set({ ...step('source'), fields: emptyFields(), receiptFile: null }),
+  closeFlow: () => set({ ...NO_STEP, fields: emptyFields(), receiptFile: null }),
   goToSource: () => set(step('source')),
   goToCamera: () => set(step('camera')),
   goToGallery: () => set(step('gallery')),
   startReading: () => set(step('reading')),
+  setReceiptFile: (file) => set({ receiptFile: file }),
   openManualForm: ({ today, defaultMonths }) =>
     set({
       ...step('form'),

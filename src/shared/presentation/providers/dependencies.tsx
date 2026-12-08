@@ -24,13 +24,17 @@ import type { ExtendProductWarrantyUseCase } from '@/warranties/application/use-
 import type { SetReminderEnabledUseCase } from '@/reminders/application/use-cases/set-reminder-enabled.use-case';
 import type { ResetToDemoDataUseCase } from '@/products/application/use-cases/reset-to-demo-data.use-case';
 import type { Clock } from '@/shared/domain/services/clock';
+import type { FileStorage } from '@/attachments/domain/services/file-storage';
 
 /**
- * Casos de uso disponibles para los hooks de presentación (SPEC 12).
+ * Casos de uso y servicios de dominio disponibles para los hooks de
+ * presentación (SPEC 12, extendido en SPEC 13).
  *
- * Solo casos de uso: los componentes nunca ven repositorios ni
- * adaptadores de infraestructura. La restauración de datos de ejemplo
- * es ahora un caso de uso real sobre SQLite, no una función del seed.
+ * Los componentes nunca ven repositorios ni adaptadores de
+ * infraestructura: `fileStorage` es el PUERTO de dominio del
+ * almacenamiento de archivos (SPEC 13), inyectado por el composition
+ * root. La restauración de datos de ejemplo es ahora un caso de uso
+ * real sobre SQLite, no una función del seed.
  */
 export interface AppDependencies {
   readonly listCategories: ListCategoriesUseCase;
@@ -49,6 +53,8 @@ export interface AppDependencies {
   readonly resetToDemoData: ResetToDemoDataUseCase;
   /** Reloj inyectado (SPEC 12: fecha del dispositivo): fuente de «hoy». */
   readonly clock: Clock;
+  /** Puerto de almacenamiento de archivos (SPEC 13): guarda los recibos reales. */
+  readonly fileStorage: FileStorage;
 }
 
 /** Proyecta la composición de infraestructura a la forma plana de la UI. */
@@ -70,6 +76,7 @@ function toPresentationDependencies(
     setReminderEnabled: composed.useCases.setReminderEnabled,
     resetToDemoData: composed.useCases.resetToDemoData,
     clock: composed.clock,
+    fileStorage: composed.fileStorage,
   };
 }
 

@@ -1,0 +1,19 @@
+- generic [ref=f4e11]:
+  - generic [ref=f4e16]:
+    - generic [ref=f4e17]:
+      - generic [ref=f4e18]: 7 dic 2026
+      - generic [ref=f4e19]: Tus garantías
+    - generic [ref=f4e20]:
+      - generic [ref=f4e21]: Aún no hay compras registradas.
+      - button "Registrar la primera compra" [ref=f4e23] [cursor=pointer]
+  - generic:
+    - generic [ref=f4e25]:
+      - tab "Resumen" [ref=f4e26] [cursor=pointer]:
+        - generic [ref=f4e27]: ◐
+      - tab "Compras" [ref=f4e29] [cursor=pointer]:
+        - generic [ref=f4e30]: ≡
+      - tab "Ajustes" [ref=f4e32] [cursor=pointer]:
+        - generic [ref=f4e33]: ⚙
+    - link "Nueva compra" [ref=f4e35] [cursor=pointer]:
+      - /url: /purchases/new
+      - generic [ref=f4e36]: +

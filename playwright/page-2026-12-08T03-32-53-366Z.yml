@@ -1,0 +1,11 @@
+- generic [ref=f7e11]:
+  - generic [ref=f7e12]:
+    - generic [ref=f7e13]: Nueva compra
+    - button "Cerrar" [ref=f7e14] [cursor=pointer]:
+      - generic [ref=f7e15]: ✕
+  - generic [ref=f7e16]: "Toma una foto del recibo y la leemos por ti: tienda, fecha y total."
+  - button "Cámara" [ref=f7e17] [cursor=pointer]:
+    - generic [ref=f7e19]: Fotografía el recibo ahora
+  - button "Galería" [ref=f7e20] [cursor=pointer]:
+    - generic [ref=f7e22]: Elige una foto guardada
+  - button "Ingresar a mano, sin recibo" [ref=f7e23] [cursor=pointer]

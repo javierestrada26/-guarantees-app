@@ -1,0 +1,50 @@
+- generic [ref=f7e3]:
+  - generic [ref=f7e227]:
+    - generic [ref=f7e228]:
+      - button "Volver" [ref=f7e229] [cursor=pointer]
+      - button "Eliminar compra" [ref=f7e234] [cursor=pointer]:
+        - generic [ref=f7e235]: Eliminar
+    - generic [ref=f7e236]:
+      - generic [ref=f7e237]: Tecnología · Falabella
+      - generic [ref=f7e238]: Smart TV 55
+      - generic [ref=f7e239]: $34.990 · 18 nov 2026
+    - generic [ref=f7e240]:
+      - generic [ref=f7e241]:
+        - generic [ref=f7e242]:
+          - generic [ref=f7e243]: Vence el
+          - generic [ref=f7e244]: 18 nov 2027
+        - generic [ref=f7e245]: Vigente
+      - generic [ref=f7e247]: HOY
+      - generic [ref=f7e252]: Faltan 346 días de cobertura
+      - generic [ref=f7e255]:
+        - generic [ref=f7e257]:
+          - generic [ref=f7e258]: Garantía de fábrica
+          - generic [ref=f7e259]: 18 nov 2026 → 18 nov 2027
+        - generic [ref=f7e260]: +12 m
+      - button "+ Extender garantía" [ref=f7e261] [cursor=pointer]
+    - generic [ref=f7e263]:
+      - generic [ref=f7e264]: Recibo
+      - generic [ref=f7e266]:
+        - generic [ref=f7e267]:
+          - generic [ref=f7e268]: FALABELLA
+          - generic [ref=f7e273]:
+            - generic [ref=f7e274]: TOTAL
+            - generic [ref=f7e275]: $34.990
+        - generic [ref=f7e276]:
+          - generic [ref=f7e277]: recibo-paris.png
+          - generic [ref=f7e278]: Guardado en el dispositivo
+    - generic [ref=f7e279]:
+      - generic [ref=f7e280]: Avisos antes del vencimiento
+      - generic [ref=f7e281]:
+        - generic [ref=f7e283]:
+          - generic [ref=f7e284]:
+            - generic [ref=f7e285]: 30 días antes
+            - generic [ref=f7e286]: Programado para el 19 oct 2027
+          - switch [ref=f7e287] [cursor=pointer]
+        - generic [ref=f7e292]:
+          - generic [ref=f7e293]:
+            - generic [ref=f7e294]: 7 días antes
+            - generic [ref=f7e295]: Programado para el 11 nov 2027
+          - switch [ref=f7e296] [cursor=pointer]
+    - button "Exportar PDF para reclamo" [ref=f7e299] [cursor=pointer]
+  - generic [ref=f7e301]: Compra guardada · vence el 18 nov 2027

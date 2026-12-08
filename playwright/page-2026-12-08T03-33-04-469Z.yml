@@ -1,0 +1,125 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e26]:
+    - generic [ref=f7e27]:
+      - button "Cancelar" [ref=f7e28] [cursor=pointer]
+      - generic [ref=f7e30]: Registrar compra
+    - generic [ref=f7e31]: Detectamos tienda, fecha y total en el recibo. Revisa y completa el producto.
+    - generic [ref=f7e33]:
+      - generic [ref=f7e34]: Producto
+      - textbox "Ej. Hervidor eléctrico" [ref=f7e36]
+    - generic [ref=f7e37]:
+      - generic [ref=f7e38]:
+        - generic [ref=f7e39]: Tienda
+        - generic [ref=f7e40]: DETECTADO
+      - textbox "Ej. Falabella" [ref=f7e41]: Falabella
+    - generic [ref=f7e42]:
+      - generic [ref=f7e43]:
+        - generic [ref=f7e44]: Fecha de compra
+        - generic [ref=f7e45]: DETECTADO
+      - textbox "AAAA-MM-DD" [ref=f7e46]: 2026-11-18
+    - generic [ref=f7e47]:
+      - generic [ref=f7e48]:
+        - generic [ref=f7e49]: Precio
+        - generic [ref=f7e50]: DETECTADO
+      - textbox "0" [ref=f7e51]: "34990"
+    - generic [ref=f7e52]:
+      - generic [ref=f7e53]: Categoría
+      - generic [ref=f7e54]:
+        - button "Tecnología" [ref=f7e55] [cursor=pointer]
+        - button "Hogar" [ref=f7e57] [cursor=pointer]
+        - button "Electrodomésticos" [ref=f7e59] [cursor=pointer]
+        - button "Herramientas" [ref=f7e61] [cursor=pointer]
+        - button "Deportes" [ref=f7e63] [cursor=pointer]
+        - button "Otros" [ref=f7e65] [cursor=pointer]
+    - generic [ref=f7e67]:
+      - generic [ref=f7e68]: Meses de garantía
+      - generic [ref=f7e69]:
+        - button "Menos meses" [ref=f7e70] [cursor=pointer]:
+          - generic [ref=f7e71]: −
+        - generic [ref=f7e72]:
+          - generic [ref=f7e73]: "12"
+          - generic [ref=f7e74]: meses
+        - button "Más meses" [ref=f7e75] [cursor=pointer]:
+          - generic [ref=f7e76]: +
+      - generic [ref=f7e77]:
+        - button "6m" [ref=f7e78] [cursor=pointer]
+        - button "12m" [ref=f7e80] [cursor=pointer]
+        - button "24m" [ref=f7e82] [cursor=pointer]
+        - button "36m" [ref=f7e84] [cursor=pointer]
+      - generic [ref=f7e86]: Cubierta hasta el 18 nov 2027
+    - button "Guardar compra" [ref=f7e87] [cursor=pointer]
+  - button "! Failed to execute 'removeChild' on 'Node" [ref=f7e90] [cursor=pointer]:
+    - generic [ref=f7e91]: "!"
+    - generic [ref=f7e93]: Failed to execute 'removeChild' on 'Node
+    - button [ref=f7e94]
+  - generic [ref=f7e101]:
+    - generic [ref=f7e103]:
+      - generic [ref=f7e104]:
+        - generic [ref=f7e105]:
+          - button "Dismiss error" [ref=f7e106] [cursor=pointer]
+          - button "Minimize errors" [ref=f7e109] [cursor=pointer]
+        - generic [ref=f7e113]:
+          - button "Previous error" [disabled] [ref=f7e114]
+          - generic [ref=f7e117]: 1/1
+          - button "Next error" [disabled] [ref=f7e118]
+      - generic [ref=f7e121]:
+        - button "Reload application" [ref=f7e122] [cursor=pointer]
+        - button "Copy error" [ref=f7e125] [cursor=pointer]
+        - generic [ref=f7e131]: Expo 58.0.0
+    - generic [ref=f7e135]:
+      - generic [ref=f7e136]:
+        - generic [ref=f7e137]: Uncaught Error
+        - generic [ref=f7e139]: "Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node."
+      - generic [ref=f7e140]:
+        - generic [ref=f7e141]:
+          - banner [ref=f7e142]:
+            - generic [ref=f7e143]: node_modules/expo/build/async-require/fetchThenEvalJs.js (20:20)
+            - button "Copy content" [ref=f7e146] [cursor=pointer]
+          - generic [ref=f7e150]:
+            - generic [ref=f7e151]:
+              - generic [ref=f7e153]: 18 |
+              - generic [ref=f7e154]: if
+              - generic [ref=f7e155]: (status
+              - generic [ref=f7e156]: ===
+              - generic [ref=f7e158]: "200"
+              - generic [ref=f7e159]: ") {"
+            - generic [ref=f7e160]:
+              - generic [ref=f7e162]: 19 |
+              - generic [ref=f7e164]: // eslint-disable-next-line no-eval
+            - generic [ref=f7e165]:
+              - generic [ref=f7e166]: ">"
+              - generic [ref=f7e167]: 20 |
+              - generic [ref=f7e169]: return
+              - generic [ref=f7e170]: eval(body)
+              - generic [ref=f7e171]: ;
+            - generic [ref=f7e172]:
+              - generic [ref=f7e174]: "|"
+              - generic [ref=f7e176]: ^
+            - generic [ref=f7e177]:
+              - generic [ref=f7e179]: 21 |
+              - generic [ref=f7e180]: "}"
+              - generic [ref=f7e181]: else
+              - generic [ref=f7e182]: "{"
+            - generic [ref=f7e183]:
+              - generic [ref=f7e185]: 22 |
+              - generic [ref=f7e187]: // Format Metro errors if possible.
+            - generic [ref=f7e188]:
+              - generic [ref=f7e190]: 23 |
+              - generic [ref=f7e192]: if
+              - generic [ref=f7e193]: (process
+              - generic [ref=f7e194]: .
+              - generic [ref=f7e195]: env
+              - generic [ref=f7e196]: .
+              - generic [ref=f7e197]: NODE_ENV
+              - generic [ref=f7e199]: ===
+              - generic [ref=f7e201]: "'development'"
+              - generic [ref=f7e202]: ") {"
+        - generic [ref=f7e203]:
+          - generic [ref=f7e204]:
+            - generic [ref=f7e205]:
+              - heading "Call Stack" [level=3] [ref=f7e208]
+              - generic [ref=f7e209]: "1"
+            - button "Show all" [ref=f7e210] [cursor=pointer]
+          - generic [ref=f7e216] [cursor=pointer]:
+            - code [ref=f7e217]: fetchAsync.then$argument_0
+            - code [ref=f7e218]: node_modules/expo/build/async-require/fetchThenEvalJs.js:20:20

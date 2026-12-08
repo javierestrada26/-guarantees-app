@@ -2,14 +2,13 @@ import { create } from 'zustand';
 
 import type { StoredFile } from '@/attachments/domain/services/file-storage';
 
-/** Pasos del flujo de nueva compra (SPEC 11): a lo sumo uno activo. */
-export type PurchaseFormStepName = 'source' | 'camera' | 'gallery' | 'reading' | 'form';
+/** Pasos del flujo de nueva compra: a lo sumo uno activo. La galería real (SPEC 13) abre el selector del sistema y no tiene pantalla propia. */
+export type PurchaseFormStepName = 'source' | 'camera' | 'reading' | 'form';
 
 /** Paso activo del flujo, con la forma de la spec (flags booleanos). */
 export interface PurchaseFormStep {
   readonly source: boolean;
   readonly camera: boolean;
-  readonly gallery: boolean;
   readonly reading: boolean;
   readonly form: boolean;
 }
@@ -70,7 +69,6 @@ export interface PurchaseFormState extends PurchaseFormStep {
   closeFlow: () => void;
   goToSource: () => void;
   goToCamera: () => void;
-  goToGallery: () => void;
   startReading: () => void;
   /** Fija el recibo guardado que acompañará al alta (SPEC 13). */
   setReceiptFile: (file: StoredFile) => void;
@@ -95,7 +93,6 @@ const MAX_FORM_MONTHS = 120;
 const NO_STEP: PurchaseFormStep = {
   source: false,
   camera: false,
-  gallery: false,
   reading: false,
   form: false,
 };
@@ -131,7 +128,6 @@ export const usePurchaseFormStore = create<PurchaseFormState>()((set) => ({
   closeFlow: () => set({ ...NO_STEP, fields: emptyFields(), receiptFile: null }),
   goToSource: () => set(step('source')),
   goToCamera: () => set(step('camera')),
-  goToGallery: () => set(step('gallery')),
   startReading: () => set(step('reading')),
   setReceiptFile: (file) => set({ receiptFile: file }),
   openManualForm: ({ today, defaultMonths }) =>

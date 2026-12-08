@@ -1,5 +1,10 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
-import { SYSTEM_CATEGORY_SEEDS } from '../../../categories/domain/entities/category.entity';
+import {
+  createCategory,
+  SYSTEM_CATEGORY_SEEDS,
+  type Category,
+} from '../../../categories/domain/entities/category.entity';
+import type { IsoDate } from '../../../shared/domain/value-objects/iso-date.vo';
 
 /**
  * Versión actual del esquema de la base de datos.
@@ -9,10 +14,10 @@ import { SYSTEM_CATEGORY_SEEDS } from '../../../categories/domain/entities/categ
  * vuelve a ejecutar ninguna migración. Las specs futuras que añadan
  * tablas deben incrementar este número y encadenar su migración
  * incremental: cada versión publicada queda congelada con su
- * `PRAGMA user_version` explícito (la 1 y la 2 al cerrar sus specs,
- * la 3 al cerrar esta).
+ * `PRAGMA user_version` explícito (la 1 y la 2 al cerrar sus specs, la
+ * 3 y la 4 al cerrar las suyas).
  */
-export const DATABASE_VERSION = 3;
+export const DATABASE_VERSION = 4;
 
 const CREATE_CATEGORIES_TABLE = `
 CREATE TABLE categories (
@@ -188,7 +193,8 @@ CREATE TABLE claims (
     (status IN ('open', 'in_progress')
       AND resolved_at IS NULL
       AND resolution IS NULL)
-  );
+  )
+);
 `;
 
 const CREATE_WARRANTIES_PRODUCT_ID_INDEX = `
@@ -252,6 +258,89 @@ CREATE TABLE settings (
 const CREATE_ATTACHMENTS_OWNER_INDEX = `
 CREATE INDEX attachments_owner_type_owner_id_idx
 ON attachments(owner_type, owner_id);
+`;
+
+/**
+ * Migración V4 (SPEC 12): retira los triggers de protección al inicio,
+ * renombra y siembra las categorías del sistema, recrea los triggers y
+ * añade la columna de ajustes, sin desactivarlos permanentemente.
+ */
+
+const DROP_CATEGORIES_SYSTEM_UPDATE_GUARD = `
+DROP TRIGGER IF EXISTS categories_system_update_guard;
+`;
+
+const DROP_CATEGORIES_SYSTEM_DELETE_GUARD = `
+DROP TRIGGER IF EXISTS categories_system_delete_guard;
+`;
+
+/**
+ * Renombrado de una categoría del sistema: solo cambia `name`. El id,
+ * el icono, el color y la garantía por defecto se conservan, de modo que
+ * los productos existentes mantienen su `category_id`.
+ */
+const RENAME_SYSTEM_CATEGORY = `
+UPDATE categories
+SET name = ?
+WHERE id = ?;
+`;
+
+/**
+ * Renombrados de V4 (SPEC 12). Los ids no cambian: `ON DELETE RESTRICT`
+ * y los datos existentes hacen que actualizar claves foráneas sea un
+ * riesgo innecesario.
+ */
+const V4_SYSTEM_CATEGORY_RENAMES: readonly {
+  readonly id: string;
+  readonly newName: string;
+}[] = [
+  { id: 'category-system-electronica', newName: 'Tecnología' },
+  { id: 'category-system-vehiculos', newName: 'Herramientas' },
+];
+
+/**
+ * Fecha de creación de las semillas añadidas en V4. Coincide con la de
+ * las semillas de V1 (`SYSTEM_CATEGORY_SEED_DATE`): son datos inmutables
+ * que se siembran una sola vez y no necesitan un `Clock`.
+ */
+const V4_SYSTEM_CATEGORY_SEED_DATE: IsoDate = '2026-01-01';
+
+/**
+ * Semillas de categorías del sistema añadidas en V4 (SPEC 12): Deportes
+ * y Otros del prototipo. Se construyen con `createCategory` para que las
+ * invariantes se verifiquen en la carga del módulo.
+ */
+const V4_SYSTEM_CATEGORY_SEEDS: readonly Category[] = [
+  createCategory({
+    id: 'category-system-deportes',
+    name: 'Deportes',
+    icon: 'figure.outdoor.cycle',
+    color: '#FF2D55',
+    defaultWarrantyMonths: 12,
+    isSystem: true,
+    createdAt: V4_SYSTEM_CATEGORY_SEED_DATE,
+  }),
+  createCategory({
+    id: 'category-system-otros',
+    name: 'Otros',
+    icon: 'shippingbox',
+    color: '#AF52DE',
+    defaultWarrantyMonths: 12,
+    isSystem: true,
+    createdAt: V4_SYSTEM_CATEGORY_SEED_DATE,
+  }),
+];
+
+/**
+ * Añade `settings.default_warranty_months` con `DEFAULT 12`: las filas
+ * existentes conservan todos sus valores y solo reciben la columna
+ * nueva con un valor válido para el CHECK.
+ */
+const ALTER_SETTINGS_ADD_DEFAULT_WARRANTY_MONTHS = `
+ALTER TABLE settings
+ADD COLUMN default_warranty_months INTEGER NOT NULL
+  DEFAULT 12
+  CHECK (default_warranty_months BETWEEN 1 AND 240);
 `;
 
 /**
@@ -343,6 +432,53 @@ async function migrateToV3(db: SQLiteDatabase): Promise<void> {
 }
 
 /**
+ * Migración V4 (SPEC 12): renombrado de las categorías del sistema
+ * (Electrónica → Tecnología, Vehículos → Herramientas), semillas nuevas
+ * (Deportes, Otros) y columna `settings.default_warranty_months`, todo
+ * dentro de una transacción propia.
+ *
+ * - Los triggers que protegen las categorías del sistema impiden el
+ *   renombrado, así que se retiran al inicio y se recrean antes de
+ *   terminar: nunca quedan desactivados permanentemente.
+ * - Los renombrados solo cambian `name`; los ids se conservan y los
+ *   productos existentes mantienen su `category_id`.
+ * - El `ALTER TABLE` añade la columna de ajustes con `DEFAULT 12` sin
+ *   sobrescribir los ajustes existentes.
+ */
+async function migrateToV4(db: SQLiteDatabase): Promise<void> {
+  await db.withTransactionAsync(async () => {
+    await db.runAsync(DROP_CATEGORIES_SYSTEM_UPDATE_GUARD);
+    await db.runAsync(DROP_CATEGORIES_SYSTEM_DELETE_GUARD);
+
+    for (const rename of V4_SYSTEM_CATEGORY_RENAMES) {
+      await db.runAsync(RENAME_SYSTEM_CATEGORY, [
+        rename.newName,
+        rename.id,
+      ]);
+    }
+
+    for (const seed of V4_SYSTEM_CATEGORY_SEEDS) {
+      await db.runAsync(INSERT_SYSTEM_CATEGORY, [
+        seed.id,
+        seed.name,
+        seed.icon,
+        seed.color,
+        seed.defaultWarrantyMonths,
+        seed.isSystem ? 1 : 0,
+        seed.createdAt,
+      ]);
+    }
+
+    await db.runAsync(CREATE_CATEGORIES_SYSTEM_UPDATE_GUARD);
+    await db.runAsync(CREATE_CATEGORIES_SYSTEM_DELETE_GUARD);
+
+    await db.runAsync(ALTER_SETTINGS_ADD_DEFAULT_WARRANTY_MONTHS);
+
+    await db.runAsync('PRAGMA user_version = 4');
+  });
+}
+
+/**
  * Aplica las migraciones pendientes sobre una conexión abierta.
  *
  * - Lee la versión actual con `PRAGMA user_version`.
@@ -350,9 +486,10 @@ async function migrateToV3(db: SQLiteDatabase): Promise<void> {
  * - Cada versión se aplica con `withTransactionAsync`: si algo falla,
  *   la versión no se guarda y la migración se reintenta en la próxima
  *   apertura desde el último `user_version` comprometido.
- * - Una base con `user_version = 0` ejecuta V1, V2 y V3; una base con
- *   `user_version = 1` ejecuta V2 y V3; una base con `user_version = 2`
- *   ejecuta solamente V3.
+ * - Una base con `user_version = 0` ejecuta V1, V2, V3 y V4; una base
+ *   con `user_version = 1` ejecuta V2, V3 y V4; una base con
+ *   `user_version = 2` ejecuta V3 y V4; una base con
+ *   `user_version = 3` ejecuta solamente V4.
  */
 export async function runMigrations(db: SQLiteDatabase): Promise<void> {
   const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
@@ -372,5 +509,9 @@ export async function runMigrations(db: SQLiteDatabase): Promise<void> {
 
   if (currentVersion < 3) {
     await migrateToV3(db);
+  }
+
+  if (currentVersion < 4) {
+    await migrateToV4(db);
   }
 }

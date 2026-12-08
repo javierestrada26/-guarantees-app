@@ -18,6 +18,7 @@ function fullRow(): SettingsRow {
     notifications_enabled: 0,
     theme: 'dark',
     expiring_threshold_days: 45,
+    default_warranty_months: 24,
   };
 }
 
@@ -28,6 +29,7 @@ const fullSettings: Settings = {
   notificationsEnabled: false,
   theme: 'dark',
   expiringThresholdDays: 45,
+  defaultWarrantyMonths: 24,
 };
 
 /** Doble de `SQLiteDatabase`: solo los métodos que usa el repositorio. */
@@ -108,14 +110,14 @@ describe('SQLiteSettingsRepository', () => {
       expect(runAsync).toHaveBeenCalledTimes(1);
       expect(runAsync).toHaveBeenCalledWith(
         expect.stringContaining('ON CONFLICT(id) DO UPDATE SET'),
-        [1, 'USD', 'en-US', '[90,7,90]', 0, 'dark', 45],
+        [1, 'USD', 'en-US', '[90,7,90]', 0, 'dark', 45, 24],
       );
       expect(String(runAsync.mock.calls[0]?.[0])).toContain(
         'INSERT INTO settings',
       );
     });
 
-    test('actualiza los seis ajustes sin modificar el id singleton', async () => {
+    test('actualiza los siete ajustes sin modificar el id singleton', async () => {
       const { repository, runAsync } = createRepository();
 
       await repository.save(createSettings(fullSettings));
@@ -128,6 +130,7 @@ describe('SQLiteSettingsRepository', () => {
         'notifications_enabled',
         'theme',
         'expiring_threshold_days',
+        'default_warranty_months',
       ];
       updateColumns.forEach((column) => {
         expect(source).toContain(`${column} = excluded.${column}`);

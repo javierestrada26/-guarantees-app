@@ -1,14 +1,16 @@
-import { DemoDatabase } from '../../../../src/shared/infrastructure/demo/demo-database';
-import { InMemoryTransactionManager } from '../../../../src/shared/infrastructure/demo/in-memory-transaction-manager';
-import { FixedClock } from '../../../../src/shared/infrastructure/demo/fixed-clock';
-import { SequentialIdGenerator } from '../../../../src/shared/infrastructure/demo/sequential-id-generator';
-import { InMemoryProductRepository } from '../../../../src/products/infrastructure/repositories/in-memory.product-repository';
-import { InMemoryCategoryRepository } from '../../../../src/categories/infrastructure/repositories/in-memory.category-repository';
-import { InMemoryStoreRepository } from '../../../../src/stores/infrastructure/repositories/in-memory.store-repository';
-import { InMemoryWarrantyRepository } from '../../../../src/warranties/infrastructure/repositories/in-memory.warranty-repository';
-import { InMemoryReminderRepository } from '../../../../src/reminders/infrastructure/repositories/in-memory.reminder-repository';
-import { InMemoryAttachmentRepository } from '../../../../src/attachments/infrastructure/repositories/in-memory.attachment-repository';
-import { InMemorySettingsRepository } from '../../../../src/settings/infrastructure/repositories/in-memory.settings-repository';
+import {
+  FakeAttachmentRepository,
+  FakeCategoryRepository,
+  FakeDatabase,
+  FakeProductRepository,
+  FakeReminderRepository,
+  FakeSettingsRepository,
+  FakeStoreRepository,
+  FakeTransactionManager,
+  FakeWarrantyRepository,
+  SequentialIdGenerator,
+  fixedClock,
+} from '../../../helpers/fake-persistence';
 import { createCategory, type Category } from '../../../../src/categories/domain/entities/category.entity';
 import { createStore, type Store } from '../../../../src/stores/domain/entities/store.entity';
 import { createSettings, type Settings } from '../../../../src/settings/domain/entities/settings.entity';
@@ -45,6 +47,7 @@ function demoSettings(overrides: Partial<Settings> = {}): Settings {
     notificationsEnabled: true,
     theme: 'light',
     expiringThresholdDays: 30,
+    defaultWarrantyMonths: 12,
     ...overrides,
   });
 }
@@ -64,30 +67,30 @@ function failingAttachmentRepository(inner: AttachmentRepository, failure: Error
 async function createFixture(
   options: { settings?: Settings; attachmentFailure?: Error; clock?: Clock } = {},
 ) {
-  const database = new DemoDatabase();
+  const database = new FakeDatabase();
   database.collection<Category>('categories').set('category-demo-tecnologia', demoCategory());
 
-  const settingsRepository = new InMemorySettingsRepository(database);
+  const settingsRepository = new FakeSettingsRepository(database);
   await settingsRepository.save(options.settings ?? demoSettings());
 
-  const transactionManager = new InMemoryTransactionManager(database);
-  const reminderRepository = new InMemoryReminderRepository(database);
-  const warrantyRepository = new InMemoryWarrantyRepository(database);
-  const attachmentRepository = new InMemoryAttachmentRepository(database);
+  const transactionManager = new FakeTransactionManager(database);
+  const reminderRepository = new FakeReminderRepository(database);
+  const warrantyRepository = new FakeWarrantyRepository(database);
+  const attachmentRepository = new FakeAttachmentRepository(database);
   const innerSchedule = new ScheduleWarrantyRemindersUseCase({
     warrantyRepository,
     reminderRepository,
     settingsRepository,
-    clock: new FixedClock(TODAY),
+    clock: fixedClock(TODAY),
     idGenerator: new SequentialIdGenerator('aviso'),
     transactionManager,
   });
 
   const clock = options.clock ?? { today: jest.fn().mockReturnValue(TODAY) };
   const useCase = new RegisterPurchaseUseCase({
-    productRepository: new InMemoryProductRepository(database),
-    categoryRepository: new InMemoryCategoryRepository(database),
-    storeRepository: new InMemoryStoreRepository(database),
+    productRepository: new FakeProductRepository(database),
+    categoryRepository: new FakeCategoryRepository(database),
+    storeRepository: new FakeStoreRepository(database),
     warrantyRepository,
     attachmentRepository: options.attachmentFailure
       ? failingAttachmentRepository(attachmentRepository, options.attachmentFailure)
@@ -102,8 +105,8 @@ async function createFixture(
     database,
     clock,
     settingsRepository,
-    products: new InMemoryProductRepository(database),
-    stores: new InMemoryStoreRepository(database),
+    products: new FakeProductRepository(database),
+    stores: new FakeStoreRepository(database),
     warranties: warrantyRepository,
     reminders: reminderRepository,
     attachments: attachmentRepository,

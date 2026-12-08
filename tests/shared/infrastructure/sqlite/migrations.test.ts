@@ -140,14 +140,32 @@ async function v2Statements(): Promise<readonly StatementEvent[]> {
   return transactionStatements(await runOnVersionOneDatabase(), 0);
 }
 
-/** Sentencias de V3 puras, sobre una base con `user_version = 2`. */
+/**
+ * Sentencias de V3 puras, sobre una base con `user_version = 2`: la
+ * primera transacción (V4 queda en la segunda).
+ */
 async function v3Statements(): Promise<readonly StatementEvent[]> {
-  return statementEvents(await runOnVersionTwoDatabase());
+  return transactionStatements(await runOnVersionTwoDatabase(), 0);
+}
+
+/**
+ * Ejecuta `runMigrations` sobre una base ya migrada a la versión 3
+ * (punto de partida tras publicar SPEC 09).
+ */
+async function runOnVersionThreeDatabase(): Promise<readonly MigrationEvent[]> {
+  const { db, events } = createDatabaseDouble(3);
+  await runMigrations(db);
+  return events;
+}
+
+/** Sentencias de V4 puras, sobre una base con `user_version = 3`. */
+async function v4Statements(): Promise<readonly StatementEvent[]> {
+  return statementEvents(await runOnVersionThreeDatabase());
 }
 
 describe('DATABASE_VERSION', () => {
-  test('es 3 (versión congelada al terminar esta spec)', () => {
-    expect(DATABASE_VERSION).toBe(3);
+  test('es 4 (versión congelada al terminar esta spec)', () => {
+    expect(DATABASE_VERSION).toBe(4);
   });
 });
 
@@ -181,18 +199,20 @@ describe('runMigrations', () => {
 
     await runMigrations(db);
 
-    expect(withTransactionAsync).toHaveBeenCalledTimes(3);
+    expect(withTransactionAsync).toHaveBeenCalledTimes(4);
     expect(statementEvents(events).length).toBeGreaterThan(0);
   });
 
   describe('base nueva (user_version = 0)', () => {
-    test('ejecuta V1, V2 y V3, cada una en su propia transacción', async () => {
+    test('ejecuta V1, V2, V3 y V4, cada una en su propia transacción', async () => {
       const events = await runOnFreshDatabase();
 
       const kinds = events.map((event) => event.kind);
       expect(kinds[0]).toBe('begin');
       expect(kinds[kinds.length - 1]).toBe('commit');
       expect(kinds.filter((kind) => kind !== 'statement')).toEqual([
+        'begin',
+        'commit',
         'begin',
         'commit',
         'begin',
@@ -220,6 +240,13 @@ describe('runMigrations', () => {
 
       expect(v3.length).toBeGreaterThan(0);
       expect(v3[v3.length - 1]?.source).toBe('PRAGMA user_version = 3');
+    });
+
+    test('V4 se ejecuta como cuarta transacción y termina en PRAGMA user_version = 4', async () => {
+      const v4 = transactionStatements(await runOnFreshDatabase(), 3);
+
+      expect(v4.length).toBeGreaterThan(0);
+      expect(v4[v4.length - 1]?.source).toBe('PRAGMA user_version = 4');
     });
 
     test('crea exactamente las tablas categories, stores y products en V1', async () => {
@@ -311,24 +338,34 @@ describe('runMigrations', () => {
   });
 
   describe('base con user_version = 1', () => {
-    test('ejecuta V2 y después V3, cada una en su propia transacción', async () => {
+    test('ejecuta V2, V3 y V4, cada una en su propia transacción', async () => {
       const { db, events, withTransactionAsync } = createDatabaseDouble(1);
 
       await runMigrations(db);
 
-      expect(withTransactionAsync).toHaveBeenCalledTimes(2);
+      expect(withTransactionAsync).toHaveBeenCalledTimes(3);
       expect(events[0]).toEqual({ kind: 'begin' });
       expect(events[events.length - 1]).toEqual({ kind: 'commit' });
       expect(
         events
           .filter((event) => event.kind !== 'statement')
           .map((event) => event.kind),
-      ).toEqual(['begin', 'commit', 'begin', 'commit']);
+      ).toEqual([
+        'begin',
+        'commit',
+        'begin',
+        'commit',
+        'begin',
+        'commit',
+      ]);
       expect(transactionStatements(events, 0).at(-1)?.source).toBe(
         'PRAGMA user_version = 2',
       );
       expect(transactionStatements(events, 1).at(-1)?.source).toBe(
         'PRAGMA user_version = 3',
+      );
+      expect(transactionStatements(events, 2).at(-1)?.source).toBe(
+        'PRAGMA user_version = 4',
       );
     });
 
@@ -372,12 +409,12 @@ describe('runMigrations', () => {
   });
 
   describe('base con user_version = 2', () => {
-    test('ejecuta solamente V3 dentro de una única transacción', async () => {
+    test('ejecuta V3 y V4, cada una en su propia transacción', async () => {
       const { db, events, withTransactionAsync } = createDatabaseDouble(2);
 
       await runMigrations(db);
 
-      expect(withTransactionAsync).toHaveBeenCalledTimes(1);
+      expect(withTransactionAsync).toHaveBeenCalledTimes(2);
       expect(events[0]).toEqual({ kind: 'begin' });
       expect(events[events.length - 1]).toEqual({ kind: 'commit' });
     });
@@ -412,6 +449,218 @@ describe('runMigrations', () => {
 
       expect(statements[statements.length - 1]?.source).toBe(
         'PRAGMA user_version = 3',
+      );
+    });
+  });
+
+  describe('base con user_version = 3', () => {
+    test('ejecuta solamente V4 dentro de una única transacción', async () => {
+      const { db, events, withTransactionAsync } = createDatabaseDouble(3);
+
+      await runMigrations(db);
+
+      expect(withTransactionAsync).toHaveBeenCalledTimes(1);
+      expect(events[0]).toEqual({ kind: 'begin' });
+      expect(events[events.length - 1]).toEqual({ kind: 'commit' });
+    });
+
+    test('ejecuta exactamente las diez sentencias de V4', async () => {
+      const statements = await v4Statements();
+
+      // 2 DROP TRIGGER + 2 UPDATE + 2 INSERT + 2 CREATE TRIGGER
+      // + 1 ALTER TABLE + PRAGMA user_version = 4.
+      expect(statements).toHaveLength(10);
+    });
+
+    test('no re-ejecuta ninguna sentencia de V1, V2 ni V3', async () => {
+      const sources = (await v4Statements()).map((event) => event.source);
+
+      expect(
+        sources.some((source) => /CREATE TABLE/.test(source)),
+      ).toBe(false);
+      expect(
+        sources.some((source) => /CREATE INDEX/.test(source)),
+      ).toBe(false);
+      expect(sources).not.toContain('PRAGMA user_version = 1');
+      expect(sources).not.toContain('PRAGMA user_version = 2');
+      expect(sources).not.toContain('PRAGMA user_version = 3');
+    });
+
+    test('termina actualizando PRAGMA user_version = 4', async () => {
+      const statements = await v4Statements();
+
+      expect(statements[statements.length - 1]?.source).toBe(
+        'PRAGMA user_version = 4',
+      );
+    });
+  });
+
+  describe('migración V4 (contenido)', () => {
+    test('renombra Electrónica a Tecnología y Vehículos a Herramientas conservando los ids', async () => {
+      const updates = (await v4Statements()).filter((event) =>
+        event.source.includes('UPDATE categories'),
+      );
+
+      expect(updates).toHaveLength(2);
+      expect(updates[0]?.params).toEqual([
+        'Tecnología',
+        'category-system-electronica',
+      ]);
+      expect(updates[1]?.params).toEqual([
+        'Herramientas',
+        'category-system-vehiculos',
+      ]);
+      updates.forEach((event) => {
+        // Solo cambia name: icono, color y garantía por defecto se conservan.
+        expect(event.source).toContain('SET name = ?');
+        expect(event.source).not.toContain('icon');
+        expect(event.source).not.toContain('color');
+        expect(event.source).not.toContain('default_warranty_months');
+      });
+    });
+
+    test('inserta Deportes y Otros con sus metadatos del prototipo', async () => {
+      const inserts = (await v4Statements()).filter((event) =>
+        event.source.includes('INSERT OR IGNORE INTO categories'),
+      );
+
+      expect(inserts).toHaveLength(2);
+      expect(inserts[0]?.params).toEqual([
+        'category-system-deportes',
+        'Deportes',
+        'figure.outdoor.cycle',
+        '#FF2D55',
+        12,
+        1,
+        '2026-01-01',
+      ]);
+      expect(inserts[1]?.params).toEqual([
+        'category-system-otros',
+        'Otros',
+        'shippingbox',
+        '#AF52DE',
+        12,
+        1,
+        '2026-01-01',
+      ]);
+    });
+
+    test('deja exactamente las seis categorías del prototipo', async () => {
+      const v4 = await v4Statements();
+      const renames = v4.filter((event) =>
+        event.source.includes('UPDATE categories'),
+      );
+      const inserts = v4.filter((event) =>
+        event.source.includes('INSERT OR IGNORE INTO categories'),
+      );
+
+      // Ninguna categoría se borra: las seis provienen de las cuatro
+      // semillas de V1 (dos renombradas) más las dos semillas de V4.
+      const renamedTo = renames.map((event) => event.params?.[0] as string);
+      const insertedNames = inserts.map(
+        (event) => event.params?.[1] as string,
+      );
+      const untouchedNames = SYSTEM_CATEGORY_SEEDS.filter(
+        (seed) => !renames.some((event) => event.params?.[1] === seed.id),
+      ).map((seed) => seed.name);
+
+      expect([...untouchedNames, ...renamedTo, ...insertedNames].sort()).toEqual(
+        [
+          'Deportes',
+          'Electrodomésticos',
+          'Herramientas',
+          'Hogar',
+          'Otros',
+          'Tecnología',
+        ].sort(),
+      );
+    });
+
+    test('gestiona los triggers del sistema sin desactivarlos permanentemente', async () => {
+      const statements = await v4Statements();
+
+      const kinds = statements.map((event) => {
+        const source = event.source;
+        if (source.includes('DROP TRIGGER IF EXISTS categories_system_update_guard')) {
+          return 'drop-update-guard';
+        }
+        if (source.includes('DROP TRIGGER IF EXISTS categories_system_delete_guard')) {
+          return 'drop-delete-guard';
+        }
+        if (source.includes('UPDATE categories')) {
+          return 'rename';
+        }
+        if (source.includes('INSERT OR IGNORE INTO categories')) {
+          return 'seed';
+        }
+        if (source.includes('CREATE TRIGGER categories_system_update_guard')) {
+          return 'create-update-guard';
+        }
+        if (source.includes('CREATE TRIGGER categories_system_delete_guard')) {
+          return 'create-delete-guard';
+        }
+        if (source.includes('ALTER TABLE settings')) {
+          return 'alter-settings';
+        }
+        if (source.includes('PRAGMA user_version = 4')) {
+          return 'pragma';
+        }
+        return 'other';
+      });
+
+      // Los triggers se retiran antes de tocar categorías y se recrean
+      // antes del ALTER y del PRAGMA: nunca quedan desactivados.
+      expect(kinds).toEqual([
+        'drop-update-guard',
+        'drop-delete-guard',
+        'rename',
+        'rename',
+        'seed',
+        'seed',
+        'create-update-guard',
+        'create-delete-guard',
+        'alter-settings',
+        'pragma',
+      ]);
+    });
+
+    test('recrea exactamente los mismos triggers que V1', async () => {
+      const v1Triggers = (await v1Statements())
+        .filter((event) => event.source.includes('CREATE TRIGGER'))
+        .map((event) => event.source);
+      const v4Triggers = (await v4Statements())
+        .filter((event) => event.source.includes('CREATE TRIGGER'))
+        .map((event) => event.source);
+
+      expect(v4Triggers).toEqual(v1Triggers);
+    });
+
+    test('conserva los ajustes existentes: solo añade la columna nueva con valor 12', async () => {
+      const settingsStatements = (await v4Statements()).filter((event) =>
+        event.source.includes('settings'),
+      );
+
+      expect(settingsStatements).toHaveLength(1);
+      expect(settingsStatements[0]?.source).toContain('ALTER TABLE settings');
+      expect(settingsStatements[0]?.source).toContain(
+        'ADD COLUMN default_warranty_months INTEGER NOT NULL',
+      );
+      expect(settingsStatements[0]?.source).toContain('DEFAULT 12');
+      expect(settingsStatements[0]?.source).toContain(
+        'CHECK (default_warranty_months BETWEEN 1 AND 240)',
+      );
+      // Sin parámetros: la sentencia no reescribe ninguna fila existente.
+      expect(settingsStatements[0]?.params).toBeUndefined();
+    });
+
+    test('ningún producto pierde su category_id', async () => {
+      const sources = (await v4Statements()).map((event) => event.source);
+
+      expect(sources.some((source) => source.includes('products'))).toBe(
+        false,
+      );
+      expect(sources.some((source) => /^\s*DELETE/i.test(source))).toBe(
+        false,
       );
     });
   });

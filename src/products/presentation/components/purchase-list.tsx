@@ -351,7 +351,19 @@ export function PurchaseList() {
             </View>
 
             {items.length === 0 ? (
-              <EmptyState message="Ninguna compra coincide con estos filtros." />
+              hasFilters ? (
+                <EmptyState message="Ninguna compra coincide con estos filtros." />
+              ) : (
+                <View style={{ gap: 12, alignItems: 'flex-start' }}>
+                  <EmptyState message="Aún no hay compras registradas." />
+                  <AppButton
+                    variant="primary"
+                    label="Registrar la primera compra"
+                    onPress={() => router.push('/purchases/new')}
+                    style={{ alignSelf: 'stretch' }}
+                  />
+                </View>
+              )
             ) : (
               <View style={{ gap: 8 }}>
                 {items.map((item) => (

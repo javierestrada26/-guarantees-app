@@ -1,9 +1,0 @@
-- generic [ref=f18e4]:
-  - generic [ref=f18e5]: Nueva compra
-  - generic:
-    - link:
-      - /url: /
-    - link:
-      - /url: /purchases
-    - link:
-      - /url: /settings

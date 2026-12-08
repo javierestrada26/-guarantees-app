@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { createMoney, type CurrencyCode } from '@/shared/domain/value-objects/money.vo';
 import { AppCard } from '@/shared/presentation/components/app-card';
 import { AppSegmentedControl } from '@/shared/presentation/components/app-segmented-control';
 import { AppSwitch } from '@/shared/presentation/components/app-switch';
+import { ConfirmSheet } from '@/shared/presentation/components/confirm-sheet';
 import { ScreenScroll } from '@/shared/presentation/components/screen-scroll';
 import { AppFonts } from '@/shared/presentation/constants/theme';
 import { formatMoney } from '@/shared/presentation/utils/format';
@@ -13,7 +15,6 @@ import { useSettings } from '@/settings/presentation/hooks/use-settings';
 import { useUpdateSettings } from '@/settings/presentation/hooks/use-update-settings';
 import { useWarrantyDashboard } from '@/warranties/presentation/hooks/use-warranty-dashboard';
 import type { Settings, Theme } from '@/settings/domain/entities/settings.entity';
-import { usePurchaseFormPreferencesStore } from '@/products/presentation/stores/purchase-form-preferences.store';
 import { useAppUiStore } from '@/shared/presentation/stores/app-ui.store';
 
 /** Monedas del segmento, igual que el prototipo. */
@@ -30,7 +31,7 @@ const THEME_OPTIONS = [
   { label: 'Oscuro', value: 'dark' as const },
 ];
 
-/** Meses por defecto para nuevas compras (preferencia visual, SPEC 11). */
+/** Meses por defecto para nuevas compras (persistidos en `Settings`). */
 const DEFAULT_MONTHS_OPTIONS = [
   { label: '6 meses', value: 6 as const },
   { label: '12 meses', value: 12 as const },
@@ -143,8 +144,8 @@ export function SettingsScreen() {
   const updateSettings = useUpdateSettings();
   const resetDemoData = useResetDemoData();
   const dashboardQuery = useWarrantyDashboard();
-  const preferences = usePurchaseFormPreferencesStore();
   const showToast = useAppUiStore((state) => state.showToast);
+  const [confirmingRestore, setConfirmingRestore] = useState(false);
 
   const settings: Settings | undefined = settingsQuery.data;
   const total = dashboardQuery.data?.totalCount ?? 0;
@@ -166,6 +167,12 @@ export function SettingsScreen() {
       ? [...new Set([offsetDays, ...current])]
       : current.filter((offset) => offset !== offsetDays);
     updateSettings.mutate({ reminderOffsetsDays: next });
+  };
+
+  const handleRestore = async () => {
+    setConfirmingRestore(false);
+    await resetDemoData();
+    showToast('Datos de ejemplo restaurados');
   };
 
   return (
@@ -212,8 +219,10 @@ export function SettingsScreen() {
               <RowTitle>Garantía por defecto</RowTitle>
               <AppSegmentedControl
                 options={DEFAULT_MONTHS_OPTIONS}
-                value={preferences.defaultWarrantyMonths}
-                onChange={preferences.setDefaultWarrantyMonths}
+                value={settings?.defaultWarrantyMonths ?? 12}
+                onChange={(defaultWarrantyMonths) =>
+                  updateSettings.mutate({ defaultWarrantyMonths })
+                }
                 radius={10}
               />
             </View>
@@ -247,13 +256,22 @@ export function SettingsScreen() {
             <DataRow
               label="Restaurar datos de ejemplo"
               danger
-              onPress={async () => {
-                await resetDemoData();
-                showToast('Datos de ejemplo restaurados');
-              }}
+              onPress={() => setConfirmingRestore(true)}
             />
           </AppCard>
         </View>
+
+        {/* Confirmación de restauración (SPEC 12): cancelar no modifica datos. */}
+        <ConfirmSheet
+          visible={confirmingRestore}
+          title="Restaurar datos de ejemplo"
+          description="Se reemplazan tus compras actuales por las ocho de ejemplo del prototipo. Categorías, tiendas y ajustes no cambian. Esta acción no se puede deshacer."
+          confirmLabel="Restaurar datos"
+          onConfirm={() => {
+            void handleRestore();
+          }}
+          onCancel={() => setConfirmingRestore(false)}
+        />
       </View>
     </ScreenScroll>
   );

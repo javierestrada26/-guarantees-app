@@ -49,6 +49,7 @@ function settings(
     notificationsEnabled,
     theme: 'system',
     expiringThresholdDays: 30,
+    defaultWarrantyMonths: 12,
   };
 }
 

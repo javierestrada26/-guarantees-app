@@ -19,6 +19,7 @@ function fullRow(): SettingsRow {
     notifications_enabled: 1,
     theme: 'system',
     expiring_threshold_days: 30,
+    default_warranty_months: 12,
   };
 }
 
@@ -36,6 +37,7 @@ const fullSettings: Settings = {
   notificationsEnabled: true,
   theme: 'system',
   expiringThresholdDays: 30,
+  defaultWarrantyMonths: 12,
 };
 
 function settingsWithOffsets(
@@ -124,6 +126,11 @@ describe('toSettings', () => {
       { ...fullRow(), expiring_threshold_days: -1 },
       'expiringThresholdDays',
     ],
+    [
+      'garantía por defecto',
+      { ...fullRow(), default_warranty_months: 0 },
+      'defaultWarrantyMonths',
+    ],
   ] as Array<[string, SettingsRow, string]>)(
     'propaga el error de factoría de %s sin normalizarlo como JSON',
     (_kind, row, field) => {
@@ -138,7 +145,7 @@ describe('toSettingsRow', () => {
 
     expect(row).toEqual(fullRow());
     expect(row.id).toBe(1);
-    expect(Object.keys(row)).toHaveLength(7);
+    expect(Object.keys(row)).toHaveLength(8);
   });
 
   test('convierte false en 0 y conserva orden y duplicados en el JSON', () => {

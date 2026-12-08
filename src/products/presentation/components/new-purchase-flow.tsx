@@ -22,7 +22,6 @@ import {
 } from '@/products/presentation/constants/demo-receipts';
 import type { Category } from '@/categories/domain/entities/category.entity';
 import { usePurchaseFormStore } from '@/products/presentation/stores/purchase-form.store';
-import { usePurchaseFormPreferencesStore } from '@/products/presentation/stores/purchase-form-preferences.store';
 import { useAppUiStore } from '@/shared/presentation/stores/app-ui.store';
 
 /** Fondos de los tiles de la galería, igual que el prototipo. */
@@ -477,7 +476,6 @@ function FormStep({ categories }: { readonly categories: readonly Category[] }) 
   const { colors } = useAppTheme();
   const today = useToday();
   const form = usePurchaseFormStore();
-  const preferences = usePurchaseFormPreferencesStore();
   const settingsQuery = useSettings();
   const register = useRegisterPurchase();
   const closeFlow = usePurchaseFormStore((state) => state.closeFlow);
@@ -709,10 +707,11 @@ function FormStep({ categories }: { readonly categories: readonly Category[] }) 
  */
 export function NewPurchaseFlow() {
   const form = usePurchaseFormStore();
-  const preferences = usePurchaseFormPreferencesStore();
+  const settingsQuery = useSettings();
   const categoriesQuery = useCategories();
   const today = useToday();
   const [receipt, setReceipt] = useState<DemoOcrReceipt>(DEMO_OCR_RECEIPTS[0]!);
+  const defaultMonths = settingsQuery.data?.defaultWarrantyMonths ?? 12;
 
   // Entrar a la ruta abre el flujo; salir lo restablece.
   useEffect(() => {
@@ -732,7 +731,7 @@ export function NewPurchaseFlow() {
       storeName: receipt.store[0]! + receipt.store.slice(1).toLowerCase(),
       purchaseDate: receipt.date,
       price: String(receipt.total),
-      defaultMonths: preferences.defaultWarrantyMonths,
+      defaultMonths,
     });
   };
 
@@ -747,7 +746,7 @@ export function NewPurchaseFlow() {
         onManual={() =>
           form.openManualForm({
             today,
-            defaultMonths: preferences.defaultWarrantyMonths,
+            defaultMonths,
           })
         }
         onClose={() => {

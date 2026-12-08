@@ -1,30 +1,32 @@
-import { DemoDatabase } from '../../../../src/shared/infrastructure/demo/demo-database';
-import { seedDemoDatabase } from '../../../../src/shared/infrastructure/demo/demo-seed';
-import { FixedClock, DEMO_TODAY } from '../../../../src/shared/infrastructure/demo/fixed-clock';
-import { InMemoryProductRepository } from '../../../../src/products/infrastructure/repositories/in-memory.product-repository';
-import { InMemoryCategoryRepository } from '../../../../src/categories/infrastructure/repositories/in-memory.category-repository';
-import { InMemoryStoreRepository } from '../../../../src/stores/infrastructure/repositories/in-memory.store-repository';
-import { InMemoryWarrantyRepository } from '../../../../src/warranties/infrastructure/repositories/in-memory.warranty-repository';
-import { InMemoryReminderRepository } from '../../../../src/reminders/infrastructure/repositories/in-memory.reminder-repository';
-import { InMemoryAttachmentRepository } from '../../../../src/attachments/infrastructure/repositories/in-memory.attachment-repository';
-import { InMemorySettingsRepository } from '../../../../src/settings/infrastructure/repositories/in-memory.settings-repository';
+import {
+  FakeAttachmentRepository,
+  FakeCategoryRepository,
+  FakeDatabase,
+  FakeProductRepository,
+  FakeReminderRepository,
+  FakeSettingsRepository,
+  FakeStoreRepository,
+  FakeWarrantyRepository,
+  fixedClock,
+} from '../../../helpers/fake-persistence';
+import { DEMO_TODAY, seedDemoScenario } from '../../../helpers/demo-scenario';
 import { createProduct } from '../../../../src/products/domain/entities/product.entity';
 import { NotFoundError } from '../../../../src/shared/application/errors/application.errors';
 import { GetPurchaseDetailsUseCase } from '../../../../src/products/application/use-cases/get-purchase-details.use-case';
 
 async function createFixture() {
-  const database = new DemoDatabase();
-  seedDemoDatabase(database);
+  const database = new FakeDatabase();
+  seedDemoScenario(database);
 
   const useCase = new GetPurchaseDetailsUseCase({
-    productRepository: new InMemoryProductRepository(database),
-    categoryRepository: new InMemoryCategoryRepository(database),
-    storeRepository: new InMemoryStoreRepository(database),
-    warrantyRepository: new InMemoryWarrantyRepository(database),
-    reminderRepository: new InMemoryReminderRepository(database),
-    attachmentRepository: new InMemoryAttachmentRepository(database),
-    settingsRepository: new InMemorySettingsRepository(database),
-    clock: new FixedClock(DEMO_TODAY),
+    productRepository: new FakeProductRepository(database),
+    categoryRepository: new FakeCategoryRepository(database),
+    storeRepository: new FakeStoreRepository(database),
+    warrantyRepository: new FakeWarrantyRepository(database),
+    reminderRepository: new FakeReminderRepository(database),
+    attachmentRepository: new FakeAttachmentRepository(database),
+    settingsRepository: new FakeSettingsRepository(database),
+    clock: fixedClock(DEMO_TODAY),
   });
 
   return { database, useCase };

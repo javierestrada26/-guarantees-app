@@ -1,11 +1,13 @@
-import { DemoDatabase } from '../../../../src/shared/infrastructure/demo/demo-database';
-import { seedDemoDatabase } from '../../../../src/shared/infrastructure/demo/demo-seed';
-import { FixedClock, DEMO_TODAY } from '../../../../src/shared/infrastructure/demo/fixed-clock';
-import { SequentialIdGenerator } from '../../../../src/shared/infrastructure/demo/sequential-id-generator';
-import { InMemoryTransactionManager } from '../../../../src/shared/infrastructure/demo/in-memory-transaction-manager';
-import { InMemoryProductRepository } from '../../../../src/products/infrastructure/repositories/in-memory.product-repository';
-import { InMemoryStoreRepository } from '../../../../src/stores/infrastructure/repositories/in-memory.store-repository';
-import { InMemoryWarrantyRepository } from '../../../../src/warranties/infrastructure/repositories/in-memory.warranty-repository';
+import {
+  FakeDatabase,
+  FakeProductRepository,
+  FakeStoreRepository,
+  FakeTransactionManager,
+  FakeWarrantyRepository,
+  SequentialIdGenerator,
+  fixedClock,
+} from '../../../helpers/fake-persistence';
+import { DEMO_TODAY, seedDemoScenario } from '../../../helpers/demo-scenario';
 import { createProduct } from '../../../../src/products/domain/entities/product.entity';
 import type { TransactionManager } from '../../../../src/shared/application/ports/transaction-manager';
 import { NotFoundError } from '../../../../src/shared/application/errors/application.errors';
@@ -17,17 +19,17 @@ import {
 } from '../../../../src/warranties/application/use-cases/extend-product-warranty.use-case';
 
 async function createFixture(options: { transactionManager?: TransactionManager } = {}) {
-  const database = new DemoDatabase();
-  seedDemoDatabase(database);
+  const database = new FakeDatabase();
+  seedDemoScenario(database);
 
   const transactionManager =
-    options.transactionManager ?? new InMemoryTransactionManager(database);
-  const warrantyRepository = new InMemoryWarrantyRepository(database);
+    options.transactionManager ?? new FakeTransactionManager(database);
+  const warrantyRepository = new FakeWarrantyRepository(database);
   const useCase = new ExtendProductWarrantyUseCase({
-    productRepository: new InMemoryProductRepository(database),
+    productRepository: new FakeProductRepository(database),
     warrantyRepository,
-    storeRepository: new InMemoryStoreRepository(database),
-    clock: new FixedClock(DEMO_TODAY),
+    storeRepository: new FakeStoreRepository(database),
+    clock: fixedClock(DEMO_TODAY),
     idGenerator: new SequentialIdGenerator('ext'),
     transactionManager,
   });

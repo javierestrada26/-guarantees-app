@@ -1,0 +1,61 @@
+- generic [ref=f96e3]:
+  - generic [ref=f96e11]:
+    - generic [ref=f96e16]:
+      - generic [ref=f96e17]: Ajustes
+      - generic [ref=f96e18]:
+        - generic [ref=f96e19]: Preferencias
+        - generic [ref=f96e20]:
+          - generic [ref=f96e21]:
+            - generic [ref=f96e22]:
+              - generic [ref=f96e23]: Moneda
+              - generic [ref=f96e24]: $1.299.990
+            - generic [ref=f96e25]:
+              - button "CLP" [ref=f96e26] [cursor=pointer]
+              - button "USD" [ref=f96e28] [cursor=pointer]
+              - button "EUR" [ref=f96e30] [cursor=pointer]
+              - button "MXN" [ref=f96e32] [cursor=pointer]
+          - generic [ref=f96e34]:
+            - generic [ref=f96e35]: Tema
+            - generic [ref=f96e36]:
+              - button "Claro" [ref=f96e37] [cursor=pointer]
+              - button "Oscuro" [ref=f96e39] [cursor=pointer]
+      - generic [ref=f96e41]:
+        - generic [ref=f96e42]: Nuevas compras
+        - generic [ref=f96e43]:
+          - generic [ref=f96e44]:
+            - generic [ref=f96e45]: Garantía por defecto
+            - generic [ref=f96e46]:
+              - button "6 meses" [ref=f96e47] [cursor=pointer]
+              - button "12 meses" [ref=f96e49] [cursor=pointer]
+              - button "24 meses" [ref=f96e51] [cursor=pointer]
+              - button "36 meses" [ref=f96e53] [cursor=pointer]
+          - generic [ref=f96e57]:
+            - generic [ref=f96e58]:
+              - generic [ref=f96e59]: Avisar 30 días antes
+              - generic [ref=f96e60]: Antes de que venza la garantía
+            - switch [ref=f96e61] [cursor=pointer]
+          - generic [ref=f96e66]:
+            - generic [ref=f96e67]:
+              - generic [ref=f96e68]: Avisar 7 días antes
+              - generic [ref=f96e69]: Antes de que venza la garantía
+            - switch [ref=f96e70] [cursor=pointer]
+      - generic [ref=f96e73]:
+        - generic [ref=f96e74]: Tus datos
+        - generic [ref=f96e75]:
+          - button "Crear respaldo 8 compras" [ref=f96e131] [cursor=pointer]:
+            - generic [ref=f96e77]: Crear respaldo
+            - generic [ref=f96e78]: 8 compras
+          - button "Restaurar respaldo…" [ref=f96e80] [cursor=pointer]
+          - button "Restaurar datos de ejemplo" [active] [ref=f96e83] [cursor=pointer]
+    - generic:
+      - generic [ref=f96e85]:
+        - tab "Resumen" [ref=f96e86] [cursor=pointer]:
+          - generic [ref=f96e87]: ◐
+        - tab "Compras" [ref=f96e89] [cursor=pointer]:
+          - generic [ref=f96e90]: ≡
+        - tab "Ajustes" [ref=f96e92] [cursor=pointer]:
+          - generic [ref=f96e93]: ⚙
+      - link "Nueva compra" [ref=f96e95] [cursor=pointer]:
+        - /url: /purchases/new
+        - generic [ref=f96e96]: +
+  - generic [ref=f96e132]: Datos de ejemplo restaurados

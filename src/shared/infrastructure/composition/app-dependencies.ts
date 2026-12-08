@@ -11,6 +11,7 @@ import type { WarrantyRepository } from '@/warranties/domain/repositories/warran
 import type { ReminderRepository } from '@/reminders/domain/repositories/reminder.repository';
 import type { ClaimRepository } from '@/claims/domain/repositories/claim.repository';
 import type { AttachmentRepository } from '@/attachments/domain/repositories/attachment.repository';
+import type { FileStorage } from '@/attachments/domain/services/file-storage';
 import type { SettingsRepository } from '@/settings/domain/repositories/settings.repository';
 import { SQLiteCategoryRepository } from '@/categories/infrastructure/repositories/sqlite.category-repository';
 import { SQLiteStoreRepository } from '@/stores/infrastructure/repositories/sqlite.store-repository';
@@ -19,6 +20,7 @@ import { SQLiteWarrantyRepository } from '@/warranties/infrastructure/repositori
 import { SQLiteReminderRepository } from '@/reminders/infrastructure/repositories/sqlite.reminder-repository';
 import { SQLiteClaimRepository } from '@/claims/infrastructure/repositories/sqlite.claim-repository';
 import { SQLiteAttachmentRepository } from '@/attachments/infrastructure/repositories/sqlite.attachment-repository';
+import { createFileStorage } from '@/attachments/infrastructure/file-storage/file-storage';
 import { SQLiteSettingsRepository } from '@/settings/infrastructure/repositories/sqlite.settings-repository';
 
 import { ListCategoriesUseCase } from '@/categories/application/use-cases/list-categories.use-case';
@@ -75,17 +77,27 @@ export interface AppDependencies {
   };
   /** Reloj real: «hoy» es la fecha del dispositivo. */
   readonly clock: Clock;
+  /**
+   * Almacenamiento persistente de archivos (SPEC 13): documentos de la
+   * app en Android e iOS, IndexedDB en web. Ningún caso de uso conoce
+   * el adaptador concreto; se inyecta aquí.
+   */
+  readonly fileStorage: FileStorage;
   /** Cierra la única conexión a la base; lo llama el provider al desmontar. */
   readonly close: () => Promise<void>;
 }
 
 /**
- * Composition root real (SPEC 12).
+ * Composition root real (SPEC 12, extendido en SPEC 13).
  *
  * Abre la base con `openDatabase()` (una sola conexión, con las
  * migraciones aplicadas), instancia los ocho repositorios SQLite y los
  * casos de uso de la app sobre los servicios reales: `SystemClock`,
  * `UuidIdGenerator` y `SQLiteTransactionManager`.
+ *
+ * Desde SPEC 13 inyecta además `FileStorage` —documentos de la app en
+ * nativo, IndexedDB en web— resuelto por plataforma al importar el
+ * adaptador (`file-storage.ts` / `file-storage.web.ts`).
  *
  * Los errores de apertura y migración se propagan sin fallback: una app
  * sin base no tiene estado usable y el borde decide cómo mostrarlo.
@@ -96,6 +108,7 @@ export async function createAppDependencies(): Promise<AppDependencies> {
   const transactionManager = new SQLiteTransactionManager(db);
   const clock = new SystemClock();
   const idGenerator = new UuidIdGenerator();
+  const fileStorage = createFileStorage(idGenerator);
 
   const categoryRepository = new SQLiteCategoryRepository(db);
   const storeRepository = new SQLiteStoreRepository(db);
@@ -214,6 +227,7 @@ export async function createAppDependencies(): Promise<AppDependencies> {
       }),
     },
     clock,
+    fileStorage,
     close: () => db.closeAsync(),
   };
 }

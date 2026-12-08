@@ -16,6 +16,11 @@ import type { WarrantyRepository } from '../../src/warranties/domain/repositorie
 import type { ReminderRepository } from '../../src/reminders/domain/repositories/reminder.repository';
 import type { ClaimRepository } from '../../src/claims/domain/repositories/claim.repository';
 import type { AttachmentRepository } from '../../src/attachments/domain/repositories/attachment.repository';
+import type {
+  FileStorage,
+  SaveFileInput,
+  StoredFile,
+} from '../../src/attachments/domain/services/file-storage';
 import type { SettingsRepository } from '../../src/settings/domain/repositories/settings.repository';
 import type { TransactionManager } from '../../src/shared/application/ports/transaction-manager';
 
@@ -367,5 +372,37 @@ export class SequentialIdGenerator {
     const id = `${this.prefix}-${this.next}`;
     this.next += 1;
     return id;
+  }
+}
+
+/**
+ * Doble del puerto `FileStorage` (SPEC 13): guarda los archivos en
+ * memoria con URIs `fake-file://` para que las pruebas de casos de uso
+ * verifiquen el contrato sin tocar el sistema de archivos ni
+ * IndexedDB. La persistencia real se valida en dispositivo y con
+ * Playwright, nunca dentro de Jest.
+ */
+export class FakeFileStorage implements FileStorage {
+  private readonly files = new Map<string, StoredFile>();
+
+  constructor(private readonly idGenerator: { generate(): string }) {}
+
+  async save(input: SaveFileInput): Promise<StoredFile> {
+    const stored: StoredFile = {
+      fileUri: `fake-file://${this.idGenerator.generate()}`,
+      fileName: input.fileName,
+      mimeType: input.mimeType,
+      sizeBytes: input.sourceUri.length,
+    };
+    this.files.set(stored.fileUri, stored);
+    return { ...stored };
+  }
+
+  async remove(fileUri: string): Promise<void> {
+    this.files.delete(fileUri);
+  }
+
+  async exists(fileUri: string): Promise<boolean> {
+    return this.files.has(fileUri);
   }
 }

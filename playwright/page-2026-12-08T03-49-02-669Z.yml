@@ -1,0 +1,50 @@
+- generic [ref=f12e3]:
+  - generic [ref=f12e102]:
+    - generic [ref=f12e103]:
+      - button "Volver" [ref=f12e104] [cursor=pointer]
+      - button "Eliminar compra" [ref=f12e109] [cursor=pointer]:
+        - generic [ref=f12e110]: Eliminar
+    - generic [ref=f12e111]:
+      - generic [ref=f12e112]: Tecnología · Paris
+      - generic [ref=f12e113]: Smart TV pantalla grande
+      - generic [ref=f12e114]: $429.990 · 12 nov 2026
+    - generic [ref=f12e115]:
+      - generic [ref=f12e116]:
+        - generic [ref=f12e117]:
+          - generic [ref=f12e118]: Vence el
+          - generic [ref=f12e119]: 12 nov 2027
+        - generic [ref=f12e120]: Vigente
+      - generic [ref=f12e122]: HOY
+      - generic [ref=f12e127]: Faltan 340 días de cobertura
+      - generic [ref=f12e130]:
+        - generic [ref=f12e132]:
+          - generic [ref=f12e133]: Garantía de fábrica
+          - generic [ref=f12e134]: 12 nov 2026 → 12 nov 2027
+        - generic [ref=f12e135]: +12 m
+      - button "+ Extender garantía" [ref=f12e136] [cursor=pointer]
+    - generic [ref=f12e138]:
+      - generic [ref=f12e139]: Recibo
+      - generic [ref=f12e141]:
+        - generic [ref=f12e142]:
+          - generic [ref=f12e143]: PARIS
+          - generic [ref=f12e148]:
+            - generic [ref=f12e149]: TOTAL
+            - generic [ref=f12e150]: $429.990
+        - generic [ref=f12e151]:
+          - generic [ref=f12e152]: recibo-sin-total.png
+          - generic [ref=f12e153]: Guardado en el dispositivo
+    - generic [ref=f12e154]:
+      - generic [ref=f12e155]: Avisos antes del vencimiento
+      - generic [ref=f12e156]:
+        - generic [ref=f12e158]:
+          - generic [ref=f12e159]:
+            - generic [ref=f12e160]: 30 días antes
+            - generic [ref=f12e161]: Programado para el 13 oct 2027
+          - switch [ref=f12e162] [cursor=pointer]
+        - generic [ref=f12e167]:
+          - generic [ref=f12e168]:
+            - generic [ref=f12e169]: 7 días antes
+            - generic [ref=f12e170]: Programado para el 5 nov 2027
+          - switch [ref=f12e171] [cursor=pointer]
+    - button "Exportar PDF para reclamo" [ref=f12e174] [cursor=pointer]
+  - generic [ref=f12e176]: Compra guardada · vence el 12 nov 2027

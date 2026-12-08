@@ -443,7 +443,12 @@ function FormStep({ categories }: { readonly categories: readonly Category[] }) 
 
   const fields = form.fields;
   const errors = fields.errors as Partial<Record<keyof typeof fields, string>>;
-  const hasDetected = fields.detected.store || fields.detected.date || fields.detected.price;
+  const detectedCount =
+    Number(fields.detected.store) + Number(fields.detected.date) + Number(fields.detected.price);
+  /** Lectura completa: los tres campos del recibo llegaron del OCR. */
+  const hasFullDetection = detectedCount === 3;
+  /** Lectura parcial (SPEC 13): algunos campos llegaron, otros no. */
+  const hasPartialDetection = detectedCount > 0 && detectedCount < 3;
 
   const handleSave = () => {
     const validation = validatePurchaseForm(fields, today);
@@ -507,7 +512,7 @@ function FormStep({ categories }: { readonly categories: readonly Category[] }) 
         <View style={{ width: 60 }} />
       </View>
 
-      {hasDetected ? (
+      {hasFullDetection || hasPartialDetection ? (
         <View
           style={{
             backgroundColor: colors.primarySoft,
@@ -516,7 +521,9 @@ function FormStep({ categories }: { readonly categories: readonly Category[] }) 
             paddingHorizontal: 13,
           }}>
           <Text style={{ fontFamily: AppFonts.sans400, fontSize: 13, color: colors.primary }}>
-            Detectamos tienda, fecha y total en el recibo. Revisa y completa el producto.
+            {hasPartialDetection
+              ? 'No pudimos leer todo el recibo; completa los datos'
+              : 'Detectamos tienda, fecha y total en el recibo. Revisa y completa el producto.'}
           </Text>
         </View>
       ) : null}

@@ -20,6 +20,10 @@ export class TesseractReceiptTextExtractor implements ReceiptTextExtractor {
   async extract(imageUri: string): Promise<ReceiptText> {
     const worker = await createWorker(RECEIPT_LANGUAGE, OEM.LSTM_ONLY, {
       logger: () => {},
+      // Sin esto, tesseract relanza los fallos del worker dentro de
+      // `onmessage` y quedan como errores no capturados; la promesa de
+      // `recognize` se rechaza igual y el caso de uso la traduce.
+      errorHandler: () => {},
     });
     try {
       const result = await worker.recognize(imageUri);

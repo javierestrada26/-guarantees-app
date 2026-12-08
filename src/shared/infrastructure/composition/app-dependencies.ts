@@ -12,6 +12,7 @@ import type { ReminderRepository } from '@/reminders/domain/repositories/reminde
 import type { ClaimRepository } from '@/claims/domain/repositories/claim.repository';
 import type { AttachmentRepository } from '@/attachments/domain/repositories/attachment.repository';
 import type { FileStorage } from '@/attachments/domain/services/file-storage';
+import type { ClaimDocumentRenderer } from '@/warranties/application/ports/claim-document-renderer';
 import type { SettingsRepository } from '@/settings/domain/repositories/settings.repository';
 import { SQLiteCategoryRepository } from '@/categories/infrastructure/repositories/sqlite.category-repository';
 import { SQLiteStoreRepository } from '@/stores/infrastructure/repositories/sqlite.store-repository';
@@ -40,6 +41,8 @@ import { ListPurchaseItemsUseCase } from '@/products/application/use-cases/list-
 import { GetPurchaseDetailsUseCase } from '@/products/application/use-cases/get-purchase-details.use-case';
 import { RegisterPurchaseUseCase } from '@/products/application/use-cases/register-purchase.use-case';
 import { GetWarrantyDashboardUseCase } from '@/warranties/application/use-cases/get-warranty-dashboard.use-case';
+import { GenerateClaimDocumentUseCase } from '@/warranties/application/use-cases/generate-claim-document.use-case';
+import { createClaimDocumentRenderer } from '@/warranties/infrastructure/documents/claim-document-renderer';
 import { ExtendProductWarrantyUseCase } from '@/warranties/application/use-cases/extend-product-warranty.use-case';
 import { SetReminderEnabledUseCase } from '@/reminders/application/use-cases/set-reminder-enabled.use-case';
 import { ScheduleWarrantyRemindersUseCase } from '@/reminders/application/use-cases/schedule-warranty-reminders.use-case';
@@ -80,6 +83,7 @@ export interface AppDependencies {
     readonly getPurchaseDetails: GetPurchaseDetailsUseCase;
     readonly registerPurchase: RegisterPurchaseUseCase;
     readonly getWarrantyDashboard: GetWarrantyDashboardUseCase;
+    readonly generateClaimDocument: GenerateClaimDocumentUseCase;
     readonly extendProductWarranty: ExtendProductWarrantyUseCase;
     readonly setReminderEnabled: SetReminderEnabledUseCase;
     readonly resetToDemoData: ResetToDemoDataUseCase;
@@ -92,6 +96,11 @@ export interface AppDependencies {
    * el adaptador concreto; se inyecta aquí.
    */
   readonly fileStorage: FileStorage;
+  /**
+   * Puerto de entrega del documento de reclamación (SPEC 13): compartir
+   * PDF en nativo, impresión del navegador en web.
+   */
+  readonly claimDocumentRenderer: ClaimDocumentRenderer;
   /** Cierra la única conexión a la base; lo llama el provider al desmontar. */
   readonly close: () => Promise<void>;
 }
@@ -135,6 +144,10 @@ export async function createAppDependencies(): Promise<AppDependencies> {
   // en primer plano configurado una sola vez al componer la app.
   const notificationScheduler = createNotificationScheduler();
   configureNotifications();
+
+  // Entrega del documento de reclamación (SPEC 13): compartir PDF en
+  // nativo, impresión del navegador en web.
+  const claimDocumentRenderer = createClaimDocumentRenderer();
 
   const scheduleWarrantyReminders = new ScheduleWarrantyRemindersUseCase({
     warrantyRepository,
@@ -238,6 +251,14 @@ export async function createAppDependencies(): Promise<AppDependencies> {
         settingsRepository,
         clock,
       }),
+      generateClaimDocument: new GenerateClaimDocumentUseCase({
+        productRepository,
+        storeRepository,
+        warrantyRepository,
+        attachmentRepository,
+        settingsRepository,
+        clock,
+      }),
       extendProductWarranty: new ExtendProductWarrantyUseCase({
         productRepository,
         warrantyRepository,
@@ -270,6 +291,7 @@ export async function createAppDependencies(): Promise<AppDependencies> {
     },
     clock,
     fileStorage,
+    claimDocumentRenderer,
     close: () => db.closeAsync(),
   };
 }

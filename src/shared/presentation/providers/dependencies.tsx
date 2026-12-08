@@ -22,6 +22,8 @@ import type { ListPurchaseItemsUseCase } from '@/products/application/use-cases/
 import type { GetPurchaseDetailsUseCase } from '@/products/application/use-cases/get-purchase-details.use-case';
 import type { RegisterPurchaseUseCase } from '@/products/application/use-cases/register-purchase.use-case';
 import type { GetWarrantyDashboardUseCase } from '@/warranties/application/use-cases/get-warranty-dashboard.use-case';
+import type { GenerateClaimDocumentUseCase } from '@/warranties/application/use-cases/generate-claim-document.use-case';
+import type { ClaimDocumentRenderer } from '@/warranties/application/ports/claim-document-renderer';
 import type { ExtendProductWarrantyUseCase } from '@/warranties/application/use-cases/extend-product-warranty.use-case';
 import type { SetReminderEnabledUseCase } from '@/reminders/application/use-cases/set-reminder-enabled.use-case';
 import type { ResetToDemoDataUseCase } from '@/products/application/use-cases/reset-to-demo-data.use-case';
@@ -52,6 +54,7 @@ export interface AppDependencies {
   readonly getPurchaseDetails: GetPurchaseDetailsUseCase;
   readonly registerPurchase: RegisterPurchaseUseCase;
   readonly getWarrantyDashboard: GetWarrantyDashboardUseCase;
+  readonly generateClaimDocument: GenerateClaimDocumentUseCase;
   readonly extendProductWarranty: ExtendProductWarrantyUseCase;
   readonly setReminderEnabled: SetReminderEnabledUseCase;
   /** Restaura los datos de ejemplo sobre la base real (SPEC 12). */
@@ -60,6 +63,8 @@ export interface AppDependencies {
   readonly clock: Clock;
   /** Puerto de almacenamiento de archivos (SPEC 13): guarda los recibos reales. */
   readonly fileStorage: FileStorage;
+  /** Puerto de entrega del documento de reclamación (SPEC 13). */
+  readonly claimDocumentRenderer: ClaimDocumentRenderer;
 }
 
 /** Proyecta la composición de infraestructura a la forma plana de la UI. */
@@ -79,11 +84,13 @@ function toPresentationDependencies(
     getPurchaseDetails: composed.useCases.getPurchaseDetails,
     registerPurchase: composed.useCases.registerPurchase,
     getWarrantyDashboard: composed.useCases.getWarrantyDashboard,
+    generateClaimDocument: composed.useCases.generateClaimDocument,
     extendProductWarranty: composed.useCases.extendProductWarranty,
     setReminderEnabled: composed.useCases.setReminderEnabled,
     resetToDemoData: composed.useCases.resetToDemoData,
     clock: composed.clock,
     fileStorage: composed.fileStorage,
+    claimDocumentRenderer: composed.claimDocumentRenderer,
   };
 }
 

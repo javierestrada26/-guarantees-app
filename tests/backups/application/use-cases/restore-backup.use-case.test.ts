@@ -343,4 +343,51 @@ describe('RestoreBackupUseCase (SPEC 13)', () => {
     await expect(useCase.execute()).rejects.toBeInstanceOf(BackupFileInvalidError);
     expect(database.collection('products').get('product-actual')).toBeDefined();
   });
+
+  test('las categorías del sistema ni se borran ni se reescriben (triggers de SPEC 12)', async () => {
+    // Semilla local con nombre propio: si el respaldo la borrara o la
+    // reescribiera, el nombre cambiaría.
+    const SYSTEM_ID = 'category-system-electro';
+    const localSystem: Category = {
+      id: SYSTEM_ID,
+      name: 'Electrodomésticos local',
+      icon: 'plug',
+      color: '#34C759',
+      defaultWarrantyMonths: 12,
+      isSystem: true,
+      createdAt: '2026-01-01',
+    };
+
+    const base = validDocument();
+    const document: BackupDocumentV1 = {
+      ...base,
+      categories: [
+        // La misma semilla del sistema, con otro nombre (otro dispositivo).
+        {
+          id: SYSTEM_ID,
+          name: 'Electrodomésticos del respaldo',
+          icon: 'plug',
+          color: '#34C759',
+          defaultWarrantyMonths: 12,
+          isSystem: true,
+          createdAt: '2026-01-01',
+        } satisfies Category,
+        ...base.categories,
+      ],
+    };
+
+    const { database, useCase } = createFixture(jest.fn().mockResolvedValue(document));
+    database.collection<Category>('categories').set(SYSTEM_ID, localSystem);
+
+    const result = await useCase.execute();
+
+    expect(result).toEqual({ restored: true, purchasesCount: 1 });
+    // La semilla local queda INTACTA: ni borrada ni sobrescrita por la
+    // copia del respaldo (la base real la protege con triggers).
+    expect(database.collection<Category>('categories').get(SYSTEM_ID)).toEqual(localSystem);
+    // Las categorías de usuario sí se reemplazan: la actual desaparece y
+    // la del documento queda.
+    expect(database.collection('categories').get('category-actual')).toBeUndefined();
+    expect(database.collection('categories').get('category-restore-electro')).toBeDefined();
+  });
 });

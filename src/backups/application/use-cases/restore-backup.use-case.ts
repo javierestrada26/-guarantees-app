@@ -56,6 +56,9 @@ export interface RestoreBackupUseCaseDependencies {
  * - Conserva los ids y los `fileUri` originales; no exige que los
  *   archivos existan (la UI muestra los adjuntos ausentes como no
  *   disponibles).
+ * - Las categorías del sistema ni se borran ni se reescriben: son
+ *   semillas protegidas por triggers (SPEC 12) que ya existen localmente
+ *   con ids fijos; el documento las valida igual que al resto.
  * - Devuelve la cantidad de compras restauradas.
  */
 export class RestoreBackupUseCase {
@@ -125,7 +128,15 @@ export class RestoreBackupUseCase {
     return { restored: true, purchasesCount: rebuilt.products.length };
   }
 
-  /** Borra los datos actuales en orden inverso de dependencias. */
+  /**
+   * Borra los datos actuales en orden inverso de dependencias.
+   *
+   * Las categorías del sistema NO se borran: son semillas de la app que
+   * la base protege con triggers (SPEC 12) y que siempre existen con ids
+   * fijos, como hace la restauración de ejemplo con tiendas y
+   * categorías. El respaldo las conserva en el documento, pero la base
+   * local ya las tiene.
+   */
   private async deleteCurrentData(): Promise<void> {
     for (const attachment of await this.attachmentRepository.findAll()) {
       await this.attachmentRepository.delete(attachment.id);
@@ -146,13 +157,26 @@ export class RestoreBackupUseCase {
       await this.storeRepository.delete(store.id);
     }
     for (const category of await this.categoryRepository.findAll()) {
+      if (category.isSystem) {
+        continue; // Semilla del sistema: inmutable, no se borra.
+      }
       await this.categoryRepository.delete(category.id);
     }
   }
 
-  /** Guarda lo restaurado en orden de dependencias. */
+  /**
+   * Guarda lo restaurado en orden de dependencias.
+   *
+   * Las categorías del sistema del documento NO se reescriben: ya existen
+   * localmente con ids fijos y los triggers de la base las declaran
+   * inmutables (SPEC 12). Los productos restaurados las referencian por
+   * id igual que antes; solo las categorías de usuario se reemplazan.
+   */
   private async saveRestoredData(rebuilt: RebuiltBackup): Promise<void> {
     for (const category of rebuilt.categories) {
+      if (category.isSystem) {
+        continue; // Semilla local idéntica: reescribirla violaría el guard.
+      }
       await this.categoryRepository.save(category);
     }
     for (const store of rebuilt.stores) {

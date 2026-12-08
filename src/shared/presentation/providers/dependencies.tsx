@@ -27,6 +27,8 @@ import type { ClaimDocumentRenderer } from '@/warranties/application/ports/claim
 import type { ExtendProductWarrantyUseCase } from '@/warranties/application/use-cases/extend-product-warranty.use-case';
 import type { SetReminderEnabledUseCase } from '@/reminders/application/use-cases/set-reminder-enabled.use-case';
 import type { ResetToDemoDataUseCase } from '@/products/application/use-cases/reset-to-demo-data.use-case';
+import type { CreateBackupUseCase } from '@/backups/application/use-cases/create-backup.use-case';
+import type { RestoreBackupUseCase } from '@/backups/application/use-cases/restore-backup.use-case';
 import type { Clock } from '@/shared/domain/services/clock';
 import type { FileStorage } from '@/attachments/domain/services/file-storage';
 
@@ -59,6 +61,13 @@ export interface AppDependencies {
   readonly setReminderEnabled: SetReminderEnabledUseCase;
   /** Restaura los datos de ejemplo sobre la base real (SPEC 12). */
   readonly resetToDemoData: ResetToDemoDataUseCase;
+  /** Exporta un respaldo JSON completo (SPEC 13). */
+  readonly createBackup: CreateBackupUseCase;
+  /**
+   * Restaura un respaldo JSON (SPEC 13): reemplaza TODOS los datos
+   * actuales —incluidos los ajustes— tras validar el documento.
+   */
+  readonly restoreBackup: RestoreBackupUseCase;
   /** Reloj inyectado (SPEC 12: fecha del dispositivo): fuente de «hoy». */
   readonly clock: Clock;
   /** Puerto de almacenamiento de archivos (SPEC 13): guarda los recibos reales. */
@@ -88,6 +97,8 @@ function toPresentationDependencies(
     extendProductWarranty: composed.useCases.extendProductWarranty,
     setReminderEnabled: composed.useCases.setReminderEnabled,
     resetToDemoData: composed.useCases.resetToDemoData,
+    createBackup: composed.useCases.createBackup,
+    restoreBackup: composed.useCases.restoreBackup,
     clock: composed.clock,
     fileStorage: composed.fileStorage,
     claimDocumentRenderer: composed.claimDocumentRenderer,

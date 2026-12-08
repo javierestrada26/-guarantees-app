@@ -34,6 +34,7 @@ import { GetSettingsUseCase } from '@/settings/application/use-cases/get-setting
 import { UpdateSettingsUseCase } from '@/settings/application/use-cases/update-settings.use-case';
 import { CreateAttachmentUseCase } from '@/attachments/application/use-cases/create-attachment.use-case';
 import { ReadReceiptUseCase } from '@/products/application/use-cases/read-receipt.use-case';
+import { DeletePurchaseWithFilesUseCase } from '@/products/application/use-cases/delete-purchase-with-files.use-case';
 import { DeleteProductUseCase } from '@/products/application/use-cases/delete-product.use-case';
 import { ListPurchaseItemsUseCase } from '@/products/application/use-cases/list-purchase-items.use-case';
 import { GetPurchaseDetailsUseCase } from '@/products/application/use-cases/get-purchase-details.use-case';
@@ -74,6 +75,7 @@ export interface AppDependencies {
     readonly createAttachment: CreateAttachmentUseCase;
     readonly readReceipt: ReadReceiptUseCase;
     readonly deleteProduct: DeleteProductUseCase;
+    readonly deletePurchaseWithFiles: DeletePurchaseWithFilesUseCase;
     readonly listPurchaseItems: ListPurchaseItemsUseCase;
     readonly getPurchaseDetails: GetPurchaseDetailsUseCase;
     readonly registerPurchase: RegisterPurchaseUseCase;
@@ -160,6 +162,15 @@ export async function createAppDependencies(): Promise<AppDependencies> {
     transactionManager,
   });
 
+  const deletePurchaseWithFiles = new DeletePurchaseWithFilesUseCase({
+    productRepository,
+    warrantyRepository,
+    claimRepository,
+    attachmentRepository,
+    fileStorage,
+    deleteProduct,
+  });
+
   const listPurchaseItems = new ListPurchaseItemsUseCase({
     productRepository,
     categoryRepository,
@@ -198,6 +209,7 @@ export async function createAppDependencies(): Promise<AppDependencies> {
         settingsRepository,
       }),
       deleteProduct,
+      deletePurchaseWithFiles,
       listPurchaseItems,
       getPurchaseDetails: new GetPurchaseDetailsUseCase({
         productRepository,

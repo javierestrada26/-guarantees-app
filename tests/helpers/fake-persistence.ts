@@ -428,6 +428,9 @@ export class SequentialIdGenerator {
 export class FakeFileStorage implements FileStorage {
   private readonly files = new Map<string, StoredFile>();
 
+  /** Perilla: `remove` lanza para simular un borrado fallido (SPEC 13). */
+  public failRemoving = false;
+
   constructor(private readonly idGenerator: { generate(): string }) {}
 
   async save(input: SaveFileInput): Promise<StoredFile> {
@@ -442,6 +445,11 @@ export class FakeFileStorage implements FileStorage {
   }
 
   async remove(fileUri: string): Promise<void> {
+    // Solo falla sobre archivos que este almacenamiento posee: los URI
+    // de otra plataforma son no-op silencioso, como en los adaptadores.
+    if (this.failRemoving && this.files.has(fileUri)) {
+      throw new Error('No se pudo borrar del almacenamiento.');
+    }
     this.files.delete(fileUri);
   }
 

@@ -16,6 +16,7 @@ import type { GetSettingsUseCase } from '@/settings/application/use-cases/get-se
 import type { UpdateSettingsUseCase } from '@/settings/application/use-cases/update-settings.use-case';
 import type { CreateAttachmentUseCase } from '@/attachments/application/use-cases/create-attachment.use-case';
 import type { ReadReceiptUseCase } from '@/products/application/use-cases/read-receipt.use-case';
+import type { DeletePurchaseWithFilesUseCase } from '@/products/application/use-cases/delete-purchase-with-files.use-case';
 import type { DeleteProductUseCase } from '@/products/application/use-cases/delete-product.use-case';
 import type { ListPurchaseItemsUseCase } from '@/products/application/use-cases/list-purchase-items.use-case';
 import type { GetPurchaseDetailsUseCase } from '@/products/application/use-cases/get-purchase-details.use-case';
@@ -45,6 +46,8 @@ export interface AppDependencies {
   readonly createAttachment: CreateAttachmentUseCase;
   readonly readReceipt: ReadReceiptUseCase;
   readonly deleteProduct: DeleteProductUseCase;
+  /** Borra la compra con sus archivos físicos (SPEC 13). */
+  readonly deletePurchaseWithFiles: DeletePurchaseWithFilesUseCase;
   readonly listPurchaseItems: ListPurchaseItemsUseCase;
   readonly getPurchaseDetails: GetPurchaseDetailsUseCase;
   readonly registerPurchase: RegisterPurchaseUseCase;
@@ -71,6 +74,7 @@ function toPresentationDependencies(
     createAttachment: composed.useCases.createAttachment,
     readReceipt: composed.useCases.readReceipt,
     deleteProduct: composed.useCases.deleteProduct,
+    deletePurchaseWithFiles: composed.useCases.deletePurchaseWithFiles,
     listPurchaseItems: composed.useCases.listPurchaseItems,
     getPurchaseDetails: composed.useCases.getPurchaseDetails,
     registerPurchase: composed.useCases.registerPurchase,

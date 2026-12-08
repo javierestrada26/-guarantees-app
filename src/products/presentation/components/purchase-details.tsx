@@ -365,8 +365,13 @@ export function PurchaseDetails({ productId }: { readonly productId: string }) {
   const handleDelete = () => {
     setConfirmingDelete(false);
     deletePurchase.mutate(productId, {
-      onSuccess: () => {
-        showToast('Compra eliminada');
+      onSuccess: (result) => {
+        // Un fallo de archivo no revierte el borrado: se informa el conteo.
+        showToast(
+          result.failedFiles > 0
+            ? `Compra eliminada, pero no pudimos borrar ${result.failedFiles} archivos`
+            : 'Compra eliminada',
+        );
         router.back();
       },
     });

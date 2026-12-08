@@ -23,6 +23,10 @@ import { SQLiteAttachmentRepository } from '@/attachments/infrastructure/reposit
 import { createFileStorage } from '@/attachments/infrastructure/file-storage/file-storage';
 import { createReceiptTextExtractor } from '@/products/infrastructure/ocr/receipt-text-extractor';
 import { SQLiteSettingsRepository } from '@/settings/infrastructure/repositories/sqlite.settings-repository';
+import {
+  configureNotifications,
+  createNotificationScheduler,
+} from '@/reminders/infrastructure/notifications/notification-scheduler';
 
 import { ListCategoriesUseCase } from '@/categories/application/use-cases/list-categories.use-case';
 import { ListStoresUseCase } from '@/stores/application/use-cases/list-stores.use-case';
@@ -100,7 +104,10 @@ export interface AppDependencies {
  *
  * Desde SPEC 13 inyecta además `FileStorage` —documentos de la app en
  * nativo, IndexedDB en web— resuelto por plataforma al importar el
- * adaptador (`file-storage.ts` / `file-storage.web.ts`).
+ * adaptador (`file-storage.ts` / `file-storage.web.ts`), y el
+ * `NotificationScheduler` con su handler de primer plano —`expo-notifications`
+ * en nativo, degradación explícita en web (`notification-scheduler.ts` /
+ * `notification-scheduler.web.ts`).
  *
  * Los errores de apertura y migración se propagan sin fallback: una app
  * sin base no tiene estado usable y el borde decide cómo mostrarlo.
@@ -122,13 +129,26 @@ export async function createAppDependencies(): Promise<AppDependencies> {
   const attachmentRepository = new SQLiteAttachmentRepository(db);
   const settingsRepository = new SQLiteSettingsRepository(db);
 
+  // Notificaciones locales (SPEC 13): adaptador por plataforma y handler
+  // en primer plano configurado una sola vez al componer la app.
+  const notificationScheduler = createNotificationScheduler();
+  configureNotifications();
+
   const scheduleWarrantyReminders = new ScheduleWarrantyRemindersUseCase({
     warrantyRepository,
     reminderRepository,
+    productRepository,
+    storeRepository,
     settingsRepository,
+    notificationScheduler,
     clock,
     idGenerator,
     transactionManager,
+  });
+
+  const cancelReminder = new CancelReminderUseCase({
+    reminderRepository,
+    notificationScheduler,
   });
 
   const deleteProduct = new DeleteProductUseCase({
@@ -217,7 +237,10 @@ export async function createAppDependencies(): Promise<AppDependencies> {
       setReminderEnabled: new SetReminderEnabledUseCase({
         reminderRepository,
         warrantyRepository,
-        cancelReminder: new CancelReminderUseCase({ reminderRepository }),
+        productRepository,
+        storeRepository,
+        notificationScheduler,
+        cancelReminder,
         clock,
       }),
       resetToDemoData: new ResetToDemoDataUseCase({

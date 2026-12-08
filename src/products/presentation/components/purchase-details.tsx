@@ -382,12 +382,20 @@ export function PurchaseDetails({ productId }: { readonly productId: string }) {
     setReminderEnabled.mutate(
       { productId, reminderId: reminder.id, enabled },
       {
-        onSuccess: (updated) => {
-          showToast(
-            enabled
-              ? `Aviso programado · ${formatIsoDate(updated.fireAt)}`
-              : 'Aviso cancelado',
-          );
+        onSuccess: (result) => {
+          if (enabled) {
+            showToast(
+              result.notificationScheduled
+                ? `Aviso programado · ${formatIsoDate(result.reminder.fireAt)}`
+                : 'Recordatorio guardado sin notificación del sistema',
+            );
+          } else {
+            showToast(
+              result.notificationCancelFailed
+                ? 'Aviso desactivado, pero la notificación podría seguir programada'
+                : 'Aviso cancelado',
+            );
+          }
         },
         onError: (error) => {
           showToast(error instanceof Error ? error.message : 'No se pudo actualizar el aviso');

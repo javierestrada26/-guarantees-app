@@ -21,6 +21,10 @@ import type {
   SaveFileInput,
   StoredFile,
 } from '../../src/attachments/domain/services/file-storage';
+import type {
+  NotificationScheduler,
+  ReminderNotificationInput,
+} from '../../src/reminders/domain/services/notification-scheduler';
 import type { SettingsRepository } from '../../src/settings/domain/repositories/settings.repository';
 import type { TransactionManager } from '../../src/shared/application/ports/transaction-manager';
 
@@ -349,6 +353,45 @@ export class FakeSettingsRepository implements SettingsRepository {
 
   async save(settings: Settings): Promise<void> {
     this.database.setSettings(settings);
+  }
+}
+
+/**
+ * Doble del puerto `NotificationScheduler` (SPEC 13): registra cada
+ * llamada y expone perillas para decidir el permiso y los fallos sin
+ * tocar `expo-notificaciones` ni la plataforma.
+ */
+export class FakeNotificationScheduler implements NotificationScheduler {
+  /** Perilla: ¿el sistema concede el permiso? */
+  public permissionGranted = false;
+  /** Perilla: `schedule` lanza para simular una programación fallida. */
+  public failScheduling = false;
+  /** Perilla: `cancel` lanza para simular una cancelación fallida. */
+  public failCancelling = false;
+  /** Entradas recibidas por `schedule`, en orden. */
+  public readonly scheduledInputs: ReminderNotificationInput[] = [];
+  /** Ids recibidos por `cancel`, en orden. */
+  public readonly cancelledIds: string[] = [];
+  private nextId = 0;
+
+  async requestPermission(): Promise<boolean> {
+    return this.permissionGranted;
+  }
+
+  async schedule(input: ReminderNotificationInput): Promise<string> {
+    if (this.failScheduling) {
+      throw new Error('No se pudo programar la notificación.');
+    }
+    this.scheduledInputs.push(input);
+    this.nextId += 1;
+    return `notification-${this.nextId}`;
+  }
+
+  async cancel(notificationId: string): Promise<void> {
+    this.cancelledIds.push(notificationId);
+    if (this.failCancelling) {
+      throw new Error('No se pudo cancelar la notificación.');
+    }
   }
 }
 
